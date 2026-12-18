@@ -1,4 +1,16 @@
-export type AppIconKey = 'trending' | 'compass' | 'book' | 'chart' | 'send'
+export type AppIconKey =
+  | 'trending'
+  | 'compass'
+  | 'book'
+  | 'chart'
+  | 'send'
+  | 'lock'
+  | 'folder'
+  | 'wallet'
+  | 'terminal'
+  | 'globe'
+  | 'sparkles'
+  | 'activity'
 
 export type AppStatus = 'live' | 'beta' | 'building'
 
@@ -26,6 +38,7 @@ export interface PortalApp {
     dot: string
   }
   featured?: boolean
+  isPrivate?: boolean
   deepLinks: DeepLink[]
 }
 
@@ -89,12 +102,7 @@ export const PORTAL_APPS: PortalApp[] = [
     },
     deepLinks: [],
   },
-  // Private app (đã ẩn khỏi portal công khai để bảo mật thông tin cá nhân)
-  // {
-  //   id: 'personal-os',
-  //   name: 'Quản trị bản thân',
-  //   url: 'https://pm.datvu.io.vn/',
-  // },
+  // Các ứng dụng riêng tư được quản lý qua biến môi trường PRIVATE_APPS_JSON trên server.
   {
     id: 'book-summary',
     shortcut: '2',
