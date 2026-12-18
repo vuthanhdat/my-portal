@@ -70,7 +70,7 @@ export const PROFILE: ProfileConfig = {
   email: 'hello@datvu.io.vn',
   socials: [
     { label: 'GitHub', url: 'https://github.com' },
-    { label: 'LinkedIn', url: 'https://linkedin.com' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vu-thanh-dat-6aa81261/' },
     { label: 'Email', url: 'mailto:hello@datvu.io.vn' },
   ],
 }
