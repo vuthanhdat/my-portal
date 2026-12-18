@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Compass, TrendingUp } from 'lucide-react'
+import { Activity, BarChart3, BookOpen, Compass, TrendingUp } from 'lucide-react'
 import type { AppIconKey } from '../data/portal'
 
 interface AppIconProps {
@@ -16,5 +16,7 @@ export function AppIcon({ icon, className = 'w-5 h-5' }: AppIconProps) {
       return <BookOpen className={className} />
     case 'chart':
       return <BarChart3 className={className} />
+    case 'activity':
+      return <Activity className={className} />
   }
 }

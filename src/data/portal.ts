@@ -1,4 +1,4 @@
-export type AppIconKey = 'trending' | 'compass' | 'book' | 'chart'
+export type AppIconKey = 'trending' | 'compass' | 'book' | 'chart' | 'activity'
 
 export type AppStatus = 'live' | 'beta' | 'building'
 
@@ -134,6 +134,27 @@ export const PORTAL_APPS: PortalApp[] = [
       bg: 'bg-sky-50',
       border: 'border-sky-200/80',
       dot: 'bg-sky-500',
+    },
+    deepLinks: [],
+  },
+  {
+    id: 'infogate-monitor',
+    shortcut: '4',
+    name: 'Info-Gate Monitor',
+    englishName: 'Monitoring & Alerts',
+    pillar: 'Giám sát',
+    tagline: 'Giám sát hệ thống, collector & lịch sử cảnh báo',
+    description:
+      'Theo dõi sức khỏe các collector chạy nền, trạng thái rule chứng khoán và nhật ký cảnh báo sự kiện.',
+    url: 'https://infogate.datvu.io.vn/monitor',
+    icon: 'activity',
+    status: 'live',
+    version: 'v1.0',
+    accent: {
+      text: 'text-amber-700',
+      bg: 'bg-amber-50',
+      border: 'border-amber-200/80',
+      dot: 'bg-amber-500',
     },
     deepLinks: [],
   },
