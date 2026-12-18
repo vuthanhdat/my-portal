@@ -1,4 +1,4 @@
-export type AppIconKey = 'trending' | 'compass' | 'book' | 'chart' | 'activity'
+export type AppIconKey = 'trending' | 'compass' | 'book' | 'chart' | 'send'
 
 export type AppStatus = 'live' | 'beta' | 'building'
 
@@ -138,16 +138,16 @@ export const PORTAL_APPS: PortalApp[] = [
     deepLinks: [],
   },
   {
-    id: 'infogate-monitor',
+    id: 'infogate',
     shortcut: '4',
-    name: 'Info-Gate Monitor',
-    englishName: 'Monitoring & Alerts',
-    pillar: 'Giám sát',
-    tagline: 'Giám sát hệ thống, collector & lịch sử cảnh báo',
+    name: 'Info-Gate',
+    englishName: 'Telegram Bot & Reading Hub',
+    pillar: 'Thông tin',
+    tagline: 'Chat với bot Telegram để gom bài đọc & ghi chú cá nhân',
     description:
-      'Theo dõi sức khỏe các collector chạy nền, trạng thái rule chứng khoán và nhật ký cảnh báo sự kiện.',
-    url: 'https://infogate.datvu.io.vn/monitor',
-    icon: 'activity',
+      'Chat và gửi link bài báo, video YouTube hay ghi chú vào bot Telegram để tự động lưu trữ, bóc tách nội dung, tìm kiếm toàn văn và đọc sâu cuối ngày.',
+    url: 'https://infogate.datvu.io.vn/',
+    icon: 'send',
     status: 'live',
     version: 'v1.0',
     accent: {
