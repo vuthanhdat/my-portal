@@ -11,6 +11,7 @@ import {
   Terminal,
   TrendingUp,
   Wallet,
+  Workflow,
 } from 'lucide-react'
 import type { AppIconKey } from '../data/portal'
 
@@ -43,6 +44,8 @@ export function AppIcon({ icon, className = 'w-5 h-5' }: AppIconProps) {
       return <Sparkles className={className} />
     case 'activity':
       return <Activity className={className} />
+    case 'workflow':
+      return <Workflow className={className} />
     case 'lock':
     default:
       return <Lock className={className} />

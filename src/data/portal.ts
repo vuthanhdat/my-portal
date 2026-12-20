@@ -11,6 +11,7 @@ export type AppIconKey =
   | 'globe'
   | 'sparkles'
   | 'activity'
+  | 'workflow'
 
 export type AppStatus = 'live' | 'beta' | 'building'
 

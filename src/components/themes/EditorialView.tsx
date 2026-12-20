@@ -208,14 +208,9 @@ export function EditorialView({
         {/* Apps Catalogue */}
         <section className="py-12">
           <div className="flex items-baseline justify-between mb-7">
-            <div>
-              <h2 className="text-xl font-bold tracking-[-0.02em] text-[#191919]">
-                Bàn làm việc số
-              </h2>
-              <p className="text-xs text-[#787774] mt-1">
-                {PORTAL_APPS.length} trụ cột — {PORTAL_APPS.map((a) => a.pillar).join(' · ')}
-              </p>
-            </div>
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-[#191919]">
+              Bàn làm việc số
+            </h2>
             <span className="font-mono-code text-xs text-stone-400">
               0{PORTAL_APPS.length} ứng dụng
             </span>
