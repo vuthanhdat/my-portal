@@ -1,0 +1,251 @@
+import crypto from 'node:crypto'
+
+const COOKIE_NAME = 'portal_private_session'
+const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30 // 30 days
+
+const COLOR_PRESETS = {
+  emerald: {
+    text: 'text-emerald-700',
+    bg: 'bg-emerald-50',
+    border: 'border-emerald-200/80',
+    dot: 'bg-emerald-500',
+  },
+  indigo: {
+    text: 'text-indigo-700',
+    bg: 'bg-indigo-50',
+    border: 'border-indigo-200/80',
+    dot: 'bg-indigo-500',
+  },
+  sky: {
+    text: 'text-sky-700',
+    bg: 'bg-sky-50',
+    border: 'border-sky-200/80',
+    dot: 'bg-sky-500',
+  },
+  amber: {
+    text: 'text-amber-700',
+    bg: 'bg-amber-50',
+    border: 'border-amber-200/80',
+    dot: 'bg-amber-500',
+  },
+  rose: {
+    text: 'text-rose-700',
+    bg: 'bg-rose-50',
+    border: 'border-rose-200/80',
+    dot: 'bg-rose-500',
+  },
+  violet: {
+    text: 'text-violet-700',
+    bg: 'bg-violet-50',
+    border: 'border-violet-200/80',
+    dot: 'bg-violet-500',
+  },
+  stone: {
+    text: 'text-stone-700',
+    bg: 'bg-stone-100',
+    border: 'border-stone-200/90',
+    dot: 'bg-stone-500',
+  },
+}
+
+function sha256(value) {
+  return crypto.createHash('sha256').update(value, 'utf8').digest()
+}
+
+function safeEqual(a, b) {
+  return crypto.timingSafeEqual(sha256(a), sha256(b))
+}
+
+function getSigningKey(password) {
+  return sha256(`datvu-portal-private-session:${password}`)
+}
+
+function createSessionToken(password) {
+  const expiresAt = Date.now() + SESSION_MAX_AGE_SECONDS * 1000
+  const payload = `v1.${expiresAt}`
+  const sig = crypto
+    .createHmac('sha256', getSigningKey(password))
+    .update(payload)
+    .digest('hex')
+  return `${payload}.${sig}`
+}
+
+function verifySessionToken(token, password) {
+  if (!token) return false
+  const parts = token.split('.')
+  if (parts.length !== 3) return false
+  const [version, expiresRaw, sig] = parts
+  if (version !== 'v1') return false
+
+  const expiresAt = Number(expiresRaw)
+  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false
+
+  const payload = `${version}.${expiresRaw}`
+  const expectedSig = crypto
+    .createHmac('sha256', getSigningKey(password))
+    .update(payload)
+    .digest('hex')
+
+  return safeEqual(sig, expectedSig)
+}
+
+function parseCookies(cookieHeader) {
+  if (!cookieHeader) return {}
+  const result = {}
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=')
+    if (idx === -1) continue
+    const key = part.slice(0, idx).trim()
+    const val = part.slice(idx + 1).trim()
+    if (key) {
+      try {
+        result[key] = decodeURIComponent(val)
+      } catch {
+        result[key] = val
+      }
+    }
+  }
+  return result
+}
+
+function buildCookieHeader(token, maxAge, secure) {
+  const parts = [
+    `${COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    `Max-Age=${maxAge}`,
+  ]
+  if (secure) parts.push('Secure')
+  return parts.join('; ')
+}
+
+function slugify(text, fallbackIndex) {
+  const slug = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug || `private-app-${fallbackIndex + 1}`
+}
+
+function loadPrivateApps(env) {
+  const raw = typeof env.PRIVATE_APPS_JSON === 'string' ? env.PRIVATE_APPS_JSON.trim() : ''
+  if (!raw) return []
+
+  try {
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+
+    return parsed
+      .filter((item) => Boolean(item && item.name && item.url))
+      .map((item, idx) => {
+        const accent =
+          item.accent ??
+          COLOR_PRESETS[item.color && item.color in COLOR_PRESETS ? item.color : 'stone']
+
+        return {
+          id: item.id || slugify(item.name, idx),
+          shortcut: item.shortcut || '',
+          name: item.name,
+          englishName: item.englishName || 'Private Workspace',
+          pillar: item.pillar || 'Cá nhân',
+          tagline: item.tagline || item.description || 'Ứng dụng riêng tư',
+          description: item.description || item.tagline || '',
+          url: item.url,
+          icon: item.icon || 'lock',
+          status: item.status || 'live',
+          version: item.version || '',
+          accent,
+          deepLinks: Array.isArray(item.deepLinks) ? item.deepLinks : [],
+          isPrivate: true,
+        }
+      })
+  } catch (err) {
+    console.error('[private-apps] Invalid PRIVATE_APPS_JSON:', err)
+    return []
+  }
+}
+
+function jsonResponse(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders,
+    },
+  })
+}
+
+async function handlePrivateApps(request, env) {
+  const password =
+    typeof env.PRIVATE_PORTAL_PASSWORD === 'string'
+      ? env.PRIVATE_PORTAL_PASSWORD.trim()
+      : ''
+  const url = new URL(request.url)
+  const secure = url.protocol === 'https:'
+
+  if (request.method === 'GET') {
+    if (!password) {
+      return jsonResponse({ unlocked: false, configured: false, apps: [] })
+    }
+    const cookies = parseCookies(request.headers.get('cookie'))
+    const valid = verifySessionToken(cookies[COOKIE_NAME], password)
+    if (!valid) {
+      return jsonResponse({ unlocked: false, configured: true, apps: [] })
+    }
+    return jsonResponse({ unlocked: true, configured: true, apps: loadPrivateApps(env) })
+  }
+
+  if (request.method === 'POST') {
+    if (!password) {
+      return jsonResponse(
+        { error: 'Chưa cấu hình PRIVATE_PORTAL_PASSWORD trên server.' },
+        503,
+      )
+    }
+
+    let body = {}
+    try {
+      body = await request.json()
+    } catch {
+      body = {}
+    }
+
+    const candidate = typeof body.password === 'string' ? body.password.trim() : ''
+    if (!candidate || !safeEqual(candidate, password)) {
+      return jsonResponse({ error: 'Mật khẩu không đúng.' }, 401)
+    }
+
+    const token = createSessionToken(password)
+    return jsonResponse(
+      { unlocked: true, configured: true, apps: loadPrivateApps(env) },
+      200,
+      { 'Set-Cookie': buildCookieHeader(token, SESSION_MAX_AGE_SECONDS, secure) },
+    )
+  }
+
+  if (request.method === 'DELETE') {
+    return jsonResponse(
+      { unlocked: false, configured: Boolean(password), apps: [] },
+      200,
+      { 'Set-Cookie': buildCookieHeader('', 0, secure) },
+    )
+  }
+
+  return jsonResponse({ error: 'Method not allowed' }, 405, {
+    Allow: 'GET, POST, DELETE',
+  })
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url)
+    if (url.pathname === '/api/private-apps') {
+      return handlePrivateApps(request, env)
+    }
+    return env.ASSETS.fetch(request)
+  },
+}
