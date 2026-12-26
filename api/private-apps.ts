@@ -269,7 +269,7 @@ export default async function handler(
   if (req.method === 'POST') {
     if (!password) {
       sendJson(res, 503, {
-        error: 'Chưa cấu hình PRIVATE_PORTAL_PASSWORD trên server.',
+        error: 'Không gian riêng tư hiện không khả dụng.',
       })
       return
     }

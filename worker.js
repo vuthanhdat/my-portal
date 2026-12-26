@@ -201,10 +201,7 @@ async function handlePrivateApps(request, env) {
 
   if (request.method === 'POST') {
     if (!password) {
-      return jsonResponse(
-        { error: 'Chưa cấu hình PRIVATE_PORTAL_PASSWORD trên server.' },
-        503,
-      )
+      return jsonResponse({ error: 'Không gian riêng tư hiện không khả dụng.' }, 503)
     }
 
     let body = {}
