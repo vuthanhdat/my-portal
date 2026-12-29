@@ -1,7 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, CornerDownLeft, Lock, Search, Unlock, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CornerDownLeft,
+  LayoutGrid,
+  List,
+  Lock,
+  Moon,
+  Search,
+  Sun,
+  Unlock,
+  X,
+} from 'lucide-react'
 import type { PortalApp } from '../data/portal'
 import { AppIcon } from './AppIcon'
+import { resolveAccent } from './AppVisual'
+import type { ViewMode } from './themes/EditorialView'
 
 interface CommandPaletteProps {
   open: boolean
@@ -10,6 +23,10 @@ interface CommandPaletteProps {
   isPrivateUnlocked: boolean
   onOpenUnlock: () => void
   onLockPrivate: () => void
+  isDark: boolean
+  onToggleTheme: () => void
+  viewMode: ViewMode
+  onChangeViewMode: (mode: ViewMode) => void
 }
 
 interface SearchItem {
@@ -21,9 +38,18 @@ interface SearchItem {
   category: string
   shortcut?: string
   icon?: PortalApp['icon']
+  accentClass?: string
   isPrivate?: boolean
-  keywords?: string
-  actionKind?: 'unlock' | 'lock'
+  searchText: string
+  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index'
+}
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
 }
 
 export function CommandPalette({
@@ -33,24 +59,46 @@ export function CommandPalette({
   isPrivateUnlocked,
   onOpenUnlock,
   onLockPrivate,
+  isDark,
+  onToggleTheme,
+  viewMode,
+  onChangeViewMode,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const itemRefs = useRef<(HTMLElement | null)[]>([])
 
-  const items = useMemo<SearchItem[]>(() => {
+  const appItems = useMemo<SearchItem[]>(() => {
     const result: SearchItem[] = []
     for (const app of apps) {
+      const category = app.isPrivate ? 'Không gian riêng tư' : 'Ứng dụng'
+      const accent = resolveAccent(app)
+      const accentClass = `${accent.bg} ${accent.border} ${accent.text} border`
+
       result.push({
         id: app.id,
         title: app.name,
         subtitle: `${app.pillar} · ${app.tagline}`,
         url: app.url,
-        category: app.isPrivate ? 'Riêng tư' : 'Ứng dụng',
+        category,
         shortcut: app.shortcut || undefined,
         icon: app.icon,
+        accentClass,
         isPrivate: app.isPrivate,
+        searchText: normalizeText(
+          [
+            app.name,
+            app.englishName,
+            app.pillar,
+            app.tagline,
+            app.description,
+            app.url,
+            category,
+          ].join(' '),
+        ),
       })
+
       for (const link of app.deepLinks) {
         result.push({
           id: `${app.id}-${link.label}`,
@@ -59,55 +107,110 @@ export function CommandPalette({
           url: link.url,
           category: 'Lối tắt nhanh',
           icon: app.icon,
+          accentClass,
           isPrivate: app.isPrivate,
+          searchText: normalizeText(
+            [app.name, app.englishName, link.label, link.url, 'loi tat nhanh'].join(' '),
+          ),
         })
       }
     }
     return result
   }, [apps])
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    const matchedApps = !q
-      ? items
-      : items.filter(
-          (item) =>
-            item.title.toLowerCase().includes(q) ||
-            item.subtitle.toLowerCase().includes(q) ||
-            item.category.toLowerCase().includes(q),
-        )
+  const systemItems = useMemo<SearchItem[]>(() => {
+    const toggleView: SearchItem =
+      viewMode === 'bento'
+        ? {
+            id: '__view-index',
+            title: 'Chuyển sang chế độ Danh mục (Index)',
+            subtitle: 'Hiển thị dạng bảng tinh gọn để quét nhanh',
+            category: 'Giao diện & Hệ thống',
+            onSelect: () => {
+              onChangeViewMode('index')
+              onClose()
+            },
+            actionKind: 'view-index',
+            searchText: normalizeText(
+              'chuyen sang che do danh muc index list bang tinh gon view',
+            ),
+          }
+        : {
+            id: '__view-bento',
+            title: 'Chuyển sang chế độ Bento trực quan',
+            subtitle: 'Hiển thị thẻ lớn kèm đồ họa minh họa từng công cụ',
+            category: 'Giao diện & Hệ thống',
+            onSelect: () => {
+              onChangeViewMode('bento')
+              onClose()
+            },
+            actionKind: 'view-bento',
+            searchText: normalizeText(
+              'chuyen sang che do bento grid the lon truc quan view',
+            ),
+          }
+
+    const themeAction: SearchItem = {
+      id: '__toggle-theme',
+      title: isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối',
+      subtitle: 'Thay đổi chế độ màu sắc của bàn làm việc số',
+      category: 'Giao diện & Hệ thống',
+      onSelect: () => {
+        onToggleTheme()
+        onClose()
+      },
+      actionKind: 'theme',
+      searchText: normalizeText(
+        'giao dien sang toi dark mode light mode theme nen toi nen sang',
+      ),
+    }
 
     const privateAction: SearchItem = isPrivateUnlocked
       ? {
           id: '__private-lock',
           title: 'Khóa không gian riêng tư',
           subtitle: 'Ẩn các ứng dụng cá nhân khỏi trình duyệt này',
-          category: 'Hệ thống',
+          category: 'Giao diện & Hệ thống',
           onSelect: onLockPrivate,
           actionKind: 'lock',
-          keywords: 'private rieng tu riêng tư khoa khóa lock vault an ẩn',
+          searchText: normalizeText(
+            'khóa không gian riêng tư private rieng tu khoa lock vault an',
+          ),
         }
       : {
           id: '__private-unlock',
           title: 'Mở khóa không gian riêng tư',
           subtitle: 'Nhập mật khẩu để hiển thị các ứng dụng cá nhân',
-          category: 'Hệ thống',
+          category: 'Giao diện & Hệ thống',
           onSelect: onOpenUnlock,
           actionKind: 'unlock',
-          keywords: 'private rieng tu riêng tư mo khoa mở khóa unlock lock vault',
+          searchText: normalizeText(
+            'mở khóa không gian riêng tư private rieng tu mo khoa unlock lock vault',
+          ),
         }
 
-    const matchesPrivateAction =
-      q.length > 0 &&
-      (privateAction.title.toLowerCase().includes(q) ||
-        privateAction.keywords?.includes(q))
+    return [toggleView, themeAction, privateAction]
+  }, [
+    viewMode,
+    onChangeViewMode,
+    onClose,
+    isDark,
+    onToggleTheme,
+    isPrivateUnlocked,
+    onLockPrivate,
+    onOpenUnlock,
+  ])
 
-    if (matchesPrivateAction) {
-      return [...matchedApps, privateAction]
+  const filtered = useMemo(() => {
+    const q = normalizeText(query.trim())
+    if (!q) {
+      const defaultSystem = isPrivateUnlocked
+        ? systemItems
+        : systemItems.filter((item) => item.actionKind !== 'unlock')
+      return [...appItems, ...defaultSystem]
     }
-
-    return matchedApps
-  }, [items, query, isPrivateUnlocked, onLockPrivate, onOpenUnlock])
+    return [...appItems, ...systemItems].filter((item) => item.searchText.includes(q))
+  }, [appItems, systemItems, query, isPrivateUnlocked])
 
   useEffect(() => {
     if (open) {
@@ -120,6 +223,11 @@ export function CommandPalette({
   useEffect(() => {
     setSelectedIndex(0)
   }, [query])
+
+  useEffect(() => {
+    if (!open) return
+    itemRefs.current[selectedIndex]?.scrollIntoView({ block: 'nearest' })
+  }, [open, selectedIndex])
 
   useEffect(() => {
     if (!open) return
@@ -154,51 +262,74 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 bg-black/40 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs animate-backdrop-in"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Bảng lệnh tìm nhanh"
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-stone-200 bg-white text-[#37352f] shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/98 dark:bg-[#1c1c1a]/98 text-[#2c2b28] dark:text-stone-200 shadow-2xl overflow-hidden animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200/80">
-          <Search className="w-4 h-4 text-stone-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200/80 dark:border-stone-800">
+          <Search className="w-4 h-4 text-stone-400 dark:text-stone-500 shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm nhanh ứng dụng (VD: cổ phiếu, book, statistic)..."
-            className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400"
+            placeholder="Tìm công cụ hoặc gõ lệnh (VD: co phieu, telegram, dark, danh muc)..."
+            className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400 dark:placeholder:text-stone-500 text-[#191919] dark:text-stone-100"
           />
           <button
+            type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="p-1 rounded-md text-stone-400 hover:text-stone-700 cursor-pointer"
+            className="p-1 rounded-md text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-[360px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center text-sm text-stone-500">
+            <div className="py-10 text-center text-sm text-stone-500 dark:text-stone-400">
               Không tìm thấy kết quả phù hợp với &ldquo;{query}&rdquo;
             </div>
           ) : (
             filtered.map((item, idx) => {
               const active = idx === selectedIndex
+              const showCategoryHeader =
+                idx === 0 || filtered[idx - 1].category !== item.category
+
               const rowClass = `w-full text-left flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer ${
-                active ? 'bg-stone-100 text-[#191919]' : 'text-[#37352f]'
+                active
+                  ? 'bg-stone-100 dark:bg-stone-800/90 text-[#191919] dark:text-stone-100'
+                  : 'text-[#2c2b28] dark:text-stone-300'
               }`
+
+              const iconBadgeClass =
+                item.accentClass ??
+                'bg-stone-100 dark:bg-stone-800/90 border border-stone-200/70 dark:border-stone-700/70 text-stone-600 dark:text-stone-300'
 
               const content = (
                 <>
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-2 rounded-lg shrink-0 bg-stone-100 text-stone-600">
+                    <div className={`p-2 rounded-lg shrink-0 ${iconBadgeClass}`}>
                       {item.actionKind === 'unlock' ? (
                         <Unlock className="w-4 h-4" />
                       ) : item.actionKind === 'lock' ? (
                         <Lock className="w-4 h-4" />
+                      ) : item.actionKind === 'view-index' ? (
+                        <List className="w-4 h-4" />
+                      ) : item.actionKind === 'view-bento' ? (
+                        <LayoutGrid className="w-4 h-4" />
+                      ) : item.actionKind === 'theme' ? (
+                        isDark ? (
+                          <Sun className="w-4 h-4" />
+                        ) : (
+                          <Moon className="w-4 h-4" />
+                        )
                       ) : (
                         item.icon && <AppIcon icon={item.icon} className="w-4 h-4" />
                       )}
@@ -207,10 +338,10 @@ export function CommandPalette({
                       <div className="flex items-center gap-1.5 text-sm font-medium truncate">
                         <span className="truncate">{item.title}</span>
                         {item.isPrivate && (
-                          <Lock className="w-3 h-3 text-stone-400 shrink-0" />
+                          <Lock className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         )}
                       </div>
-                      <div className="text-xs text-stone-500 truncate">
+                      <div className="text-xs text-stone-500 dark:text-stone-400 truncate">
                         {item.subtitle}
                       </div>
                     </div>
@@ -218,7 +349,7 @@ export function CommandPalette({
 
                   <div className="flex items-center gap-2 shrink-0">
                     {item.shortcut && (
-                      <kbd className="px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-stone-200 bg-white text-stone-500">
+                      <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400">
                         {item.shortcut}
                       </kbd>
                     )}
@@ -227,40 +358,49 @@ export function CommandPalette({
                 </>
               )
 
-              if (item.onSelect) {
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    onClick={item.onSelect}
-                    className={rowClass}
-                  >
-                    {content}
-                  </button>
-                )
-              }
-
               return (
-                <a
-                  key={item.id}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  onClick={onClose}
-                  className={rowClass}
-                >
-                  {content}
-                </a>
+                <div key={item.id}>
+                  {showCategoryHeader && (
+                    <div className="px-3 pt-2.5 pb-1 text-[10px] font-mono-code uppercase tracking-[0.1em] text-stone-400 dark:text-stone-500">
+                      {item.category}
+                    </div>
+                  )}
+                  {item.onSelect ? (
+                    <button
+                      ref={(el) => {
+                        itemRefs.current[idx] = el
+                      }}
+                      type="button"
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      onClick={item.onSelect}
+                      className={rowClass}
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <a
+                      ref={(el) => {
+                        itemRefs.current[idx] = el
+                      }}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      onClick={onClose}
+                      className={rowClass}
+                    >
+                      {content}
+                    </a>
+                  )}
+                </div>
               )
             })
           )}
         </div>
 
-        <div className="flex items-center justify-between px-4 py-2.5 text-[11px] text-stone-500 border-t border-stone-200/80">
+        <div className="flex items-center justify-between px-4 py-2.5 text-[11px] text-stone-500 dark:text-stone-400 border-t border-stone-200/80 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-900/40">
           <span className="inline-flex items-center gap-1.5">
-            <CornerDownLeft className="w-3 h-3" /> Enter để mở
+            <CornerDownLeft className="w-3 h-3" /> Enter thực thi
           </span>
           <span>↑↓ di chuyển · Esc đóng</span>
         </div>

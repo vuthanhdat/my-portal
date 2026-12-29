@@ -6,9 +6,23 @@
     <title>Đạt Vũ — datvu.io.vn</title>
     <meta
       name="description"
-      content="Portal cá nhân của Đạt Vũ — Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary và Statistic."
+      content="Portal cá nhân của Đạt Vũ — Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary, Statistic và Info-Gate."
     />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('portal-theme')
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var isDark = saved === 'dark' || (!saved && prefersDark)
+          if (isDark) {
+            document.documentElement.classList.add('dark')
+            var meta = document.querySelector('meta[name="theme-color"]')
+            if (meta) meta.setAttribute('content', '#121211')
+          }
+        } catch (e) {}
+      })()
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,7 +35,7 @@
     <meta property="og:title" content="Đạt Vũ — Bàn làm việc số cá nhân" />
     <meta
       property="og:description"
-      content="Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary và Statistic."
+      content="Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary, Statistic và Info-Gate."
     />
     <meta property="og:image" content="https://datvu.io.vn/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,14 +46,14 @@
     <meta name="twitter:title" content="Đạt Vũ — Bàn làm việc số cá nhân" />
     <meta
       name="twitter:description"
-      content="Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary và Statistic."
+      content="Nơi tập hợp các ứng dụng về Định giá cổ phiếu, Book Summary, Statistic và Info-Gate."
     />
     <meta name="twitter:image" content="https://datvu.io.vn/og-image.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
       rel="stylesheet"
     />
   </head>
