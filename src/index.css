@@ -6,12 +6,155 @@
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* 1. Default scene: Paper */
+    --scene-bg: #f7f6f2;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(231, 229, 228, 0.9);
+    --card-hover-border: rgba(214, 211, 209, 1);
+    --glass-bar-bg: rgba(255, 255, 255, 0.78);
+    --plaque-bg: rgba(255, 255, 255, 0.78);
+  }
+
+  html.dark {
+    --scene-bg: #121211;
+    --card-bg: rgba(26, 26, 24, 0.92);
+    --card-border: rgba(41, 37, 36, 0.95);
+    --card-hover-border: rgba(68, 64, 60, 1);
+    --glass-bar-bg: rgba(24, 24, 22, 0.78);
+    --plaque-bg: rgba(26, 26, 24, 0.82);
+  }
+
+  /* 2. Summer Breeze */
+  html[data-scene="summer"]:not(.dark) {
+    --scene-bg: #eafaf6;
+    --card-bg: rgba(255, 255, 255, 0.68);
+    --card-border: rgba(20, 184, 166, 0.22);
+    --card-hover-border: rgba(13, 148, 136, 0.44);
+    --glass-bar-bg: rgba(255, 255, 255, 0.66);
+    --plaque-bg: rgba(255, 255, 255, 0.65);
+  }
+  html[data-scene="summer"].dark {
+    --scene-bg: #06191d;
+    --card-bg: rgba(9, 30, 35, 0.68);
+    --card-border: rgba(45, 212, 191, 0.17);
+    --card-hover-border: rgba(45, 212, 191, 0.38);
+    --glass-bar-bg: rgba(8, 26, 31, 0.72);
+    --plaque-bg: rgba(9, 30, 35, 0.68);
+  }
+
+  /* 3. Warm Sunset */
+  html[data-scene="sunset"]:not(.dark) {
+    --scene-bg: #fff1e6;
+    --card-bg: rgba(255, 252, 249, 0.7);
+    --card-border: rgba(249, 115, 22, 0.22);
+    --card-hover-border: rgba(234, 88, 12, 0.44);
+    --glass-bar-bg: rgba(255, 250, 246, 0.68);
+    --plaque-bg: rgba(255, 251, 247, 0.66);
+  }
+  html[data-scene="sunset"].dark {
+    --scene-bg: #170c14;
+    --card-bg: rgba(31, 16, 26, 0.68);
+    --card-border: rgba(251, 146, 60, 0.18);
+    --card-hover-border: rgba(251, 113, 133, 0.38);
+    --glass-bar-bg: rgba(26, 13, 22, 0.74);
+    --plaque-bg: rgba(31, 16, 26, 0.68);
+  }
+
+  /* 4. Solar System / Cosmos */
+  html[data-scene="cosmos"]:not(.dark) {
+    --scene-bg: #eef2ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(99, 102, 241, 0.2);
+    --card-hover-border: rgba(79, 70, 229, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="cosmos"].dark {
+    --scene-bg: #060813;
+    --card-bg: rgba(13, 18, 34, 0.66);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --card-hover-border: rgba(251, 191, 36, 0.36);
+    --glass-bar-bg: rgba(10, 14, 28, 0.72);
+    --plaque-bg: rgba(13, 18, 34, 0.68);
+  }
+
+  /* 5. Aurora Borealis */
+  html[data-scene="aurora"]:not(.dark) {
+    --scene-bg: #e8faf4;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(16, 185, 129, 0.22);
+    --card-hover-border: rgba(14, 165, 233, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.68);
+    --plaque-bg: rgba(255, 255, 255, 0.66);
+  }
+  html[data-scene="aurora"].dark {
+    --scene-bg: #040d17;
+    --card-bg: rgba(8, 22, 34, 0.66);
+    --card-border: rgba(52, 211, 153, 0.18);
+    --card-hover-border: rgba(56, 189, 248, 0.4);
+    --glass-bar-bg: rgba(6, 18, 28, 0.72);
+    --plaque-bg: rgba(8, 22, 34, 0.68);
+  }
+
+  /* 6. Sakura Dawn */
+  html[data-scene="sakura"]:not(.dark) {
+    --scene-bg: #fff5f7;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(244, 114, 182, 0.22);
+    --card-hover-border: rgba(236, 72, 153, 0.42);
+    --glass-bar-bg: rgba(255, 252, 253, 0.7);
+    --plaque-bg: rgba(255, 253, 254, 0.68);
+  }
+  html[data-scene="sakura"].dark {
+    --scene-bg: #150d17;
+    --card-bg: rgba(29, 17, 32, 0.68);
+    --card-border: rgba(244, 114, 182, 0.18);
+    --card-hover-border: rgba(244, 114, 182, 0.38);
+    --glass-bar-bg: rgba(24, 14, 27, 0.74);
+    --plaque-bg: rgba(29, 17, 32, 0.68);
+  }
+
+  /* 7. Cyber Holo-Grid */
+  html[data-scene="cyber"]:not(.dark) {
+    --scene-bg: #eef2ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(6, 182, 212, 0.25);
+    --card-hover-border: rgba(139, 92, 246, 0.45);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="cyber"].dark {
+    --scene-bg: #070814;
+    --card-bg: rgba(13, 15, 32, 0.68);
+    --card-border: rgba(34, 211, 238, 0.18);
+    --card-hover-border: rgba(168, 85, 247, 0.44);
+    --glass-bar-bg: rgba(10, 12, 26, 0.74);
+    --plaque-bg: rgba(13, 15, 32, 0.7);
+  }
+
+  /* 8. Midnight Rain & City Bokeh */
+  html[data-scene="rain"]:not(.dark) {
+    --scene-bg: #edf2f7;
+    --card-bg: rgba(255, 255, 255, 0.74);
+    --card-border: rgba(100, 116, 139, 0.22);
+    --card-hover-border: rgba(56, 189, 248, 0.44);
+    --glass-bar-bg: rgba(255, 255, 255, 0.72);
+    --plaque-bg: rgba(255, 255, 255, 0.7);
+  }
+  html[data-scene="rain"].dark {
+    --scene-bg: #0a0f1a;
+    --card-bg: rgba(16, 23, 38, 0.68);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --card-hover-border: rgba(56, 189, 248, 0.38);
+    --glass-bar-bg: rgba(13, 19, 32, 0.74);
+    --plaque-bg: rgba(16, 23, 38, 0.7);
   }
 
   html {
     font-family: var(--font-sans);
     color: #2c2b28;
-    background-color: #f7f6f2;
+    background-color: var(--scene-bg);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -19,8 +162,30 @@
 
   html.dark {
     color: #dfdeda;
-    background-color: #121211;
   }
+}
+
+/* Circular wave View Transition for theme & light/dark switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Suppress element-level CSS transitions while capturing View Transition snapshots */
+html.vt-switching,
+html.vt-switching *,
+html.vt-switching *::before,
+html.vt-switching *::after {
+  transition-duration: 0s !important;
 }
 
 .font-serif-editorial {
@@ -31,18 +196,41 @@
   font-family: var(--font-mono);
 }
 
-/* Tactile architectural paper & dark obsidian desk */
-.editorial-paper {
-  position: relative;
-  background-color: #f7f6f2;
+/* Frosted adaptive surfaces */
+.scene-glass-bar {
+  background-color: var(--glass-bar-bg);
+  border-color: var(--card-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.scene-plaque {
+  background-color: var(--plaque-bg);
+  border-color: var(--card-border);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+.scene-card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+.scene-card:hover {
+  border-color: var(--card-hover-border);
+}
+
+/* Tactile architectural paper (for 'paper' scene) */
+.editorial-paper-dots {
   background-image:
     radial-gradient(ellipse 80% 420px at 50% -110px, rgba(16, 185, 129, 0.065), rgba(217, 119, 6, 0.035) 45%, transparent 75%),
     radial-gradient(rgba(44, 43, 40, 0.055) 1px, transparent 0);
   background-size: 100% 100%, 22px 22px;
 }
 
-.dark .editorial-paper {
-  background-color: #121211;
+.dark .editorial-paper-dots {
   background-image:
     radial-gradient(ellipse 80% 440px at 50% -120px, rgba(16, 185, 129, 0.11), rgba(99, 102, 241, 0.05) 45%, transparent 75%),
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
@@ -51,7 +239,7 @@
 
 /* Subtle paper grain overlay */
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
 }
 
 /* Cursor-tracking spotlight card */
@@ -78,6 +266,182 @@
 
 .spotlight-card:hover::before {
   opacity: 1;
+}
+
+/* 3D Perspective Cyber Grid Plane */
+.cyber-grid-plane {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: -25%;
+  height: 78%;
+  transform-origin: 50% 0%;
+  transform: perspective(460px) rotateX(68deg);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 28%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 28%, black 100%);
+  animation: grid-scroll 4.5s linear infinite;
+}
+
+/* Ambient & Celestial Keyframes */
+@keyframes grid-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 56px;
+  }
+}
+
+@keyframes aurora-ribbon {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) skewX(-8deg) scaleY(1);
+  }
+  50% {
+    transform: translate3d(5%, -14px, 0) skewX(8deg) scaleY(1.18);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-140px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rain-drop {
+  0% {
+    transform: translate3d(0, -18vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-90px, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, -28px, 0) scale(1.07);
+  }
+}
+
+@keyframes float-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-42px, 24px, 0) scale(1.09);
+  }
+}
+
+@keyframes wave-sway {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-2.5%) translateY(6px);
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes comet-streak {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0.4);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.95;
+  }
+  18% {
+    transform: translate3d(-460px, 245px, 0) rotate(-28deg) scaleX(1.1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-460px, 245px, 0) rotate(-28deg) scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes mote-rise {
+  0% {
+    transform: translateY(20px) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.15);
+    opacity: 0;
+  }
 }
 
 @keyframes backdrop-in {
@@ -139,6 +503,54 @@
   }
 }
 
+.animate-aurora {
+  animation: aurora-ribbon 16s ease-in-out infinite;
+}
+
+.animate-petal {
+  animation: petal-fall linear infinite;
+}
+
+.animate-rain {
+  animation: rain-drop linear infinite;
+}
+
+.animate-ripple {
+  animation: ripple-expand 4.5s ease-out infinite;
+}
+
+.animate-orbit {
+  animation: orbit-cw linear infinite;
+}
+
+.animate-drift-a {
+  animation: float-drift-a 22s ease-in-out infinite;
+}
+
+.animate-drift-b {
+  animation: float-drift-b 28s ease-in-out infinite;
+}
+
+.animate-wave-sway {
+  animation: wave-sway 16s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 7s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: star-twinkle 4.5s ease-in-out infinite;
+}
+
+.animate-comet {
+  animation: comet-streak 11s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.animate-mote {
+  animation: mote-rise 12s ease-in-out infinite;
+}
+
 .animate-backdrop-in {
   animation: backdrop-in 150ms ease-out;
 }
@@ -160,6 +572,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cyber-grid-plane,
+  .animate-aurora,
+  .animate-petal,
+  .animate-rain,
+  .animate-ripple,
+  .animate-orbit,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-wave-sway,
+  .animate-sun-pulse,
+  .animate-twinkle,
+  .animate-comet,
+  .animate-mote,
   .animate-backdrop-in,
   .animate-modal-in,
   .animate-toast-in,

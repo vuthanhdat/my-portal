@@ -6,6 +6,7 @@ import {
   List,
   Lock,
   Moon,
+  Palette,
   Search,
   Sun,
   Unlock,
@@ -25,6 +26,7 @@ interface CommandPaletteProps {
   onLockPrivate: () => void
   isDark: boolean
   onToggleTheme: () => void
+  onCycleScene: () => void
   viewMode: ViewMode
   onChangeViewMode: (mode: ViewMode) => void
 }
@@ -41,7 +43,7 @@ interface SearchItem {
   accentClass?: string
   isPrivate?: boolean
   searchText: string
-  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index'
+  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index' | 'scene'
 }
 
 function normalizeText(value: string): string {
@@ -61,6 +63,7 @@ export function CommandPalette({
   onLockPrivate,
   isDark,
   onToggleTheme,
+  onCycleScene,
   viewMode,
   onChangeViewMode,
 }: CommandPaletteProps) {
@@ -119,6 +122,21 @@ export function CommandPalette({
   }, [apps])
 
   const systemItems = useMemo<SearchItem[]>(() => {
+    const cycleSceneAction: SearchItem = {
+      id: '__cycle-scene',
+      title: 'Đổi theme',
+      subtitle: 'Chuyển sang background tiếp theo',
+      category: 'Giao diện & Hệ thống',
+      onSelect: () => {
+        onCycleScene()
+        onClose()
+      },
+      actionKind: 'scene',
+      searchText: normalizeText(
+        'doi theme background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura',
+      ),
+    }
+
     const toggleView: SearchItem =
       viewMode === 'bento'
         ? {
@@ -152,8 +170,8 @@ export function CommandPalette({
 
     const themeAction: SearchItem = {
       id: '__toggle-theme',
-      title: isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối',
-      subtitle: 'Thay đổi chế độ màu sắc của bàn làm việc số',
+      title: isDark ? 'Chuyển sang chế độ Sáng' : 'Chuyển sang chế độ Tối',
+      subtitle: 'Đổi chế độ Sáng / Tối của giao diện hiện tại',
       category: 'Giao diện & Hệ thống',
       onSelect: () => {
         onToggleTheme()
@@ -161,7 +179,7 @@ export function CommandPalette({
       },
       actionKind: 'theme',
       searchText: normalizeText(
-        'giao dien sang toi dark mode light mode theme nen toi nen sang',
+        'giao dien sang toi dark mode light mode nen toi nen sang',
       ),
     }
 
@@ -189,8 +207,9 @@ export function CommandPalette({
           ),
         }
 
-    return [toggleView, themeAction, privateAction]
+    return [cycleSceneAction, toggleView, themeAction, privateAction]
   }, [
+    onCycleScene,
     viewMode,
     onChangeViewMode,
     onClose,
@@ -209,7 +228,9 @@ export function CommandPalette({
         : systemItems.filter((item) => item.actionKind !== 'unlock')
       return [...appItems, ...defaultSystem]
     }
-    return [...appItems, ...systemItems].filter((item) => item.searchText.includes(q))
+    return [...appItems, ...systemItems].filter((item) =>
+      item.searchText.includes(q),
+    )
   }, [appItems, systemItems, query, isPrivateUnlocked])
 
   useEffect(() => {
@@ -262,23 +283,23 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[11vh] px-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs animate-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Bảng lệnh tìm nhanh"
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-stone-200 dark:border-stone-800 bg-white/98 dark:bg-[#1c1c1a]/98 text-[#2c2b28] dark:text-stone-200 shadow-2xl overflow-hidden animate-modal-in"
+        className="w-full max-w-xl rounded-2xl border border-stone-200 dark:border-white/15 bg-white/96 dark:bg-[#161822]/96 backdrop-blur-xl text-[#2c2b28] dark:text-stone-200 shadow-2xl overflow-hidden animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200/80 dark:border-stone-800">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200/80 dark:border-white/10">
           <Search className="w-4 h-4 text-stone-400 dark:text-stone-500 shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm công cụ hoặc gõ lệnh (VD: co phieu, telegram, dark, danh muc)..."
+            placeholder="Tìm công cụ hoặc gõ lệnh (VD: co phieu, telegram, theme, danh muc)..."
             className="w-full bg-transparent text-sm outline-none placeholder:text-stone-400 dark:placeholder:text-stone-500 text-[#191919] dark:text-stone-100"
           />
           <button
@@ -291,7 +312,7 @@ export function CommandPalette({
           </button>
         </div>
 
-        <div className="max-h-[360px] overflow-y-auto p-2">
+        <div className="max-h-[380px] overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <div className="py-10 text-center text-sm text-stone-500 dark:text-stone-400">
               Không tìm thấy kết quả phù hợp với &ldquo;{query}&rdquo;
@@ -304,13 +325,13 @@ export function CommandPalette({
 
               const rowClass = `w-full text-left flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer ${
                 active
-                  ? 'bg-stone-100 dark:bg-stone-800/90 text-[#191919] dark:text-stone-100'
+                  ? 'bg-stone-900/[0.06] dark:bg-white/10 text-[#191919] dark:text-stone-100'
                   : 'text-[#2c2b28] dark:text-stone-300'
               }`
 
               const iconBadgeClass =
                 item.accentClass ??
-                'bg-stone-100 dark:bg-stone-800/90 border border-stone-200/70 dark:border-stone-700/70 text-stone-600 dark:text-stone-300'
+                'bg-stone-100 dark:bg-white/10 border border-stone-200/70 dark:border-white/10 text-stone-600 dark:text-stone-300'
 
               const content = (
                 <>
@@ -320,6 +341,8 @@ export function CommandPalette({
                         <Unlock className="w-4 h-4" />
                       ) : item.actionKind === 'lock' ? (
                         <Lock className="w-4 h-4" />
+                      ) : item.actionKind === 'scene' ? (
+                        <Palette className="w-4 h-4" />
                       ) : item.actionKind === 'view-index' ? (
                         <List className="w-4 h-4" />
                       ) : item.actionKind === 'view-bento' ? (
@@ -349,7 +372,7 @@ export function CommandPalette({
 
                   <div className="flex items-center gap-2 shrink-0">
                     {item.shortcut && (
-                      <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-500 dark:text-stone-400">
+                      <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-stone-200 dark:border-white/15 bg-white dark:bg-white/10 text-stone-500 dark:text-stone-300">
                         {item.shortcut}
                       </kbd>
                     )}
@@ -398,7 +421,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between px-4 py-2.5 text-[11px] text-stone-500 dark:text-stone-400 border-t border-stone-200/80 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-900/40">
+        <div className="flex items-center justify-between px-4 py-2.5 text-[11px] text-stone-500 dark:text-stone-400 border-t border-stone-200/80 dark:border-white/10 bg-stone-50/50 dark:bg-black/20">
           <span className="inline-flex items-center gap-1.5">
             <CornerDownLeft className="w-3 h-3" /> Enter thực thi
           </span>

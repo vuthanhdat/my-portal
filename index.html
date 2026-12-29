@@ -12,13 +12,30 @@
     <script>
       ;(function () {
         try {
+          var scene = localStorage.getItem('portal-scene') || 'paper'
+          document.documentElement.setAttribute('data-scene', scene)
           var saved = localStorage.getItem('portal-theme')
+          var darkScenes = { cosmos: 1, aurora: 1, cyber: 1, rain: 1 }
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          var isDark = saved === 'dark' || (!saved && prefersDark)
+          var isDark =
+            saved === 'dark' ||
+            (!saved && (Boolean(darkScenes[scene]) || prefersDark))
           if (isDark) {
             document.documentElement.classList.add('dark')
-            var meta = document.querySelector('meta[name="theme-color"]')
-            if (meta) meta.setAttribute('content', '#121211')
+          }
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) {
+            var colors = {
+              paper: isDark ? '#121211' : '#f7f6f2',
+              summer: isDark ? '#06191d' : '#eafaf6',
+              sunset: isDark ? '#170c14' : '#fff1e6',
+              cosmos: isDark ? '#060813' : '#eef2ff',
+              aurora: isDark ? '#040d17' : '#e8faf4',
+              sakura: isDark ? '#150d17' : '#fff5f7',
+              cyber: isDark ? '#070814' : '#eef2ff',
+              rain: isDark ? '#0a0f1a' : '#edf2f7',
+            }
+            meta.setAttribute('content', colors[scene] || (isDark ? '#121211' : '#f7f6f2'))
           }
         } catch (e) {}
       })()

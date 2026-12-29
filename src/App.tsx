@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { SCENE_THEMES, type SceneTheme } from './components/AmbientBackground'
 import { CommandPalette } from './components/CommandPalette'
 import { PrivateUnlockModal } from './components/PrivateUnlockModal'
 import { EditorialView, type ViewMode } from './components/themes/EditorialView'
@@ -15,6 +17,19 @@ function getInitialDark(): boolean {
   return document.documentElement.classList.contains('dark')
 }
 
+function getInitialScene(): SceneTheme {
+  if (typeof window === 'undefined') return 'paper'
+  try {
+    const saved = localStorage.getItem('portal-scene')
+    if (SCENE_THEMES.some((t) => t.id === saved)) {
+      return saved as SceneTheme
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return 'paper'
+}
+
 function getInitialViewMode(): ViewMode {
   if (typeof window === 'undefined') return 'bento'
   try {
@@ -28,6 +43,28 @@ function getInitialViewMode(): ViewMode {
 function detectMac(): boolean {
   if (typeof navigator === 'undefined') return false
   return /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)
+}
+
+interface ViewTransitionHandle {
+  ready: Promise<void>
+  finished: Promise<void>
+  skipTransition: () => void
+}
+
+interface TransitionOrigin {
+  x: number
+  y: number
+}
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (updateCallback: () => void) => ViewTransitionHandle
+}
+
+function syncMetaThemeColor(scene: SceneTheme, isDark: boolean) {
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (!meta) return
+  const sceneMeta = SCENE_THEMES.find((s) => s.id === scene) ?? SCENE_THEMES[0]
+  meta.setAttribute('content', isDark ? sceneMeta.themeColorDark : sceneMeta.themeColorLight)
 }
 
 interface PrivateAppsResponse {
@@ -52,13 +89,81 @@ export default function App() {
   const [privateApps, setPrivateApps] = useState<PortalApp[]>([])
   const [now, setNow] = useState(() => new Date())
   const [isDark, setIsDark] = useState(getInitialDark)
+  const [scene, setScene] = useState<SceneTheme>(getInitialScene)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
   const [toast, setToast] = useState<string | null>(null)
   const [activeShortcut, setActiveShortcut] = useState<string | null>(null)
   const toastTimerRef = useRef<number | null>(null)
   const shortcutTimerRef = useRef<number | null>(null)
+  const activeVtRef = useRef<ViewTransitionHandle | null>(null)
 
   const isMac = useMemo(() => detectMac(), [])
+
+  const runSmoothTransition = useCallback(
+    (applyDomAndState: () => void, origin?: TransitionOrigin) => {
+      const doc = document as ViewTransitionDocument
+
+      if (!doc.startViewTransition) {
+        applyDomAndState()
+        return
+      }
+
+      if (activeVtRef.current) {
+        try {
+          activeVtRef.current.skipTransition()
+        } catch {
+          // Ignore if already finished
+        }
+      }
+
+      const x = origin?.x ?? window.innerWidth - 120
+      const y = origin?.y ?? 36
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      )
+
+      document.documentElement.classList.add('vt-switching')
+      const vt = doc.startViewTransition(() => {
+        flushSync(() => {
+          applyDomAndState()
+        })
+      })
+      activeVtRef.current = vt
+
+      vt.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 1100,
+              easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            },
+          )
+        })
+        .catch(() => {
+          // Ignore if skipped
+        })
+
+      vt.finished
+        .catch(() => {
+          // Ignore skipped transition rejection
+        })
+        .finally(() => {
+          if (activeVtRef.current === vt) {
+            activeVtRef.current = null
+            document.documentElement.classList.remove('vt-switching')
+          }
+        })
+    },
+    [],
+  )
 
   const showToast = useCallback((message: string) => {
     setToast(message)
@@ -69,26 +174,58 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-scene', scene)
+  }, [scene])
+
+  useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
       if (shortcutTimerRef.current) window.clearTimeout(shortcutTimerRef.current)
     }
   }, [])
 
-  const toggleTheme = useCallback(() => {
-    setIsDark((prev) => {
-      const next = !prev
-      document.documentElement.classList.toggle('dark', next)
+  const toggleTheme = useCallback(
+    (origin?: TransitionOrigin) => {
+      const next = !document.documentElement.classList.contains('dark')
+      runSmoothTransition(() => {
+        document.documentElement.classList.toggle('dark', next)
+        setIsDark(next)
+        syncMetaThemeColor(scene, next)
+      }, origin)
       try {
         localStorage.setItem('portal-theme', next ? 'dark' : 'light')
       } catch {
         // Ignore storage errors
       }
-      const meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', next ? '#121211' : '#f7f6f2')
-      return next
-    })
-  }, [])
+    },
+    [scene, runSmoothTransition],
+  )
+
+  const handleCycleScene = useCallback(
+    (origin?: TransitionOrigin) => {
+      const currentAttr = document.documentElement.getAttribute('data-scene') || scene
+      const idx = SCENE_THEMES.findIndex((s) => s.id === currentAttr)
+      const nextMeta = SCENE_THEMES[(idx + 1) % SCENE_THEMES.length]
+      const nextScene = nextMeta.id
+      const nextDark = nextMeta.preferredDark
+
+      runSmoothTransition(() => {
+        document.documentElement.setAttribute('data-scene', nextScene)
+        document.documentElement.classList.toggle('dark', nextDark)
+        setScene(nextScene)
+        setIsDark(nextDark)
+        syncMetaThemeColor(nextScene, nextDark)
+      }, origin)
+
+      try {
+        localStorage.setItem('portal-scene', nextScene)
+        localStorage.setItem('portal-theme', nextDark ? 'dark' : 'light')
+      } catch {
+        // Ignore storage errors
+      }
+    },
+    [scene, runSmoothTransition],
+  )
 
   const handleChangeViewMode = useCallback((mode: ViewMode) => {
     setViewMode(mode)
@@ -253,6 +390,8 @@ export default function App() {
         onLockPrivate={handleLock}
         isDark={isDark}
         onToggleTheme={toggleTheme}
+        scene={scene}
+        onCycleScene={handleCycleScene}
         isMac={isMac}
         viewMode={viewMode}
         onChangeViewMode={handleChangeViewMode}
@@ -274,7 +413,8 @@ export default function App() {
           void handleLock()
         }}
         isDark={isDark}
-        onToggleTheme={toggleTheme}
+        onToggleTheme={() => toggleTheme()}
+        onCycleScene={() => handleCycleScene()}
         viewMode={viewMode}
         onChangeViewMode={handleChangeViewMode}
       />
@@ -289,7 +429,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-full border border-stone-200/80 dark:border-stone-700 bg-[#191919] dark:bg-stone-100 px-4 py-2 text-xs font-medium text-white dark:text-[#191919] shadow-xl animate-toast-in"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-full border border-stone-200/80 dark:border-white/15 bg-[#191919]/95 dark:bg-stone-100/95 backdrop-blur-md px-4 py-2 text-xs font-medium text-white dark:text-[#191919] shadow-xl animate-toast-in"
         >
           {toast}
         </div>
