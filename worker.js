@@ -375,12 +375,17 @@ async function handleJishoLookup(request) {
 
     const jishoRes = await fetch(jishoUrl, {
       headers: {
-        'User-Agent': 'datvu-portal-dictionary/1.0',
-        Accept: 'application/json',
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'application/json, text/plain, */*',
+        'Accept-Language': 'en-US,en;q=0.9,ja;q=0.8',
       },
     })
     if (!jishoRes.ok) {
-      return jsonResponse({ error: 'Không thể kết nối từ điển Jisho.' }, 502)
+      if (isRandom) {
+        return jsonResponse({ entries: [], fallback: true }, 200)
+      }
+      return jsonResponse({ error: 'Từ điển Jisho tạm thời bận, thử lại sau vài giây.' }, 200)
     }
 
     const payload = await jishoRes.json()
@@ -430,7 +435,10 @@ async function handleJishoLookup(request) {
     return jsonResponse({ entries })
   } catch (err) {
     console.error('[jisho] Lookup failed:', err)
-    return jsonResponse({ error: 'Lỗi tra cứu từ điển.' }, 502)
+    if (isRandom) {
+      return jsonResponse({ entries: [], fallback: true }, 200)
+    }
+    return jsonResponse({ error: 'Không thể kết nối từ điển lúc này.' }, 200)
   }
 }
 
@@ -446,6 +454,18 @@ export default {
     if (url.pathname === '/api/jisho') {
       return handleJishoLookup(request)
     }
-    return env.ASSETS.fetch(request)
+
+    const res = await env.ASSETS.fetch(request)
+    const contentType = res.headers.get('content-type') || ''
+    if (contentType.includes('text/html')) {
+      const headers = new Headers(res.headers)
+      headers.set('Cache-Control', 'no-cache, must-revalidate')
+      return new Response(res.body, {
+        status: res.status,
+        statusText: res.statusText,
+        headers,
+      })
+    }
+    return res
   },
 }
