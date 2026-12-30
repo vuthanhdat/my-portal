@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import privateAppsHandler from './api/private-apps'
 import defaultThemeHandler from './api/default-theme'
+import jishoHandler from './api/jisho'
 
 function localPrivateApiPlugin(): Plugin {
   return {
@@ -29,6 +30,10 @@ function localPrivateApiPlugin(): Plugin {
       server.middlewares.use('/api/default-theme', async (req, res) => {
         syncEnv()
         await defaultThemeHandler(req, res)
+      })
+
+      server.middlewares.use('/api/jisho', async (req, res) => {
+        await jishoHandler(req, res)
       })
     },
   }

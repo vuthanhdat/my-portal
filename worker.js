@@ -318,6 +318,122 @@ async function handleDefaultTheme(request, env) {
   })
 }
 
+async function translateLinesToVi(lines) {
+  if (!lines.length) return []
+  try {
+    const joined = lines.join('\n')
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(joined)}`
+    const res = await fetch(url)
+    if (!res.ok) return []
+    const data = await res.json()
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return []
+    const full = data[0].map((part) => (Array.isArray(part) ? part[0] : '')).join('')
+    return full.split('\n').map((s) => s.trim())
+  } catch {
+    return []
+  }
+}
+
+const JLPT_PAGE_RANGES = {
+  n5: 32,
+  n4: 28,
+  n3: 80,
+  n2: 80,
+  n1: 140,
+}
+
+async function handleJishoLookup(request) {
+  if (request.method !== 'GET') {
+    return jsonResponse({ error: 'Method not allowed' }, 405, { Allow: 'GET' })
+  }
+
+  const url = new URL(request.url)
+  const isRandom = url.searchParams.get('random') === '1'
+  const levelParam = (url.searchParams.get('level') || 'all').toLowerCase()
+  const query = (url.searchParams.get('q') || '').trim()
+
+  if (!isRandom && !query) {
+    return jsonResponse({ entries: [] })
+  }
+
+  try {
+    let jishoUrl = ''
+    if (isRandom) {
+      const levels = Object.keys(JLPT_PAGE_RANGES)
+      const chosenLevel =
+        levelParam in JLPT_PAGE_RANGES
+          ? levelParam
+          : levels[Math.floor(Math.random() * levels.length)]
+      const maxPage = JLPT_PAGE_RANGES[chosenLevel]
+      const page = 1 + Math.floor(Math.random() * maxPage)
+      jishoUrl = `https://jisho.org/api/v1/search/words?keyword=${encodeURIComponent(
+        `#jlpt-${chosenLevel}`,
+      )}&page=${page}`
+    } else {
+      jishoUrl = `https://jisho.org/api/v1/search/words?keyword=${encodeURIComponent(query)}`
+    }
+
+    const jishoRes = await fetch(jishoUrl, {
+      headers: {
+        'User-Agent': 'datvu-portal-dictionary/1.0',
+        Accept: 'application/json',
+      },
+    })
+    if (!jishoRes.ok) {
+      return jsonResponse({ error: 'Không thể kết nối từ điển Jisho.' }, 502)
+    }
+
+    const payload = await jishoRes.json()
+    let rawList = Array.isArray(payload.data) ? payload.data : []
+
+    if (isRandom) {
+      if (rawList.length > 0) {
+        const picked = rawList[Math.floor(Math.random() * rawList.length)]
+        rawList = [picked]
+      }
+    } else {
+      rawList = rawList.slice(0, 6)
+    }
+
+    const parsed = rawList.map((item) => {
+      const jp = Array.isArray(item.japanese) && item.japanese[0] ? item.japanese[0] : {}
+      const word = jp.word || jp.reading || ''
+      const reading = jp.reading || ''
+      const jlptRaw = Array.isArray(item.jlpt) && item.jlpt[0] ? String(item.jlpt[0]) : ''
+      const jlpt = jlptRaw.replace(/^jlpt-/i, '').toUpperCase()
+      const senses = Array.isArray(item.senses) ? item.senses.slice(0, 2) : []
+      const enDefs = senses
+        .map((s) =>
+          Array.isArray(s.english_definitions) ? s.english_definitions.slice(0, 3).join(', ') : '',
+        )
+        .filter(Boolean)
+      const pos =
+        senses[0] && Array.isArray(senses[0].parts_of_speech) && senses[0].parts_of_speech[0]
+          ? String(senses[0].parts_of_speech[0])
+          : ''
+
+      return {
+        word,
+        reading,
+        jlpt,
+        pos,
+        en: enDefs.join('; '),
+      }
+    })
+
+    const viList = await translateLinesToVi(parsed.map((p) => p.en || p.word))
+    const entries = parsed.map((p, idx) => ({
+      ...p,
+      vi: viList[idx] || p.en,
+    }))
+
+    return jsonResponse({ entries })
+  } catch (err) {
+    console.error('[jisho] Lookup failed:', err)
+    return jsonResponse({ error: 'Lỗi tra cứu từ điển.' }, 502)
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -326,6 +442,9 @@ export default {
     }
     if (url.pathname === '/api/default-theme') {
       return handleDefaultTheme(request, env)
+    }
+    if (url.pathname === '/api/jisho') {
+      return handleJishoLookup(request)
     }
     return env.ASSETS.fetch(request)
   },

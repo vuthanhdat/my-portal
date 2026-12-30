@@ -6,6 +6,7 @@ import type { SceneTheme, TransitionOrigin, ViewMode } from '../../lib/themes'
 import { AmbientBackground } from '../AmbientBackground'
 import { BentoAppCard, IndexAppRow } from '../portal/AppCard'
 import { HeroSection } from '../portal/HeroSection'
+import { JapaneseDictBar } from '../portal/JapaneseDictBar'
 import { PortalFooter } from '../portal/PortalFooter'
 import { TopBar } from '../portal/TopBar'
 import { WorkspaceToolbar } from '../portal/WorkspaceToolbar'
@@ -207,6 +208,8 @@ export function EditorialView({
           totalShortcutCount={totalShortcutCount}
           activeShortcut={activeShortcut}
         />
+
+        <JapaneseDictBar />
 
         <WorkspaceToolbar
           pillars={allPillars}
