@@ -13,9 +13,10 @@ import {
   X,
 } from 'lucide-react'
 import type { PortalApp } from '../data/portal'
+import { resolveAccent } from '../lib/accents'
+import { formatDisplayHost, normalizeText } from '../lib/text'
+import type { ViewMode } from '../lib/themes'
 import { AppIcon } from './AppIcon'
-import { resolveAccent } from './AppVisual'
-import type { ViewMode } from './themes/EditorialView'
 
 interface CommandPaletteProps {
   open: boolean
@@ -44,14 +45,6 @@ interface SearchItem {
   isPrivate?: boolean
   searchText: string
   actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index' | 'scene'
-}
-
-function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
 }
 
 export function CommandPalette({
@@ -106,7 +99,7 @@ export function CommandPalette({
         result.push({
           id: `${app.id}-${link.label}`,
           title: `${app.name} → ${link.label}`,
-          subtitle: link.url.replace(/^https?:\/\//, ''),
+          subtitle: formatDisplayHost(link.url),
           url: link.url,
           category: 'Lối tắt nhanh',
           icon: app.icon,

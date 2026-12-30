@@ -165,7 +165,11 @@
   }
 }
 
-/* Circular wave View Transition for theme & light/dark switching */
+/* Water-ripple View Transition for theme & light/dark switching */
+::view-transition-group(root) {
+  z-index: 1;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -177,7 +181,69 @@
 }
 
 ::view-transition-new(root) {
-  z-index: 9999;
+  z-index: 2;
+}
+
+::view-transition-group(theme-ripple-1),
+::view-transition-group(theme-ripple-2),
+::view-transition-group(theme-ripple-3),
+::view-transition-group(theme-ripple-4),
+::view-transition-group(theme-ripple-5) {
+  animation: none;
+  overflow: visible;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  transform: none;
+}
+
+::view-transition-group(theme-ripple-1) {
+  z-index: 10;
+}
+
+::view-transition-group(theme-ripple-2) {
+  z-index: 11;
+}
+
+::view-transition-group(theme-ripple-3) {
+  z-index: 12;
+}
+
+::view-transition-group(theme-ripple-4) {
+  z-index: 13;
+}
+
+::view-transition-group(theme-ripple-5) {
+  z-index: 14;
+}
+
+::view-transition-image-pair(theme-ripple-1),
+::view-transition-image-pair(theme-ripple-2),
+::view-transition-image-pair(theme-ripple-3),
+::view-transition-image-pair(theme-ripple-4),
+::view-transition-image-pair(theme-ripple-5) {
+  animation: none;
+  overflow: visible;
+}
+
+::view-transition-old(theme-ripple-1),
+::view-transition-old(theme-ripple-2),
+::view-transition-old(theme-ripple-3),
+::view-transition-old(theme-ripple-4),
+::view-transition-old(theme-ripple-5) {
+  display: none;
+}
+
+::view-transition-new(theme-ripple-1),
+::view-transition-new(theme-ripple-2),
+::view-transition-new(theme-ripple-3),
+::view-transition-new(theme-ripple-4),
+::view-transition-new(theme-ripple-5) {
+  animation: none;
+  transform-origin: 50% 50%;
+  mix-blend-mode: normal;
 }
 
 /* Suppress element-level CSS transitions while capturing View Transition snapshots */

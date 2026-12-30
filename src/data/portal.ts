@@ -59,7 +59,7 @@ export interface ProfileConfig {
 
 /**
  * Chỉnh sửa thông tin cá nhân của bạn tại đây.
- * Toàn bộ 3 giao diện (Editorial, Bento, Command) sẽ tự động cập nhật.
+ * Giao diện portal sẽ tự động cập nhật.
  */
 export const PROFILE: ProfileConfig = {
   name: 'Đạt Vũ',
