@@ -19,6 +19,7 @@ const VALID_THEMES = new Set([
   'kyoto',
   'anime-sky',
   'manga',
+  'saturn',
 ])
 
 const COLOR_PRESETS = {

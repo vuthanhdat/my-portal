@@ -4,6 +4,7 @@ import { HanabiScene, TetNightScene, TetScene } from './scenes/FestiveScenes'
 import { AnimeSkyScene, FujiScene, KyotoScene, MangaScene } from './scenes/JapanScenes'
 import { PaperScene, SakuraScene, SummerScene, SunsetScene } from './scenes/NatureScenes'
 import { AuroraScene, CyberScene, RainScene } from './scenes/NightScenes'
+import { SaturnHorizonScene } from './scenes/SaturnHorizonScene'
 
 interface AmbientBackgroundProps {
   scene: SceneTheme
@@ -40,6 +41,8 @@ export function AmbientBackground({ scene, isDark }: AmbientBackgroundProps) {
       return <AnimeSkyScene isDark={isDark} />
     case 'manga':
       return <MangaScene isDark={isDark} />
+    case 'saturn':
+      return <SaturnHorizonScene isDark={isDark} />
     case 'cosmos':
     default:
       return <CosmosScene isDark={isDark} />

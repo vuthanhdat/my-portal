@@ -3,8 +3,14 @@ import { CommandPalette } from './components/CommandPalette'
 import { PrivateUnlockModal } from './components/PrivateUnlockModal'
 import { ThemeRippleOverlay } from './components/ThemeRippleOverlay'
 import { EditorialView } from './components/themes/EditorialView'
+import { DeskDock } from './components/widgets/DeskDock'
+import { DeskWidgetsLayer } from './components/widgets/DeskWidgetsLayer'
+import { OmikujiModal } from './components/widgets/OmikujiModal'
 import { PORTAL_APPS, type PortalApp } from './data/portal'
 import { useClock } from './hooks/useClock'
+import { useDeskWidgets } from './hooks/useDeskWidgets'
+import { useFocusStudio } from './hooks/useFocusStudio'
+import { useOmikuji } from './hooks/useOmikuji'
 import { usePrivateApps } from './hooks/usePrivateApps'
 import { useThemeTransition } from './hooks/useThemeTransition'
 import { useToast } from './hooks/useToast'
@@ -27,6 +33,9 @@ function detectMac(): boolean {
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [unlockModalOpen, setUnlockModalOpen] = useState(false)
+  const [focusStudioOpen, setFocusStudioOpen] = useState(false)
+  const [widgetsMenuOpen, setWidgetsMenuOpen] = useState(false)
+  const [omikujiOpen, setOmikujiOpen] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
   const [activeShortcut, setActiveShortcut] = useState<string | null>(null)
   const shortcutTimerRef = useRef<number | null>(null)
@@ -47,6 +56,9 @@ export default function App() {
     selectScene,
     saveDefaultScene,
   } = useThemeTransition()
+  const focusStudio = useFocusStudio(scene, showToast)
+  const deskWidgets = useDeskWidgets()
+  const omikuji = useOmikuji()
 
   const handleSetDefaultScene = useCallback(
     async (targetScene: SceneTheme) => {
@@ -164,6 +176,18 @@ export default function App() {
         isDark={isDark}
         onToggleTheme={() => toggleTheme()}
         onCycleScene={() => cycleScene()}
+        onOpenFocusStudio={() => {
+          setPaletteOpen(false)
+          setFocusStudioOpen(true)
+        }}
+        onOpenWidgetsMenu={() => {
+          setPaletteOpen(false)
+          setWidgetsMenuOpen(true)
+        }}
+        onOpenOmikuji={() => {
+          setPaletteOpen(false)
+          setOmikujiOpen(true)
+        }}
         viewMode={viewMode}
         onChangeViewMode={handleChangeViewMode}
       />
@@ -172,6 +196,26 @@ export default function App() {
         open={unlockModalOpen}
         onClose={() => setUnlockModalOpen(false)}
         onUnlock={unlockPrivate}
+      />
+
+      <DeskWidgetsLayer desk={deskWidgets} />
+
+      <DeskDock
+        deskWidgets={deskWidgets}
+        widgetsMenuOpen={widgetsMenuOpen}
+        onWidgetsMenuOpenChange={setWidgetsMenuOpen}
+        focusStudio={focusStudio}
+        focusStudioOpen={focusStudioOpen}
+        onFocusStudioOpenChange={setFocusStudioOpen}
+        omikuji={omikuji}
+        onOpenOmikuji={() => setOmikujiOpen(true)}
+      />
+
+      <OmikujiModal
+        open={omikujiOpen}
+        onClose={() => setOmikujiOpen(false)}
+        omikuji={omikuji}
+        isPrivateUnlocked={isPrivateUnlocked}
       />
 
       <ThemeRippleOverlay rgb={rippleRgb} />

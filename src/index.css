@@ -277,6 +277,24 @@
     --plaque-bg: rgba(22, 22, 30, 0.8);
   }
 
+  /* 16. Sao Thổ Cận Cảnh (Saturn Horizon from Earth) */
+  html[data-scene="saturn"]:not(.dark) {
+    --scene-bg: #e6f1ff;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(180, 130, 70, 0.22);
+    --card-hover-border: rgba(217, 119, 6, 0.44);
+    --glass-bar-bg: rgba(255, 254, 252, 0.68);
+    --plaque-bg: rgba(255, 254, 252, 0.66);
+  }
+  html[data-scene="saturn"].dark {
+    --scene-bg: #050918;
+    --card-bg: rgba(11, 17, 36, 0.62);
+    --card-border: rgba(217, 165, 98, 0.2);
+    --card-hover-border: rgba(253, 224, 152, 0.42);
+    --glass-bar-bg: rgba(9, 14, 30, 0.7);
+    --plaque-bg: rgba(11, 17, 36, 0.66);
+  }
+
   html {
     font-family: var(--font-sans);
     color: #2c2b28;
@@ -657,6 +675,28 @@ html.vt-switching *::after {
   }
 }
 
+@keyframes omikuji-shake {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  15% {
+    transform: rotate(-11deg) translateY(-6px);
+  }
+  30% {
+    transform: rotate(10deg) translateY(3px);
+  }
+  45% {
+    transform: rotate(-9deg) translateY(-5px);
+  }
+  60% {
+    transform: rotate(8deg) translateY(2px);
+  }
+  75% {
+    transform: rotate(-5deg) translateY(-3px);
+  }
+}
+
 @keyframes sun-pulse {
   0%,
   100% {
@@ -863,6 +903,10 @@ html.vt-switching *::after {
 
 .animate-chibi-bob {
   animation: chibi-bob 5.2s ease-in-out infinite;
+}
+
+.animate-omikuji-shake {
+  animation: omikuji-shake 0.65s ease-in-out infinite;
 }
 
 .manga-halftone {

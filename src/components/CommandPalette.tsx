@@ -2,12 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   CornerDownLeft,
+  Headphones,
   LayoutGrid,
   List,
   Lock,
   Moon,
   Palette,
   Search,
+  Sparkles,
+  Sticker,
   Sun,
   Unlock,
   X,
@@ -28,6 +31,9 @@ interface CommandPaletteProps {
   isDark: boolean
   onToggleTheme: () => void
   onCycleScene: () => void
+  onOpenFocusStudio: () => void
+  onOpenWidgetsMenu: () => void
+  onOpenOmikuji: () => void
   viewMode: ViewMode
   onChangeViewMode: (mode: ViewMode) => void
 }
@@ -44,7 +50,7 @@ interface SearchItem {
   accentClass?: string
   isPrivate?: boolean
   searchText: string
-  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index' | 'scene'
+  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index' | 'scene' | 'focus' | 'widgets' | 'omikuji'
 }
 
 export function CommandPalette({
@@ -57,6 +63,9 @@ export function CommandPalette({
   isDark,
   onToggleTheme,
   onCycleScene,
+  onOpenFocusStudio,
+  onOpenWidgetsMenu,
+  onOpenOmikuji,
   viewMode,
   onChangeViewMode,
 }: CommandPaletteProps) {
@@ -115,6 +124,42 @@ export function CommandPalette({
   }, [apps])
 
   const systemItems = useMemo<SearchItem[]>(() => {
+    const focusStudioAction: SearchItem = {
+      id: '__focus-studio',
+      title: 'Mở Studio Tập trung (Âm thanh & Pomodoro)',
+      subtitle: 'White noise, quán cà phê, mưa, chuông gió Nhật, tàu điện và Pomodoro',
+      category: 'Giao diện & Hệ thống',
+      onSelect: onOpenFocusStudio,
+      actionKind: 'focus',
+      searchText: normalizeText(
+        'studio tap trung am thanh white noise brown noise mua sam song bien suoi lua trai gio chuong gio furin de dem cafe ca phe tau dien densha alpha binaural ambient pomodoro timer dong ho focus',
+      ),
+    }
+
+    const widgetsAction: SearchItem = {
+      id: '__desk-widgets',
+      title: 'Mở Giấy nhớ & Sticker Chibi',
+      subtitle: 'Dán sticky notes và sticker chibi lưu riêng trên trình duyệt',
+      category: 'Giao diện & Hệ thống',
+      onSelect: onOpenWidgetsMenu,
+      actionKind: 'widgets',
+      searchText: normalizeText(
+        'giay nho sticky note ghi chu sticker chibi neko shiba dango matcha daruma onigiri widget tien ich',
+      ),
+    }
+
+    const omikujiAction: SearchItem = {
+      id: '__omikuji',
+      title: 'おみくじ · Rút quẻ Omikuji đầu ngày',
+      subtitle: 'Quẻ Nhật – Việt song ngữ (Đại Cát, Trung Cát…)',
+      category: 'Giao diện & Hệ thống',
+      onSelect: onOpenOmikuji,
+      actionKind: 'omikuji',
+      searchText: normalizeText(
+        'omikuji rut que dau ngay dai cat trung cat tieu cat hung nhat ban song ngu fortune',
+      ),
+    }
+
     const cycleSceneAction: SearchItem = {
       id: '__cycle-scene',
       title: 'Đổi theme ngẫu nhiên',
@@ -126,7 +171,7 @@ export function CommandPalette({
       },
       actionKind: 'scene',
       searchText: normalizeText(
-        'doi theme ngau nhien random background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura tet nguyen dan hoa mai den long hanabi phao hoa fuji phu si torii kyoto anime manga chibi nhat ban japan',
+        'doi theme ngau nhien random background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura tet nguyen dan hoa mai den long hanabi phao hoa fuji phu si torii kyoto anime manga chibi nhat ban japan saturn sao tho hanh tinh',
       ),
     }
 
@@ -200,8 +245,11 @@ export function CommandPalette({
           ),
         }
 
-    return [cycleSceneAction, toggleView, themeAction, privateAction]
+    return [focusStudioAction, omikujiAction, widgetsAction, cycleSceneAction, toggleView, themeAction, privateAction]
   }, [
+    onOpenFocusStudio,
+    onOpenOmikuji,
+    onOpenWidgetsMenu,
     onCycleScene,
     viewMode,
     onChangeViewMode,
@@ -334,6 +382,12 @@ export function CommandPalette({
                         <Unlock className="w-4 h-4" />
                       ) : item.actionKind === 'lock' ? (
                         <Lock className="w-4 h-4" />
+                      ) : item.actionKind === 'focus' ? (
+                        <Headphones className="w-4 h-4" />
+                      ) : item.actionKind === 'widgets' ? (
+                        <Sticker className="w-4 h-4" />
+                      ) : item.actionKind === 'omikuji' ? (
+                        <Sparkles className="w-4 h-4" />
                       ) : item.actionKind === 'scene' ? (
                         <Palette className="w-4 h-4" />
                       ) : item.actionKind === 'view-index' ? (

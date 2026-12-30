@@ -18,6 +18,7 @@ const VALID_THEMES = new Set([
   'kyoto',
   'anime-sky',
   'manga',
+  'saturn',
 ])
 
 // In-memory store for local dev testing (production uses Cloudflare KV in worker.js)

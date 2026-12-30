@@ -14,6 +14,7 @@ export type SceneTheme =
   | 'kyoto'
   | 'anime-sky'
   | 'manga'
+  | 'saturn'
 
 export type ViewMode = 'bento' | 'index'
 
@@ -167,6 +168,15 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
     rippleRgb: '236, 72, 153',
     themeColorLight: '#fafaf7',
     themeColorDark: '#111116',
+  },
+  {
+    id: 'saturn',
+    label: 'Sao Thổ Cận Cảnh',
+    preferredDark: true,
+    swatchGradient: 'linear-gradient(135deg, #0b142d 0%, #d6a461 52%, #fef3c7 100%)',
+    rippleRgb: '217, 165, 98',
+    themeColorLight: '#e6f1ff',
+    themeColorDark: '#050918',
   },
 ]
 
