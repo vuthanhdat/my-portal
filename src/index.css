@@ -191,3 +191,17 @@ html.vt-switching *::after {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 28%, black 100%);
   animation: grid-scroll 4.5s linear infinite;
 }
+
+/* Hide visible vertical scrollbar in F11 browser fullscreen while keeping wheel scroll */
+@media (display-mode: fullscreen) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}

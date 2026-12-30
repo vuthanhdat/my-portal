@@ -32,6 +32,8 @@ export function ZenOverlay({
 
   useEffect(() => {
     if (!open) return
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key.toLowerCase() === 'z') {
         e.preventDefault()
@@ -39,7 +41,10 @@ export function ZenOverlay({
       }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.documentElement.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
 
   if (!open) return null
