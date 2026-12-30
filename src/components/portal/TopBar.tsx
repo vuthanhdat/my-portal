@@ -14,6 +14,7 @@ interface TopBarProps {
   isPrivateUnlocked: boolean
   onLockPrivate: () => void
   onOpenPalette: () => void
+  onOpenCalendar: () => void
   scene: SceneTheme
   defaultScene: SceneTheme | null
   savingDefaultScene: boolean
@@ -31,6 +32,7 @@ export function TopBar({
   isPrivateUnlocked,
   onLockPrivate,
   onOpenPalette,
+  onOpenCalendar,
   scene,
   defaultScene,
   savingDefaultScene,
@@ -84,7 +86,12 @@ export function TopBar({
 
         <span className="hidden md:inline shrink-0 text-stone-300 dark:text-stone-700">·</span>
 
-        <div className="hidden md:flex items-center gap-2 min-w-0 overflow-hidden text-xs text-[#6b6965] dark:text-stone-400">
+        <button
+          type="button"
+          onClick={onOpenCalendar}
+          title="Nhấn để mở Lịch Dương – Âm Việt Nam"
+          className="hidden md:flex items-center gap-2 min-w-0 overflow-hidden rounded-lg px-2 py-1 -mx-2 text-xs text-[#6b6965] dark:text-stone-400 hover:bg-stone-900/[0.05] dark:hover:bg-white/8 hover:text-[#191919] dark:hover:text-stone-200 transition-colors cursor-pointer"
+        >
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -94,7 +101,7 @@ export function TopBar({
           </span>
           <span className="hidden lg:inline shrink-0 text-stone-300 dark:text-stone-700">/</span>
           <span className="hidden lg:inline capitalize truncate">{dateLabel}</span>
-        </div>
+        </button>
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">

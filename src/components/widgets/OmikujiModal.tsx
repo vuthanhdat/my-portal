@@ -44,39 +44,35 @@ export function OmikujiModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 dark:bg-black/70 backdrop-blur-xs animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/30 dark:bg-black/60 backdrop-blur-md animate-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Rút quẻ Omikuji song ngữ"
     >
       <div
-        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl border border-rose-200/80 dark:border-rose-900/50 bg-[#fcfaf4]/98 dark:bg-[#16151c]/98 text-[#2c2b28] dark:text-stone-200 shadow-2xl animate-modal-in"
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[28px] border border-white/75 dark:border-rose-900/45 bg-[#fcfaf4]/84 dark:bg-[#14131c]/84 backdrop-blur-2xl saturate-150 text-[#2c2b28] dark:text-stone-200 shadow-[0_24px_70px_-16px_rgba(15,23,42,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.1)] animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md border border-rose-500/70 text-rose-600 dark:text-rose-400 text-[11px] font-bold">
-              籤
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-[#191919] dark:text-stone-100 leading-tight">
-                おみくじ · Quẻ Đầu Ngày
-              </h2>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400">
-                Song ngữ Nhật – Việt · Lưu riêng trong ngày
-              </p>
+        <div className="flex items-start justify-between px-5 sm:px-6 pt-5 pb-2.5">
+          <div>
+            <div className="flex items-center gap-2 text-[10px] font-mono-code uppercase tracking-[0.14em] text-rose-600/80 dark:text-rose-400/85">
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-rose-500" />
+              <span>OMIKUJI · DAILY FORTUNE</span>
             </div>
+            <h2 className="mt-0.5 font-serif-editorial text-xl font-medium tracking-[-0.02em] text-[#191919] dark:text-stone-100 leading-snug">
+              おみくじ · Quẻ đầu ngày
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-stone-200/80 dark:border-white/12 bg-white/65 dark:bg-white/6 text-stone-500 hover:text-[#191919] dark:text-stone-400 dark:hover:text-white transition-all cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 

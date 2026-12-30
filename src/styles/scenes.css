@@ -1,0 +1,307 @@
+@layer base {
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* 1. Default scene: Paper */
+    --scene-bg: #f7f6f2;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(231, 229, 228, 0.9);
+    --card-hover-border: rgba(214, 211, 209, 1);
+    --glass-bar-bg: rgba(255, 255, 255, 0.78);
+    --plaque-bg: rgba(255, 255, 255, 0.78);
+  }
+
+  html.dark {
+    --scene-bg: #121211;
+    --card-bg: rgba(26, 26, 24, 0.92);
+    --card-border: rgba(41, 37, 36, 0.95);
+    --card-hover-border: rgba(68, 64, 60, 1);
+    --glass-bar-bg: rgba(24, 24, 22, 0.78);
+    --plaque-bg: rgba(26, 26, 24, 0.82);
+  }
+
+  /* 2. Summer Breeze */
+  html[data-scene="summer"]:not(.dark) {
+    --scene-bg: #eafaf6;
+    --card-bg: rgba(255, 255, 255, 0.68);
+    --card-border: rgba(20, 184, 166, 0.22);
+    --card-hover-border: rgba(13, 148, 136, 0.44);
+    --glass-bar-bg: rgba(255, 255, 255, 0.66);
+    --plaque-bg: rgba(255, 255, 255, 0.65);
+  }
+  html[data-scene="summer"].dark {
+    --scene-bg: #06191d;
+    --card-bg: rgba(9, 30, 35, 0.68);
+    --card-border: rgba(45, 212, 191, 0.17);
+    --card-hover-border: rgba(45, 212, 191, 0.38);
+    --glass-bar-bg: rgba(8, 26, 31, 0.72);
+    --plaque-bg: rgba(9, 30, 35, 0.68);
+  }
+
+  /* 3. Warm Sunset */
+  html[data-scene="sunset"]:not(.dark) {
+    --scene-bg: #fff1e6;
+    --card-bg: rgba(255, 252, 249, 0.7);
+    --card-border: rgba(249, 115, 22, 0.22);
+    --card-hover-border: rgba(234, 88, 12, 0.44);
+    --glass-bar-bg: rgba(255, 250, 246, 0.68);
+    --plaque-bg: rgba(255, 251, 247, 0.66);
+  }
+  html[data-scene="sunset"].dark {
+    --scene-bg: #170c14;
+    --card-bg: rgba(31, 16, 26, 0.68);
+    --card-border: rgba(251, 146, 60, 0.18);
+    --card-hover-border: rgba(251, 113, 133, 0.38);
+    --glass-bar-bg: rgba(26, 13, 22, 0.74);
+    --plaque-bg: rgba(31, 16, 26, 0.68);
+  }
+
+  /* 4. Solar System / Cosmos */
+  html[data-scene="cosmos"]:not(.dark) {
+    --scene-bg: #eef2ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(99, 102, 241, 0.2);
+    --card-hover-border: rgba(79, 70, 229, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="cosmos"].dark {
+    --scene-bg: #060813;
+    --card-bg: rgba(13, 18, 34, 0.66);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --card-hover-border: rgba(251, 191, 36, 0.36);
+    --glass-bar-bg: rgba(10, 14, 28, 0.72);
+    --plaque-bg: rgba(13, 18, 34, 0.68);
+  }
+
+  /* 5. Aurora Borealis */
+  html[data-scene="aurora"]:not(.dark) {
+    --scene-bg: #e8faf4;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(16, 185, 129, 0.22);
+    --card-hover-border: rgba(14, 165, 233, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.68);
+    --plaque-bg: rgba(255, 255, 255, 0.66);
+  }
+  html[data-scene="aurora"].dark {
+    --scene-bg: #040d17;
+    --card-bg: rgba(8, 22, 34, 0.66);
+    --card-border: rgba(52, 211, 153, 0.18);
+    --card-hover-border: rgba(56, 189, 248, 0.4);
+    --glass-bar-bg: rgba(6, 18, 28, 0.72);
+    --plaque-bg: rgba(8, 22, 34, 0.68);
+  }
+
+  /* 6. Sakura Dawn */
+  html[data-scene="sakura"]:not(.dark) {
+    --scene-bg: #fff5f7;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(244, 114, 182, 0.22);
+    --card-hover-border: rgba(236, 72, 153, 0.42);
+    --glass-bar-bg: rgba(255, 252, 253, 0.7);
+    --plaque-bg: rgba(255, 253, 254, 0.68);
+  }
+  html[data-scene="sakura"].dark {
+    --scene-bg: #150d17;
+    --card-bg: rgba(29, 17, 32, 0.68);
+    --card-border: rgba(244, 114, 182, 0.18);
+    --card-hover-border: rgba(244, 114, 182, 0.38);
+    --glass-bar-bg: rgba(24, 14, 27, 0.74);
+    --plaque-bg: rgba(29, 17, 32, 0.68);
+  }
+
+  /* 7. Cyber Holo-Grid */
+  html[data-scene="cyber"]:not(.dark) {
+    --scene-bg: #eef2ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(6, 182, 212, 0.25);
+    --card-hover-border: rgba(139, 92, 246, 0.45);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="cyber"].dark {
+    --scene-bg: #070814;
+    --card-bg: rgba(13, 15, 32, 0.68);
+    --card-border: rgba(34, 211, 238, 0.18);
+    --card-hover-border: rgba(168, 85, 247, 0.44);
+    --glass-bar-bg: rgba(10, 12, 26, 0.74);
+    --plaque-bg: rgba(13, 15, 32, 0.7);
+  }
+
+  /* 8. Midnight Rain & City Bokeh */
+  html[data-scene="rain"]:not(.dark) {
+    --scene-bg: #edf2f7;
+    --card-bg: rgba(255, 255, 255, 0.74);
+    --card-border: rgba(100, 116, 139, 0.22);
+    --card-hover-border: rgba(56, 189, 248, 0.44);
+    --glass-bar-bg: rgba(255, 255, 255, 0.72);
+    --plaque-bg: rgba(255, 255, 255, 0.7);
+  }
+  html[data-scene="rain"].dark {
+    --scene-bg: #0a0f1a;
+    --card-bg: rgba(16, 23, 38, 0.68);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --card-hover-border: rgba(56, 189, 248, 0.38);
+    --glass-bar-bg: rgba(13, 19, 32, 0.74);
+    --plaque-bg: rgba(16, 23, 38, 0.7);
+  }
+
+  /* 9. Tết Nguyên Đán — Hoa Mai & Đèn Lồng */
+  html[data-scene="tet"]:not(.dark) {
+    --scene-bg: #fff8eb;
+    --card-bg: rgba(255, 252, 245, 0.72);
+    --card-border: rgba(217, 119, 6, 0.24);
+    --card-hover-border: rgba(220, 38, 38, 0.44);
+    --glass-bar-bg: rgba(255, 250, 240, 0.72);
+    --plaque-bg: rgba(255, 251, 242, 0.7);
+  }
+  html[data-scene="tet"].dark {
+    --scene-bg: #1a0709;
+    --card-bg: rgba(36, 12, 15, 0.68);
+    --card-border: rgba(245, 158, 11, 0.2);
+    --card-hover-border: rgba(251, 191, 36, 0.44);
+    --glass-bar-bg: rgba(30, 10, 13, 0.74);
+    --plaque-bg: rgba(36, 12, 15, 0.7);
+  }
+
+  /* 10. Đêm Giao Thừa — Đèn Trời */
+  html[data-scene="tet-night"]:not(.dark) {
+    --scene-bg: #fff3ee;
+    --card-bg: rgba(255, 251, 248, 0.72);
+    --card-border: rgba(225, 29, 72, 0.22);
+    --card-hover-border: rgba(217, 119, 6, 0.45);
+    --glass-bar-bg: rgba(255, 249, 246, 0.7);
+    --plaque-bg: rgba(255, 250, 247, 0.68);
+  }
+  html[data-scene="tet-night"].dark {
+    --scene-bg: #15060b;
+    --card-bg: rgba(31, 10, 17, 0.66);
+    --card-border: rgba(251, 146, 60, 0.2);
+    --card-hover-border: rgba(251, 191, 36, 0.42);
+    --glass-bar-bg: rgba(25, 8, 14, 0.74);
+    --plaque-bg: rgba(31, 10, 17, 0.68);
+  }
+
+  /* 11. Hanabi — Lễ Hội Pháo Hoa */
+  html[data-scene="hanabi"]:not(.dark) {
+    --scene-bg: #eef3ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(99, 102, 241, 0.22);
+    --card-hover-border: rgba(244, 63, 94, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="hanabi"].dark {
+    --scene-bg: #050816;
+    --card-bg: rgba(11, 16, 36, 0.64);
+    --card-border: rgba(129, 140, 248, 0.18);
+    --card-hover-border: rgba(251, 191, 36, 0.4);
+    --glass-bar-bg: rgba(9, 13, 30, 0.72);
+    --plaque-bg: rgba(11, 16, 36, 0.68);
+  }
+
+  /* 12. Phú Sĩ & Torii */
+  html[data-scene="fuji"]:not(.dark) {
+    --scene-bg: #fff4f2;
+    --card-bg: rgba(255, 252, 251, 0.72);
+    --card-border: rgba(244, 63, 94, 0.2);
+    --card-hover-border: rgba(225, 29, 72, 0.42);
+    --glass-bar-bg: rgba(255, 250, 249, 0.7);
+    --plaque-bg: rgba(255, 251, 250, 0.68);
+  }
+  html[data-scene="fuji"].dark {
+    --scene-bg: #0e1024;
+    --card-bg: rgba(20, 20, 42, 0.66);
+    --card-border: rgba(251, 113, 133, 0.18);
+    --card-hover-border: rgba(251, 146, 60, 0.42);
+    --glass-bar-bg: rgba(16, 17, 36, 0.74);
+    --plaque-bg: rgba(20, 20, 42, 0.68);
+  }
+
+  /* 13. Đêm Phố Cổ Kyoto */
+  html[data-scene="kyoto"]:not(.dark) {
+    --scene-bg: #eef7f3;
+    --card-bg: rgba(255, 255, 253, 0.74);
+    --card-border: rgba(16, 185, 129, 0.22);
+    --card-hover-border: rgba(217, 119, 6, 0.44);
+    --glass-bar-bg: rgba(252, 255, 253, 0.72);
+    --plaque-bg: rgba(253, 255, 254, 0.7);
+  }
+  html[data-scene="kyoto"].dark {
+    --scene-bg: #070b14;
+    --card-bg: rgba(13, 21, 28, 0.68);
+    --card-border: rgba(245, 158, 11, 0.18);
+    --card-hover-border: rgba(52, 211, 153, 0.4);
+    --glass-bar-bg: rgba(10, 17, 24, 0.74);
+    --plaque-bg: rgba(13, 21, 28, 0.7);
+  }
+
+  /* 14. Bầu Trời Anime (Makoto Shinkai) */
+  html[data-scene="anime-sky"]:not(.dark) {
+    --scene-bg: #eaf6ff;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(56, 189, 248, 0.26);
+    --card-hover-border: rgba(168, 85, 247, 0.45);
+    --glass-bar-bg: rgba(255, 255, 255, 0.68);
+    --plaque-bg: rgba(255, 255, 255, 0.66);
+  }
+  html[data-scene="anime-sky"].dark {
+    --scene-bg: #0d0e28;
+    --card-bg: rgba(20, 19, 48, 0.64);
+    --card-border: rgba(167, 139, 250, 0.2);
+    --card-hover-border: rgba(244, 114, 182, 0.44);
+    --glass-bar-bg: rgba(16, 15, 40, 0.72);
+    --plaque-bg: rgba(20, 19, 48, 0.68);
+  }
+
+  /* 15. Manga & Chibi */
+  html[data-scene="manga"]:not(.dark) {
+    --scene-bg: #fafaf7;
+    --card-bg: rgba(255, 255, 255, 0.84);
+    --card-border: rgba(24, 24, 27, 0.16);
+    --card-hover-border: rgba(236, 72, 153, 0.52);
+    --glass-bar-bg: rgba(255, 255, 255, 0.82);
+    --plaque-bg: rgba(255, 255, 255, 0.82);
+  }
+  html[data-scene="manga"].dark {
+    --scene-bg: #111116;
+    --card-bg: rgba(22, 22, 30, 0.78);
+    --card-border: rgba(244, 114, 182, 0.22);
+    --card-hover-border: rgba(56, 189, 248, 0.48);
+    --glass-bar-bg: rgba(18, 18, 25, 0.82);
+    --plaque-bg: rgba(22, 22, 30, 0.8);
+  }
+
+  /* 16. Sao Thổ Cận Cảnh (Saturn Horizon from Earth) */
+  html[data-scene="saturn"]:not(.dark) {
+    --scene-bg: #e6f1ff;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(180, 130, 70, 0.22);
+    --card-hover-border: rgba(217, 119, 6, 0.44);
+    --glass-bar-bg: rgba(255, 254, 252, 0.68);
+    --plaque-bg: rgba(255, 254, 252, 0.66);
+  }
+  html[data-scene="saturn"].dark {
+    --scene-bg: #050918;
+    --card-bg: rgba(11, 17, 36, 0.62);
+    --card-border: rgba(217, 165, 98, 0.2);
+    --card-hover-border: rgba(253, 224, 152, 0.42);
+    --glass-bar-bg: rgba(9, 14, 30, 0.7);
+    --plaque-bg: rgba(11, 17, 36, 0.66);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: #2c2b28;
+    background-color: var(--scene-bg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color: #dfdeda;
+  }
+}

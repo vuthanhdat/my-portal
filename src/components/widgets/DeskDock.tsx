@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, Maximize2, Wrench } from 'lucide-react'
 import { getOmikujiRank } from '../../data/omikuji'
 import type { DeskWidgetsController } from '../../hooks/useDeskWidgets'
 import type { FocusStudioController } from '../../hooks/useFocusStudio'
@@ -97,6 +97,8 @@ interface DeskDockProps {
   onFocusStudioOpenChange: (open: boolean) => void
   omikuji: OmikujiController
   onOpenOmikuji: () => void
+  onOpenToolbox: () => void
+  onEnterZen: () => void
 }
 
 export function DeskDock({
@@ -108,6 +110,8 @@ export function DeskDock({
   onFocusStudioOpenChange,
   omikuji,
   onOpenOmikuji,
+  onOpenToolbox,
+  onEnterZen,
 }: DeskDockProps) {
   const [showHint, setShowHint] = useState(loadHintVisible)
   const todayRank = omikuji.fortune ? getOmikujiRank(omikuji.fortune.rankId) : null
@@ -209,6 +213,43 @@ export function DeskDock({
           placement="top"
           showLabel
         />
+
+        <span className="h-4 w-px bg-stone-300/70 dark:bg-white/12" />
+
+        {/* 4. Personal Toolbox (Calc, Todo, Markets, Countdown, Breathing) */}
+        <button
+          type="button"
+          onClick={() => {
+            dismissHint()
+            onWidgetsMenuOpenChange(false)
+            onFocusStudioOpenChange(false)
+            onOpenToolbox()
+          }}
+          title="Hộp công cụ — Tính nhanh, Việc hôm nay, Thị trường, Đếm ngược, Thở 1 phút"
+          aria-label="Mở Hộp công cụ cá nhân"
+          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-[#575551] dark:text-stone-300 hover:bg-stone-900/[0.06] dark:hover:bg-white/10 hover:text-[#191919] dark:hover:text-stone-100 transition-all cursor-pointer select-none"
+        >
+          <Wrench className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Công cụ</span>
+        </button>
+
+        <span className="h-4 w-px bg-stone-300/70 dark:bg-white/12" />
+
+        {/* 5. Zen Mode (Full-screen scenic relaxation) */}
+        <button
+          type="button"
+          onClick={() => {
+            dismissHint()
+            onWidgetsMenuOpenChange(false)
+            onFocusStudioOpenChange(false)
+            onEnterZen()
+          }}
+          title="Chế độ Zen toàn màn hình (Phím Z)"
+          aria-label="Chế độ Zen toàn màn hình"
+          className="inline-flex items-center justify-center rounded-xl p-1.5 text-[#575551] dark:text-stone-300 hover:bg-stone-900/[0.06] dark:hover:bg-white/10 hover:text-[#191919] dark:hover:text-stone-100 transition-all cursor-pointer select-none"
+        >
+          <Maximize2 className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   )

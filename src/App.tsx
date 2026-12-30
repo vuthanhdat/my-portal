@@ -1,11 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CommandPalette } from './components/CommandPalette'
-import { PrivateUnlockModal } from './components/PrivateUnlockModal'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ThemeRippleOverlay } from './components/ThemeRippleOverlay'
 import { EditorialView } from './components/themes/EditorialView'
 import { DeskDock } from './components/widgets/DeskDock'
 import { DeskWidgetsLayer } from './components/widgets/DeskWidgetsLayer'
-import { OmikujiModal } from './components/widgets/OmikujiModal'
+import type { ToolboxTabId } from './components/widgets/ToolboxModal'
 import { PORTAL_APPS, type PortalApp } from './data/portal'
 import { useClock } from './hooks/useClock'
 import { useDeskWidgets } from './hooks/useDeskWidgets'
@@ -15,6 +13,24 @@ import { usePrivateApps } from './hooks/usePrivateApps'
 import { useThemeTransition } from './hooks/useThemeTransition'
 import { useToast } from './hooks/useToast'
 import { getSceneMeta, type SceneTheme, type ViewMode } from './lib/themes'
+
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette })),
+)
+const PrivateUnlockModal = lazy(() =>
+  import('./components/PrivateUnlockModal').then((m) => ({
+    default: m.PrivateUnlockModal,
+  })),
+)
+const OmikujiModal = lazy(() =>
+  import('./components/widgets/OmikujiModal').then((m) => ({ default: m.OmikujiModal })),
+)
+const ToolboxModal = lazy(() =>
+  import('./components/widgets/ToolboxModal').then((m) => ({ default: m.ToolboxModal })),
+)
+const ZenOverlay = lazy(() =>
+  import('./components/widgets/ZenOverlay').then((m) => ({ default: m.ZenOverlay })),
+)
 
 function getInitialViewMode(): ViewMode {
   if (typeof window === 'undefined') return 'bento'
@@ -36,6 +52,9 @@ export default function App() {
   const [focusStudioOpen, setFocusStudioOpen] = useState(false)
   const [widgetsMenuOpen, setWidgetsMenuOpen] = useState(false)
   const [omikujiOpen, setOmikujiOpen] = useState(false)
+  const [toolboxOpen, setToolboxOpen] = useState(false)
+  const [toolboxTab, setToolboxTab] = useState<ToolboxTabId>('calendar')
+  const [zenMode, setZenMode] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
   const [activeShortcut, setActiveShortcut] = useState<string | null>(null)
   const shortcutTimerRef = useRef<number | null>(null)
@@ -108,11 +127,12 @@ export default function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setUnlockModalOpen(false)
+        setZenMode(false)
         setPaletteOpen((prev) => !prev)
         return
       }
 
-      if (paletteOpen || unlockModalOpen) return
+      if (paletteOpen || unlockModalOpen || omikujiOpen || toolboxOpen || zenMode) return
 
       const target = e.target as HTMLElement | null
       const isTyping =
@@ -120,6 +140,14 @@ export default function App() {
         target?.tagName === 'TEXTAREA' ||
         target?.isContentEditable
       if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return
+
+      if (e.key.toLowerCase() === 'z') {
+        e.preventDefault()
+        setWidgetsMenuOpen(false)
+        setFocusStudioOpen(false)
+        setZenMode(true)
+        return
+      }
 
       const matched = allApps.find((app) => app.shortcut && app.shortcut === e.key)
       if (matched) {
@@ -132,12 +160,16 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [paletteOpen, unlockModalOpen, allApps])
+  }, [paletteOpen, unlockModalOpen, omikujiOpen, toolboxOpen, zenMode, allApps])
 
   return (
     <>
       <EditorialView
         onOpenPalette={() => setPaletteOpen(true)}
+        onOpenCalendar={() => {
+          setToolboxTab('calendar')
+          setToolboxOpen(true)
+        }}
         greeting={greeting}
         dateLabel={dateLabel}
         timeLabel={timeLabel}
@@ -158,65 +190,109 @@ export default function App() {
         onChangeViewMode={handleChangeViewMode}
         onCopyUrl={handleCopyUrl}
         activeShortcut={activeShortcut}
+        zenMode={zenMode}
       />
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        apps={allApps}
-        isPrivateUnlocked={isPrivateUnlocked}
-        onOpenUnlock={() => {
-          setPaletteOpen(false)
-          setUnlockModalOpen(true)
-        }}
-        onLockPrivate={() => {
-          setPaletteOpen(false)
-          void lockPrivate()
-        }}
-        isDark={isDark}
-        onToggleTheme={() => toggleTheme()}
-        onCycleScene={() => cycleScene()}
-        onOpenFocusStudio={() => {
-          setPaletteOpen(false)
-          setFocusStudioOpen(true)
-        }}
-        onOpenWidgetsMenu={() => {
-          setPaletteOpen(false)
-          setWidgetsMenuOpen(true)
-        }}
-        onOpenOmikuji={() => {
-          setPaletteOpen(false)
-          setOmikujiOpen(true)
-        }}
-        viewMode={viewMode}
-        onChangeViewMode={handleChangeViewMode}
-      />
+      {!zenMode && (
+        <>
+          <DeskWidgetsLayer desk={deskWidgets} />
+          <DeskDock
+            deskWidgets={deskWidgets}
+            widgetsMenuOpen={widgetsMenuOpen}
+            onWidgetsMenuOpenChange={setWidgetsMenuOpen}
+            focusStudio={focusStudio}
+            focusStudioOpen={focusStudioOpen}
+            onFocusStudioOpenChange={setFocusStudioOpen}
+            omikuji={omikuji}
+            onOpenOmikuji={() => setOmikujiOpen(true)}
+            onOpenToolbox={() => setToolboxOpen(true)}
+            onEnterZen={() => setZenMode(true)}
+          />
+        </>
+      )}
 
-      <PrivateUnlockModal
-        open={unlockModalOpen}
-        onClose={() => setUnlockModalOpen(false)}
-        onUnlock={unlockPrivate}
-      />
+      <Suspense fallback={null}>
+        {paletteOpen && (
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            apps={allApps}
+            isPrivateUnlocked={isPrivateUnlocked}
+            onOpenUnlock={() => {
+              setPaletteOpen(false)
+              setUnlockModalOpen(true)
+            }}
+            onLockPrivate={() => {
+              setPaletteOpen(false)
+              void lockPrivate()
+            }}
+            isDark={isDark}
+            onToggleTheme={() => toggleTheme()}
+            onCycleScene={() => cycleScene()}
+            onOpenFocusStudio={() => {
+              setPaletteOpen(false)
+              setFocusStudioOpen(true)
+            }}
+            onOpenWidgetsMenu={() => {
+              setPaletteOpen(false)
+              setWidgetsMenuOpen(true)
+            }}
+            onOpenOmikuji={() => {
+              setPaletteOpen(false)
+              setOmikujiOpen(true)
+            }}
+            onOpenToolbox={(tab) => {
+              setPaletteOpen(false)
+              if (tab) setToolboxTab(tab)
+              setToolboxOpen(true)
+            }}
+            onEnterZen={() => {
+              setPaletteOpen(false)
+              setZenMode(true)
+            }}
+            viewMode={viewMode}
+            onChangeViewMode={handleChangeViewMode}
+          />
+        )}
 
-      <DeskWidgetsLayer desk={deskWidgets} />
+        {unlockModalOpen && (
+          <PrivateUnlockModal
+            open={unlockModalOpen}
+            onClose={() => setUnlockModalOpen(false)}
+            onUnlock={unlockPrivate}
+          />
+        )}
 
-      <DeskDock
-        deskWidgets={deskWidgets}
-        widgetsMenuOpen={widgetsMenuOpen}
-        onWidgetsMenuOpenChange={setWidgetsMenuOpen}
-        focusStudio={focusStudio}
-        focusStudioOpen={focusStudioOpen}
-        onFocusStudioOpenChange={setFocusStudioOpen}
-        omikuji={omikuji}
-        onOpenOmikuji={() => setOmikujiOpen(true)}
-      />
+        {omikujiOpen && (
+          <OmikujiModal
+            open={omikujiOpen}
+            onClose={() => setOmikujiOpen(false)}
+            omikuji={omikuji}
+            isPrivateUnlocked={isPrivateUnlocked}
+          />
+        )}
 
-      <OmikujiModal
-        open={omikujiOpen}
-        onClose={() => setOmikujiOpen(false)}
-        omikuji={omikuji}
-        isPrivateUnlocked={isPrivateUnlocked}
-      />
+        {toolboxOpen && (
+          <ToolboxModal
+            open={toolboxOpen}
+            activeTab={toolboxTab}
+            onChangeTab={setToolboxTab}
+            onClose={() => setToolboxOpen(false)}
+          />
+        )}
+
+        {zenMode && (
+          <ZenOverlay
+            open={zenMode}
+            onClose={() => setZenMode(false)}
+            timeLabel={timeLabel}
+            dateLabel={dateLabel}
+            scene={scene}
+            onCycleScene={cycleScene}
+            focusStudio={focusStudio}
+          />
+        )}
+      </Suspense>
 
       <ThemeRippleOverlay rgb={rippleRgb} />
 

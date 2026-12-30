@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   List,
   Lock,
+  Maximize2,
   Moon,
   Palette,
   Search,
@@ -13,9 +14,11 @@ import {
   Sticker,
   Sun,
   Unlock,
+  Wrench,
   X,
 } from 'lucide-react'
 import type { PortalApp } from '../data/portal'
+import type { ToolboxTabId } from './widgets/ToolboxModal'
 import { resolveAccent } from '../lib/accents'
 import { formatDisplayHost, normalizeText } from '../lib/text'
 import type { ViewMode } from '../lib/themes'
@@ -34,6 +37,8 @@ interface CommandPaletteProps {
   onOpenFocusStudio: () => void
   onOpenWidgetsMenu: () => void
   onOpenOmikuji: () => void
+  onOpenToolbox: (tab?: ToolboxTabId) => void
+  onEnterZen: () => void
   viewMode: ViewMode
   onChangeViewMode: (mode: ViewMode) => void
 }
@@ -50,7 +55,18 @@ interface SearchItem {
   accentClass?: string
   isPrivate?: boolean
   searchText: string
-  actionKind?: 'unlock' | 'lock' | 'theme' | 'view-bento' | 'view-index' | 'scene' | 'focus' | 'widgets' | 'omikuji'
+  actionKind?:
+    | 'unlock'
+    | 'lock'
+    | 'theme'
+    | 'view-bento'
+    | 'view-index'
+    | 'scene'
+    | 'focus'
+    | 'widgets'
+    | 'omikuji'
+    | 'toolbox'
+    | 'zen'
 }
 
 export function CommandPalette({
@@ -66,6 +82,8 @@ export function CommandPalette({
   onOpenFocusStudio,
   onOpenWidgetsMenu,
   onOpenOmikuji,
+  onOpenToolbox,
+  onEnterZen,
   viewMode,
   onChangeViewMode,
 }: CommandPaletteProps) {
@@ -160,6 +178,30 @@ export function CommandPalette({
       ),
     }
 
+    const toolboxAction: SearchItem = {
+      id: '__toolbox',
+      title: 'Mở Hộp Công Cụ Cá Nhân (Lịch Âm, Tính nhanh…)',
+      subtitle: 'Lịch Dương – Âm · Tính nhanh & Lãi kép · Việc hôm nay · Thị trường · Đếm ngược · Thở',
+      category: 'Giao diện & Hệ thống',
+      onSelect: () => onOpenToolbox('calendar'),
+      actionKind: 'toolbox',
+      searchText: normalizeText(
+        'lich am lich van nien duong am can chi tet hop cong cu toolbox tinh nhanh may tinh lai kep phan tram co phieu viec hom nay todo gio thi truong tokyo new york hose dem nguoc countdown tho thu gian breathing',
+      ),
+    }
+
+    const zenAction: SearchItem = {
+      id: '__zen-mode',
+      title: 'Bật chế độ Zen toàn màn hình',
+      subtitle: 'Ẩn các thẻ để ngắm phong cảnh nền & đồng hồ tối giản (Phím Z)',
+      category: 'Giao diện & Hệ thống',
+      onSelect: onEnterZen,
+      actionKind: 'zen',
+      searchText: normalizeText(
+        'che do zen toan man hinh ngam canh thu gian fullscreen lofi desktop',
+      ),
+    }
+
     const cycleSceneAction: SearchItem = {
       id: '__cycle-scene',
       title: 'Đổi theme ngẫu nhiên',
@@ -245,11 +287,23 @@ export function CommandPalette({
           ),
         }
 
-    return [focusStudioAction, omikujiAction, widgetsAction, cycleSceneAction, toggleView, themeAction, privateAction]
+    return [
+      focusStudioAction,
+      toolboxAction,
+      omikujiAction,
+      widgetsAction,
+      zenAction,
+      cycleSceneAction,
+      toggleView,
+      themeAction,
+      privateAction,
+    ]
   }, [
     onOpenFocusStudio,
+    onOpenToolbox,
     onOpenOmikuji,
     onOpenWidgetsMenu,
+    onEnterZen,
     onCycleScene,
     viewMode,
     onChangeViewMode,
@@ -388,6 +442,10 @@ export function CommandPalette({
                         <Sticker className="w-4 h-4" />
                       ) : item.actionKind === 'omikuji' ? (
                         <Sparkles className="w-4 h-4" />
+                      ) : item.actionKind === 'toolbox' ? (
+                        <Wrench className="w-4 h-4" />
+                      ) : item.actionKind === 'zen' ? (
+                        <Maximize2 className="w-4 h-4" />
                       ) : item.actionKind === 'scene' ? (
                         <Palette className="w-4 h-4" />
                       ) : item.actionKind === 'view-index' ? (

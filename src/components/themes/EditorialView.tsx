@@ -12,6 +12,7 @@ import { WorkspaceToolbar } from '../portal/WorkspaceToolbar'
 
 interface EditorialViewProps {
   onOpenPalette: () => void
+  onOpenCalendar: () => void
   greeting: string
   dateLabel: string
   timeLabel: string
@@ -32,6 +33,7 @@ interface EditorialViewProps {
   onChangeViewMode: (mode: ViewMode) => void
   onCopyUrl: (app: PortalApp) => void
   activeShortcut: string | null
+  zenMode: boolean
 }
 
 function getBentoSpan(index: number, total: number, invertPattern = false): string {
@@ -99,6 +101,7 @@ function AppCollection({
 
 export function EditorialView({
   onOpenPalette,
+  onOpenCalendar,
   greeting,
   dateLabel,
   timeLabel,
@@ -119,6 +122,7 @@ export function EditorialView({
   onChangeViewMode,
   onCopyUrl,
   activeShortcut,
+  zenMode,
 }: EditorialViewProps) {
   const [selectedPillar, setSelectedPillar] = useState<string>('ALL')
 
@@ -172,13 +176,18 @@ export function EditorialView({
     <div className="min-h-screen relative text-[#2c2b28] dark:text-[#dfdeda] selection:bg-emerald-500/20 selection:text-[#191919] dark:selection:text-white">
       <AmbientBackground scene={scene} isDark={isDark} />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12">
+      <div
+        className={`relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 transition-opacity duration-500 ${
+          zenMode ? 'opacity-0 pointer-events-none select-none' : 'opacity-100'
+        }`}
+      >
         <TopBar
           dateLabel={dateLabel}
           timeLabel={timeLabel}
           isPrivateUnlocked={isPrivateUnlocked}
           onLockPrivate={onLockPrivate}
           onOpenPalette={onOpenPalette}
+          onOpenCalendar={onOpenCalendar}
           scene={scene}
           defaultScene={defaultScene}
           savingDefaultScene={savingDefaultScene}

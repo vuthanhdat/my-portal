@@ -250,6 +250,22 @@ export function HanabiCanvas({ isDark }: HanabiCanvasProps) {
     spawnBurst(width * 0.74, height * 0.2, 342)
     launchRocket()
 
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      const target = e.target as HTMLElement | null
+      if (
+        target?.closest(
+          'button, a, input, textarea, select, label, [role="dialog"], .scene-card, .scene-glass-bar, .scene-plaque',
+        )
+      ) {
+        return
+      }
+      if (sparks.length < 520) {
+        spawnBurst(e.clientX, e.clientY)
+      }
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+
     let rafId = 0
     let lastTime = performance.now()
     let launchTimer = 0
@@ -411,6 +427,7 @@ export function HanabiCanvas({ isDark }: HanabiCanvasProps) {
     return () => {
       window.cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('pointerdown', onPointerDown)
     }
   }, [])
 

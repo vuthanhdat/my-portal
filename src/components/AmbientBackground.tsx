@@ -1,10 +1,52 @@
+import { lazy, Suspense } from 'react'
 import type { SceneTheme } from '../lib/themes'
-import { CosmosScene } from './scenes/CosmosScene'
-import { HanabiScene, TetNightScene, TetScene } from './scenes/FestiveScenes'
-import { AnimeSkyScene, FujiScene, KyotoScene, MangaScene } from './scenes/JapanScenes'
-import { PaperScene, SakuraScene, SummerScene, SunsetScene } from './scenes/NatureScenes'
-import { AuroraScene, CyberScene, RainScene } from './scenes/NightScenes'
-import { SaturnHorizonScene } from './scenes/SaturnHorizonScene'
+import { SCENE_CONTAINER_STYLE } from './scenes/sceneData'
+
+const CosmosScene = lazy(() =>
+  import('./scenes/CosmosScene').then((m) => ({ default: m.CosmosScene })),
+)
+const SummerScene = lazy(() =>
+  import('./scenes/NatureScenes').then((m) => ({ default: m.SummerScene })),
+)
+const SunsetScene = lazy(() =>
+  import('./scenes/NatureScenes').then((m) => ({ default: m.SunsetScene })),
+)
+const SakuraScene = lazy(() =>
+  import('./scenes/NatureScenes').then((m) => ({ default: m.SakuraScene })),
+)
+const AuroraScene = lazy(() =>
+  import('./scenes/NightScenes').then((m) => ({ default: m.AuroraScene })),
+)
+const CyberScene = lazy(() =>
+  import('./scenes/NightScenes').then((m) => ({ default: m.CyberScene })),
+)
+const RainScene = lazy(() =>
+  import('./scenes/NightScenes').then((m) => ({ default: m.RainScene })),
+)
+const TetScene = lazy(() =>
+  import('./scenes/FestiveScenes').then((m) => ({ default: m.TetScene })),
+)
+const TetNightScene = lazy(() =>
+  import('./scenes/FestiveScenes').then((m) => ({ default: m.TetNightScene })),
+)
+const HanabiScene = lazy(() =>
+  import('./scenes/FestiveScenes').then((m) => ({ default: m.HanabiScene })),
+)
+const FujiScene = lazy(() =>
+  import('./scenes/JapanScenes').then((m) => ({ default: m.FujiScene })),
+)
+const KyotoScene = lazy(() =>
+  import('./scenes/JapanScenes').then((m) => ({ default: m.KyotoScene })),
+)
+const AnimeSkyScene = lazy(() =>
+  import('./scenes/JapanScenes').then((m) => ({ default: m.AnimeSkyScene })),
+)
+const MangaScene = lazy(() =>
+  import('./scenes/JapanScenes').then((m) => ({ default: m.MangaScene })),
+)
+const SaturnHorizonScene = lazy(() =>
+  import('./scenes/SaturnHorizonScene').then((m) => ({ default: m.SaturnHorizonScene })),
+)
 
 interface AmbientBackgroundProps {
   scene: SceneTheme
@@ -12,39 +54,52 @@ interface AmbientBackgroundProps {
 }
 
 export function AmbientBackground({ scene, isDark }: AmbientBackgroundProps) {
-  switch (scene) {
-    case 'paper':
-      return <PaperScene />
-    case 'summer':
-      return <SummerScene isDark={isDark} />
-    case 'sunset':
-      return <SunsetScene isDark={isDark} />
-    case 'sakura':
-      return <SakuraScene isDark={isDark} />
-    case 'aurora':
-      return <AuroraScene isDark={isDark} />
-    case 'cyber':
-      return <CyberScene isDark={isDark} />
-    case 'rain':
-      return <RainScene isDark={isDark} />
-    case 'tet':
-      return <TetScene isDark={isDark} />
-    case 'tet-night':
-      return <TetNightScene isDark={isDark} />
-    case 'hanabi':
-      return <HanabiScene isDark={isDark} />
-    case 'fuji':
-      return <FujiScene isDark={isDark} />
-    case 'kyoto':
-      return <KyotoScene isDark={isDark} />
-    case 'anime-sky':
-      return <AnimeSkyScene isDark={isDark} />
-    case 'manga':
-      return <MangaScene isDark={isDark} />
-    case 'saturn':
-      return <SaturnHorizonScene isDark={isDark} />
-    case 'cosmos':
-    default:
-      return <CosmosScene isDark={isDark} />
+  if (scene === 'paper') {
+    return (
+      <div
+        style={SCENE_CONTAINER_STYLE}
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 editorial-paper-dots" />
+        <div className="absolute inset-0 paper-grain" />
+      </div>
+    )
   }
+
+  return (
+    <Suspense fallback={null}>
+      {scene === 'summer' ? (
+        <SummerScene isDark={isDark} />
+      ) : scene === 'sunset' ? (
+        <SunsetScene isDark={isDark} />
+      ) : scene === 'sakura' ? (
+        <SakuraScene isDark={isDark} />
+      ) : scene === 'aurora' ? (
+        <AuroraScene isDark={isDark} />
+      ) : scene === 'cyber' ? (
+        <CyberScene isDark={isDark} />
+      ) : scene === 'rain' ? (
+        <RainScene isDark={isDark} />
+      ) : scene === 'tet' ? (
+        <TetScene isDark={isDark} />
+      ) : scene === 'tet-night' ? (
+        <TetNightScene isDark={isDark} />
+      ) : scene === 'hanabi' ? (
+        <HanabiScene isDark={isDark} />
+      ) : scene === 'fuji' ? (
+        <FujiScene isDark={isDark} />
+      ) : scene === 'kyoto' ? (
+        <KyotoScene isDark={isDark} />
+      ) : scene === 'anime-sky' ? (
+        <AnimeSkyScene isDark={isDark} />
+      ) : scene === 'manga' ? (
+        <MangaScene isDark={isDark} />
+      ) : scene === 'saturn' ? (
+        <SaturnHorizonScene isDark={isDark} />
+      ) : (
+        <CosmosScene isDark={isDark} />
+      )}
+    </Suspense>
+  )
 }
