@@ -117,8 +117,8 @@ export function CommandPalette({
   const systemItems = useMemo<SearchItem[]>(() => {
     const cycleSceneAction: SearchItem = {
       id: '__cycle-scene',
-      title: 'Đổi theme',
-      subtitle: 'Chuyển sang background tiếp theo',
+      title: 'Đổi theme ngẫu nhiên',
+      subtitle: 'Chuyển ngẫu nhiên sang một background khác',
       category: 'Giao diện & Hệ thống',
       onSelect: () => {
         onCycleScene()
@@ -126,7 +126,7 @@ export function CommandPalette({
       },
       actionKind: 'scene',
       searchText: normalizeText(
-        'doi theme background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura',
+        'doi theme ngau nhien random background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura tet nguyen dan hoa mai den long hanabi phao hoa',
       ),
     }
 

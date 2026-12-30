@@ -2,6 +2,20 @@ import crypto from 'node:crypto'
 
 const COOKIE_NAME = 'portal_private_session'
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 30 // 30 days
+const DEFAULT_THEME_KEY = 'default_theme'
+const VALID_THEMES = new Set([
+  'paper',
+  'summer',
+  'sunset',
+  'cosmos',
+  'aurora',
+  'sakura',
+  'cyber',
+  'rain',
+  'tet',
+  'tet-night',
+  'hanabi',
+])
 
 const COLOR_PRESETS = {
   emerald: {
@@ -237,11 +251,76 @@ async function handlePrivateApps(request, env) {
   })
 }
 
+async function handleDefaultTheme(request, env) {
+  const password =
+    typeof env.PRIVATE_PORTAL_PASSWORD === 'string'
+      ? env.PRIVATE_PORTAL_PASSWORD.trim()
+      : ''
+  const kv = env.PORTAL_CONFIG
+
+  if (request.method === 'GET') {
+    let theme = 'paper'
+    if (kv) {
+      try {
+        const stored = await kv.get(DEFAULT_THEME_KEY)
+        if (stored && VALID_THEMES.has(stored)) {
+          theme = stored
+        }
+      } catch (err) {
+        console.error('[default-theme] KV read error:', err)
+      }
+    }
+    if (theme === 'paper' && typeof env.DEFAULT_THEME === 'string') {
+      const envTheme = env.DEFAULT_THEME.trim()
+      if (VALID_THEMES.has(envTheme)) theme = envTheme
+    }
+    return jsonResponse({ theme, storageConfigured: Boolean(kv) })
+  }
+
+  if (request.method === 'POST') {
+    if (!password) {
+      return jsonResponse({ error: 'Không gian riêng tư chưa được cấu hình.' }, 503)
+    }
+    const cookies = parseCookies(request.headers.get('cookie'))
+    if (!verifySessionToken(cookies[COOKIE_NAME], password)) {
+      return jsonResponse({ error: 'Cần mở khóa Không gian riêng tư để đổi mặc định.' }, 401)
+    }
+    if (!kv) {
+      return jsonResponse(
+        { error: 'Chưa gắn Cloudflare KV (PORTAL_CONFIG) trong wrangler.jsonc.' },
+        503,
+      )
+    }
+
+    let body = {}
+    try {
+      body = await request.json()
+    } catch {
+      body = {}
+    }
+
+    const theme = typeof body.theme === 'string' ? body.theme.trim() : ''
+    if (!VALID_THEMES.has(theme)) {
+      return jsonResponse({ error: 'Theme không hợp lệ.' }, 400)
+    }
+
+    await kv.put(DEFAULT_THEME_KEY, theme)
+    return jsonResponse({ ok: true, theme })
+  }
+
+  return jsonResponse({ error: 'Method not allowed' }, 405, {
+    Allow: 'GET, POST',
+  })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     if (url.pathname === '/api/private-apps') {
       return handlePrivateApps(request, env)
+    }
+    if (url.pathname === '/api/default-theme') {
+      return handleDefaultTheme(request, env)
     }
     return env.ASSETS.fetch(request)
   },

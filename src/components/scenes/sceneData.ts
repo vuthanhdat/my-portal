@@ -157,3 +157,42 @@ export const PLANETS: PlanetSpec[] = [
     glow: '0 0 14px rgba(129,140,248,0.65)',
   },
 ]
+
+export const TET_BLOSSOMS = Array.from({ length: 16 }, (_, i) => ({
+  left: `${(i * 6.4 + 3) % 97}%`,
+  size: 11 + (i % 4) * 3,
+  delay: `${(i * 0.85) % 12}s`,
+  duration: `${11.5 + (i % 5) * 2.2}s`,
+  kind: i % 3 === 0 ? ('dao' as const) : ('mai' as const),
+}))
+
+export const SKY_LANTERNS = [
+  { left: '8%', size: 32, delay: '0s', duration: '20s', opacity: 0.9 },
+  { left: '20%', size: 22, delay: '-6s', duration: '25s', opacity: 0.7 },
+  { left: '33%', size: 38, delay: '-11s', duration: '18s', opacity: 0.95 },
+  { left: '47%', size: 20, delay: '-3s', duration: '27s', opacity: 0.65 },
+  { left: '61%', size: 30, delay: '-14s', duration: '21s', opacity: 0.88 },
+  { left: '74%', size: 26, delay: '-8s', duration: '23s', opacity: 0.8 },
+  { left: '86%', size: 36, delay: '-16s', duration: '19s', opacity: 0.92 },
+  { left: '93%', size: 18, delay: '-2s', duration: '28s', opacity: 0.6 },
+  { left: '15%', size: 19, delay: '-13s', duration: '26s', opacity: 0.62 },
+  { left: '54%', size: 24, delay: '-18s', duration: '24s', opacity: 0.76 },
+] as const
+
+export const SUMMER_SPARKLES = [
+  { left: '14%', bottom: '9%', size: 18, delay: '0s', duration: '3.2s' },
+  { left: '24%', bottom: '5%', size: 12, delay: '1.1s', duration: '2.8s' },
+  { left: '38%', bottom: '11%', size: 22, delay: '0.5s', duration: '3.6s' },
+  { left: '52%', bottom: '6%', size: 16, delay: '1.8s', duration: '3.0s' },
+  { left: '64%', bottom: '12%', size: 26, delay: '0.3s', duration: '3.4s' },
+  { left: '72%', bottom: '8%', size: 20, delay: '2.1s', duration: '2.9s' },
+  { left: '79%', bottom: '13%', size: 28, delay: '0.9s', duration: '3.5s' },
+  { left: '84%', bottom: '5%', size: 18, delay: '1.5s', duration: '3.1s' },
+  { left: '91%', bottom: '10%', size: 14, delay: '2.4s', duration: '2.7s' },
+] as const
+
+export const SUMMER_BIRDS = [
+  { left: '18%', top: '22%', scale: 0.9, delay: '0s', duration: '26s' },
+  { left: '22%', top: '25%', scale: 0.65, delay: '-2.5s', duration: '29s' },
+  { left: '62%', top: '18%', scale: 0.75, delay: '-9s', duration: '24s' },
+] as const

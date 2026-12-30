@@ -8,7 +8,7 @@ import { useClock } from './hooks/useClock'
 import { usePrivateApps } from './hooks/usePrivateApps'
 import { useThemeTransition } from './hooks/useThemeTransition'
 import { useToast } from './hooks/useToast'
-import type { ViewMode } from './lib/themes'
+import { getSceneMeta, type SceneTheme, type ViewMode } from './lib/themes'
 
 function getInitialViewMode(): ViewMode {
   if (typeof window === 'undefined') return 'bento'
@@ -36,7 +36,30 @@ export default function App() {
   const { toast, showToast } = useToast()
   const { isPrivateUnlocked, privateApps, unlockPrivate, lockPrivate } =
     usePrivateApps(showToast)
-  const { isDark, scene, rippleRgb, toggleTheme, cycleScene } = useThemeTransition()
+  const {
+    isDark,
+    scene,
+    defaultScene,
+    savingDefault,
+    rippleRgb,
+    toggleTheme,
+    cycleScene,
+    selectScene,
+    saveDefaultScene,
+  } = useThemeTransition()
+
+  const handleSetDefaultScene = useCallback(
+    async (targetScene: SceneTheme) => {
+      const result = await saveDefaultScene(targetScene)
+      if (result.ok) {
+        const label = getSceneMeta(targetScene).label
+        showToast(`Đã đặt "${label}" làm theme mặc định cho mọi người`)
+      } else {
+        showToast(result.error || 'Không thể đặt theme mặc định')
+      }
+    },
+    [saveDefaultScene, showToast],
+  )
 
   useEffect(() => {
     return () => {
@@ -113,7 +136,11 @@ export default function App() {
         isDark={isDark}
         onToggleTheme={toggleTheme}
         scene={scene}
+        defaultScene={defaultScene}
+        savingDefaultScene={savingDefault}
         onCycleScene={cycleScene}
+        onSelectScene={selectScene}
+        onSetDefaultScene={handleSetDefaultScene}
         isMac={isMac}
         viewMode={viewMode}
         onChangeViewMode={handleChangeViewMode}

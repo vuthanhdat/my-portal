@@ -49,12 +49,54 @@ function getInitialScene(): SceneTheme {
 export function useThemeTransition() {
   const [isDark, setIsDark] = useState(getInitialDark)
   const [scene, setScene] = useState<SceneTheme>(getInitialScene)
+  const [defaultScene, setDefaultScene] = useState<SceneTheme | null>(null)
+  const [savingDefault, setSavingDefault] = useState(false)
   const [rippleRgb, setRippleRgb] = useState<string | null>(null)
   const activeVtRef = useRef<ViewTransitionHandle | null>(null)
+  const randomBagRef = useRef<SceneTheme[]>([])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-scene', scene)
   }, [scene])
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/default-theme', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { theme?: unknown } | null) => {
+        if (cancelled || !data || typeof data.theme !== 'string') return
+        if (!SCENE_THEMES.some((t) => t.id === data.theme)) return
+
+        const serverDefault = data.theme as SceneTheme
+        setDefaultScene(serverDefault)
+
+        try {
+          const savedScene = localStorage.getItem('portal-scene')
+          const lastSeenDefault = localStorage.getItem('portal-default-seen')
+          if (!savedScene || lastSeenDefault !== serverDefault) {
+            const meta = getSceneMeta(serverDefault)
+            const nextDark = meta.preferredDark
+            document.documentElement.setAttribute('data-scene', serverDefault)
+            document.documentElement.classList.toggle('dark', nextDark)
+            setScene(serverDefault)
+            setIsDark(nextDark)
+            syncMetaThemeColor(serverDefault, nextDark)
+            localStorage.setItem('portal-scene', serverDefault)
+            localStorage.setItem('portal-theme', nextDark ? 'dark' : 'light')
+            localStorage.setItem('portal-default-seen', serverDefault)
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      })
+      .catch(() => {
+        // Ignore network errors
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const runRippleTransition = useCallback(
     (
@@ -172,12 +214,9 @@ export function useThemeTransition() {
     [scene, runRippleTransition],
   )
 
-  const cycleScene = useCallback(
-    (origin?: TransitionOrigin) => {
-      const currentAttr = document.documentElement.getAttribute('data-scene') || scene
-      const idx = SCENE_THEMES.findIndex((s) => s.id === currentAttr)
-      const nextMeta = SCENE_THEMES[(idx + 1) % SCENE_THEMES.length]
-      const nextScene = nextMeta.id
+  const selectScene = useCallback(
+    (nextScene: SceneTheme, origin?: TransitionOrigin) => {
+      const nextMeta = getSceneMeta(nextScene)
       const nextDark = nextMeta.preferredDark
 
       runRippleTransition(
@@ -199,8 +238,69 @@ export function useThemeTransition() {
         // Ignore storage errors
       }
     },
-    [scene, runRippleTransition],
+    [runRippleTransition],
   )
 
-  return { isDark, scene, rippleRgb, toggleTheme, cycleScene }
+  const cycleScene = useCallback(
+    (origin?: TransitionOrigin) => {
+      const currentAttr = (document.documentElement.getAttribute('data-scene') || scene) as SceneTheme
+      let bag = randomBagRef.current.filter((id) => id !== currentAttr)
+      if (bag.length === 0) {
+        bag = SCENE_THEMES.map((s) => s.id).filter((id) => id !== currentAttr)
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[bag[i], bag[j]] = [bag[j], bag[i]]
+        }
+      }
+      const nextScene = bag.pop() ?? SCENE_THEMES[0].id
+      randomBagRef.current = bag
+      selectScene(nextScene, origin)
+    },
+    [scene, selectScene],
+  )
+
+  const saveDefaultScene = useCallback(
+    async (targetScene: SceneTheme): Promise<{ ok: boolean; error?: string }> => {
+      setSavingDefault(true)
+      try {
+        const res = await fetch('/api/default-theme', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ theme: targetScene }),
+        })
+        const data = (await res.json().catch(() => ({}))) as { error?: string }
+        if (!res.ok) {
+          return {
+            ok: false,
+            error: data.error || 'Không thể lưu theme mặc định.',
+          }
+        }
+        setDefaultScene(targetScene)
+        try {
+          localStorage.setItem('portal-default-seen', targetScene)
+        } catch {
+          // Ignore storage errors
+        }
+        return { ok: true }
+      } catch {
+        return { ok: false, error: 'Lỗi kết nối khi lưu theme mặc định.' }
+      } finally {
+        setSavingDefault(false)
+      }
+    },
+    [],
+  )
+
+  return {
+    isDark,
+    scene,
+    defaultScene,
+    savingDefault,
+    rippleRgb,
+    toggleTheme,
+    cycleScene,
+    selectScene,
+    saveDefaultScene,
+  }
 }

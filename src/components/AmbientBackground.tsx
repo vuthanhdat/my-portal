@@ -1,5 +1,6 @@
 import type { SceneTheme } from '../lib/themes'
 import { CosmosScene } from './scenes/CosmosScene'
+import { HanabiScene, TetNightScene, TetScene } from './scenes/FestiveScenes'
 import { PaperScene, SakuraScene, SummerScene, SunsetScene } from './scenes/NatureScenes'
 import { AuroraScene, CyberScene, RainScene } from './scenes/NightScenes'
 
@@ -24,6 +25,12 @@ export function AmbientBackground({ scene, isDark }: AmbientBackgroundProps) {
       return <CyberScene isDark={isDark} />
     case 'rain':
       return <RainScene isDark={isDark} />
+    case 'tet':
+      return <TetScene isDark={isDark} />
+    case 'tet-night':
+      return <TetNightScene isDark={isDark} />
+    case 'hanabi':
+      return <HanabiScene isDark={isDark} />
     case 'cosmos':
     default:
       return <CosmosScene isDark={isDark} />

@@ -4,6 +4,12 @@
   "compatibility_flags": ["nodejs_compat"],
   "main": "./worker.js",
   "keep_vars": true,
+  "kv_namespaces": [
+    {
+      "binding": "PORTAL_CONFIG",
+      "id": "0edc3fa256ba4353ab79938045d9b09e"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

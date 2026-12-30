@@ -1,6 +1,12 @@
-import { Moon, Search, Sun, Unlock } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, ChevronDown, Moon, Pin, Search, Shuffle, Sun, Unlock } from 'lucide-react'
 import { PROFILE } from '../../data/portal'
-import { getSceneMeta, type SceneTheme, type TransitionOrigin } from '../../lib/themes'
+import {
+  getSceneMeta,
+  SCENE_THEMES,
+  type SceneTheme,
+  type TransitionOrigin,
+} from '../../lib/themes'
 
 interface TopBarProps {
   dateLabel: string
@@ -9,7 +15,11 @@ interface TopBarProps {
   onLockPrivate: () => void
   onOpenPalette: () => void
   scene: SceneTheme
+  defaultScene: SceneTheme | null
+  savingDefaultScene: boolean
   onCycleScene: (origin?: TransitionOrigin) => void
+  onSelectScene: (scene: SceneTheme, origin?: TransitionOrigin) => void
+  onSetDefaultScene: (scene: SceneTheme) => void
   isDark: boolean
   onToggleTheme: (origin?: TransitionOrigin) => void
   isMac: boolean
@@ -22,13 +32,43 @@ export function TopBar({
   onLockPrivate,
   onOpenPalette,
   scene,
+  defaultScene,
+  savingDefaultScene,
   onCycleScene,
+  onSelectScene,
+  onSetDefaultScene,
   isDark,
   onToggleTheme,
   isMac,
 }: TopBarProps) {
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false)
+  const themeMenuRef = useRef<HTMLDivElement>(null)
   const currentSceneMeta = getSceneMeta(scene)
   const shortcutCompact = isMac ? '⌘K' : 'Ctrl K'
+
+  useEffect(() => {
+    if (!isPrivateUnlocked) {
+      setThemeMenuOpen(false)
+    }
+  }, [isPrivateUnlocked])
+
+  useEffect(() => {
+    if (!themeMenuOpen) return
+    const onPointerDown = (e: MouseEvent) => {
+      if (!themeMenuRef.current?.contains(e.target as Node)) {
+        setThemeMenuOpen(false)
+      }
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setThemeMenuOpen(false)
+    }
+    window.addEventListener('mousedown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [themeMenuOpen])
 
   return (
     <header className="scene-glass-bar sticky top-3 sm:top-4 z-30 rounded-2xl border px-3.5 sm:px-4 py-2.5 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_28px_-12px_rgba(0,0,0,0.55)] flex items-center justify-between gap-3">
@@ -82,19 +122,114 @@ export function TopBar({
           </kbd>
         </button>
 
-        <button
-          type="button"
-          onClick={(e) => onCycleScene({ x: e.clientX, y: e.clientY })}
-          title="Đổi theme"
-          aria-label="Đổi theme"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200/80 dark:border-white/12 bg-white/65 dark:bg-white/5 px-2.5 py-1.5 text-xs font-medium text-[#575551] dark:text-stone-300 hover:border-stone-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/10 hover:text-[#191919] dark:hover:text-stone-100 active:scale-[0.97] transition-all cursor-pointer select-none"
-        >
-          <span
-            className="w-3 h-3 rounded-full shrink-0 border border-black/10 dark:border-white/20 shadow-2xs transition-all duration-300"
-            style={{ background: currentSceneMeta.swatchGradient }}
-          />
-          <span>Đổi theme</span>
-        </button>
+        <div className="relative" ref={themeMenuRef}>
+          <button
+            type="button"
+            onClick={(e) => {
+              if (isPrivateUnlocked) {
+                setThemeMenuOpen((prev) => !prev)
+              } else {
+                onCycleScene({ x: e.clientX, y: e.clientY })
+              }
+            }}
+            title={isPrivateUnlocked ? 'Chọn theme thủ công' : 'Đổi theme ngẫu nhiên'}
+            aria-label={isPrivateUnlocked ? 'Chọn theme thủ công' : 'Đổi theme ngẫu nhiên'}
+            aria-expanded={isPrivateUnlocked ? themeMenuOpen : undefined}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200/80 dark:border-white/12 bg-white/65 dark:bg-white/5 px-2.5 py-1.5 text-xs font-medium text-[#575551] dark:text-stone-300 hover:border-stone-300 dark:hover:border-white/25 hover:bg-white dark:hover:bg-white/10 hover:text-[#191919] dark:hover:text-stone-100 active:scale-[0.97] transition-all cursor-pointer select-none"
+          >
+            <span
+              className="w-3 h-3 rounded-full shrink-0 border border-black/10 dark:border-white/20 shadow-2xs transition-all duration-300"
+              style={{ background: currentSceneMeta.swatchGradient }}
+            />
+            <span>{isPrivateUnlocked ? currentSceneMeta.label : 'Đổi theme'}</span>
+            {isPrivateUnlocked && (
+              <ChevronDown
+                className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
+                  themeMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            )}
+          </button>
+
+          {isPrivateUnlocked && themeMenuOpen && (
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-stone-200/90 dark:border-white/15 bg-white/95 dark:bg-[#161822]/95 backdrop-blur-xl p-1.5 shadow-xl z-40 animate-modal-in">
+              <button
+                type="button"
+                onClick={(e) => {
+                  onCycleScene({ x: e.clientX, y: e.clientY })
+                  setThemeMenuOpen(false)
+                }}
+                className="w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-[#575551] dark:text-stone-300 hover:bg-stone-900/[0.06] dark:hover:bg-white/10 hover:text-[#191919] dark:hover:text-stone-100 transition-colors cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                <span>Ngẫu nhiên</span>
+              </button>
+
+              <div className="my-1 border-t border-stone-200/70 dark:border-white/10" />
+
+              <div className="max-h-72 overflow-y-auto space-y-0.5">
+                {SCENE_THEMES.map((item) => {
+                  const isActive = item.id === scene
+                  const isDefault = item.id === defaultScene
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={(e) => {
+                        onSelectScene(item.id, { x: e.clientX, y: e.clientY })
+                        setThemeMenuOpen(false)
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-xs transition-colors cursor-pointer ${
+                        isActive
+                          ? 'bg-stone-900/[0.08] dark:bg-white/12 font-semibold text-[#191919] dark:text-stone-100'
+                          : 'font-medium text-[#575551] dark:text-stone-300 hover:bg-stone-900/[0.05] dark:hover:bg-white/8 hover:text-[#191919] dark:hover:text-stone-100'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10 dark:border-white/20"
+                          style={{ background: item.swatchGradient }}
+                        />
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0">
+                        {isDefault && (
+                          <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                            Mặc định
+                          </span>
+                        )}
+                        {isActive && (
+                          <Check className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                        )}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="my-1 border-t border-stone-200/70 dark:border-white/10" />
+
+              <button
+                type="button"
+                disabled={savingDefaultScene || scene === defaultScene}
+                onClick={() => {
+                  onSetDefaultScene(scene)
+                  setThemeMenuOpen(false)
+                }}
+                className="w-full flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-medium text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 disabled:opacity-50 disabled:cursor-default transition-colors cursor-pointer"
+              >
+                <Pin className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">
+                  {savingDefaultScene
+                    ? 'Đang lưu mặc định...'
+                    : scene === defaultScene
+                      ? 'Đang là theme mặc định'
+                      : `Đặt "${currentSceneMeta.label}" làm mặc định`}
+                </span>
+              </button>
+            </div>
+          )}
+        </div>
 
         <button
           type="button"

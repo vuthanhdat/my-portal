@@ -22,7 +22,11 @@ interface EditorialViewProps {
   isDark: boolean
   onToggleTheme: (origin?: TransitionOrigin) => void
   scene: SceneTheme
+  defaultScene: SceneTheme | null
+  savingDefaultScene: boolean
   onCycleScene: (origin?: TransitionOrigin) => void
+  onSelectScene: (scene: SceneTheme, origin?: TransitionOrigin) => void
+  onSetDefaultScene: (scene: SceneTheme) => void
   isMac: boolean
   viewMode: ViewMode
   onChangeViewMode: (mode: ViewMode) => void
@@ -105,7 +109,11 @@ export function EditorialView({
   isDark,
   onToggleTheme,
   scene,
+  defaultScene,
+  savingDefaultScene,
   onCycleScene,
+  onSelectScene,
+  onSetDefaultScene,
   isMac,
   viewMode,
   onChangeViewMode,
@@ -172,7 +180,11 @@ export function EditorialView({
           onLockPrivate={onLockPrivate}
           onOpenPalette={onOpenPalette}
           scene={scene}
+          defaultScene={defaultScene}
+          savingDefaultScene={savingDefaultScene}
           onCycleScene={onCycleScene}
+          onSelectScene={onSelectScene}
+          onSetDefaultScene={onSetDefaultScene}
           isDark={isDark}
           onToggleTheme={onToggleTheme}
           isMac={isMac}

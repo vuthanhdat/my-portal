@@ -151,6 +151,60 @@
     --plaque-bg: rgba(16, 23, 38, 0.7);
   }
 
+  /* 9. Tết Nguyên Đán — Hoa Mai & Đèn Lồng */
+  html[data-scene="tet"]:not(.dark) {
+    --scene-bg: #fff8eb;
+    --card-bg: rgba(255, 252, 245, 0.72);
+    --card-border: rgba(217, 119, 6, 0.24);
+    --card-hover-border: rgba(220, 38, 38, 0.44);
+    --glass-bar-bg: rgba(255, 250, 240, 0.72);
+    --plaque-bg: rgba(255, 251, 242, 0.7);
+  }
+  html[data-scene="tet"].dark {
+    --scene-bg: #1a0709;
+    --card-bg: rgba(36, 12, 15, 0.68);
+    --card-border: rgba(245, 158, 11, 0.2);
+    --card-hover-border: rgba(251, 191, 36, 0.44);
+    --glass-bar-bg: rgba(30, 10, 13, 0.74);
+    --plaque-bg: rgba(36, 12, 15, 0.7);
+  }
+
+  /* 10. Đêm Giao Thừa — Đèn Trời */
+  html[data-scene="tet-night"]:not(.dark) {
+    --scene-bg: #fff3ee;
+    --card-bg: rgba(255, 251, 248, 0.72);
+    --card-border: rgba(225, 29, 72, 0.22);
+    --card-hover-border: rgba(217, 119, 6, 0.45);
+    --glass-bar-bg: rgba(255, 249, 246, 0.7);
+    --plaque-bg: rgba(255, 250, 247, 0.68);
+  }
+  html[data-scene="tet-night"].dark {
+    --scene-bg: #15060b;
+    --card-bg: rgba(31, 10, 17, 0.66);
+    --card-border: rgba(251, 146, 60, 0.2);
+    --card-hover-border: rgba(251, 191, 36, 0.42);
+    --glass-bar-bg: rgba(25, 8, 14, 0.74);
+    --plaque-bg: rgba(31, 10, 17, 0.68);
+  }
+
+  /* 11. Hanabi — Lễ Hội Pháo Hoa */
+  html[data-scene="hanabi"]:not(.dark) {
+    --scene-bg: #eef3ff;
+    --card-bg: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(99, 102, 241, 0.22);
+    --card-hover-border: rgba(244, 63, 94, 0.42);
+    --glass-bar-bg: rgba(255, 255, 255, 0.7);
+    --plaque-bg: rgba(255, 255, 255, 0.68);
+  }
+  html[data-scene="hanabi"].dark {
+    --scene-bg: #050816;
+    --card-bg: rgba(11, 16, 36, 0.64);
+    --card-border: rgba(129, 140, 248, 0.18);
+    --card-hover-border: rgba(251, 191, 36, 0.4);
+    --glass-bar-bg: rgba(9, 13, 30, 0.72);
+    --plaque-bg: rgba(11, 16, 36, 0.68);
+  }
+
   html {
     font-family: var(--font-sans);
     color: #2c2b28;
@@ -453,6 +507,48 @@ html.vt-switching *::after {
   }
 }
 
+@keyframes wave-sway-reverse {
+  0%,
+  100% {
+    transform: translateX(-2%) translateY(4px);
+  }
+  50% {
+    transform: translateX(1.5%) translateY(-4px);
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(38px, -6px, 0);
+  }
+}
+
+@keyframes boat-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2.5deg);
+  }
+}
+
+@keyframes water-glint {
+  0%,
+  100% {
+    transform: scaleX(0.45);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scaleX(1.25);
+    opacity: 0.9;
+  }
+}
+
 @keyframes sun-pulse {
   0%,
   100% {
@@ -506,6 +602,37 @@ html.vt-switching *::after {
   }
   100% {
     transform: translateY(-90px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes lantern-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes sky-lantern-rise {
+  0% {
+    transform: translate3d(0, 14vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.9;
+  }
+  55% {
+    transform: translate3d(18px, -46vh, 0) scale(0.95);
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-14px, -112vh, 0) scale(0.55);
     opacity: 0;
   }
 }
@@ -601,6 +728,22 @@ html.vt-switching *::after {
   animation: wave-sway 16s ease-in-out infinite;
 }
 
+.animate-wave-sway-reverse {
+  animation: wave-sway-reverse 13s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 28s ease-in-out infinite;
+}
+
+.animate-boat-bob {
+  animation: boat-bob 5.5s ease-in-out infinite;
+}
+
+.animate-water-glint {
+  animation: water-glint ease-in-out infinite;
+}
+
 .animate-sun-pulse {
   animation: sun-pulse 7s ease-in-out infinite;
 }
@@ -615,6 +758,15 @@ html.vt-switching *::after {
 
 .animate-mote {
   animation: mote-rise 12s ease-in-out infinite;
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: lantern-sway 5.5s ease-in-out infinite;
+}
+
+.animate-sky-lantern {
+  animation: sky-lantern-rise linear infinite;
 }
 
 .animate-backdrop-in {
@@ -647,10 +799,16 @@ html.vt-switching *::after {
   .animate-drift-a,
   .animate-drift-b,
   .animate-wave-sway,
+  .animate-wave-sway-reverse,
+  .animate-cloud-drift,
+  .animate-boat-bob,
+  .animate-water-glint,
   .animate-sun-pulse,
   .animate-twinkle,
   .animate-comet,
   .animate-mote,
+  .animate-lantern-sway,
+  .animate-sky-lantern,
   .animate-backdrop-in,
   .animate-modal-in,
   .animate-toast-in,

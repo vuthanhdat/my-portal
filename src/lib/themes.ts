@@ -7,6 +7,9 @@ export type SceneTheme =
   | 'sakura'
   | 'cyber'
   | 'rain'
+  | 'tet'
+  | 'tet-night'
+  | 'hanabi'
 
 export type ViewMode = 'bento' | 'index'
 
@@ -17,6 +20,7 @@ export interface TransitionOrigin {
 
 export interface SceneThemeMeta {
   id: SceneTheme
+  label: string
   preferredDark: boolean
   swatchGradient: string
   rippleRgb: string
@@ -27,6 +31,7 @@ export interface SceneThemeMeta {
 export const SCENE_THEMES: SceneThemeMeta[] = [
   {
     id: 'paper',
+    label: 'Giấy',
     preferredDark: false,
     swatchGradient: 'linear-gradient(135deg, #f7f6f2 0%, #d6d3d1 55%, #292524 100%)',
     rippleRgb: '168, 162, 158',
@@ -35,6 +40,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'summer',
+    label: 'Mùa hè',
     preferredDark: false,
     swatchGradient: 'linear-gradient(135deg, #34d399 0%, #2dd4bf 48%, #38bdf8 100%)',
     rippleRgb: '45, 212, 191',
@@ -43,6 +49,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'sunset',
+    label: 'Hoàng hôn',
     preferredDark: false,
     swatchGradient: 'linear-gradient(135deg, #fbbf24 0%, #fb7185 52%, #a855f7 100%)',
     rippleRgb: '251, 146, 60',
@@ -51,6 +58,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'cosmos',
+    label: 'Vũ trụ',
     preferredDark: true,
     swatchGradient: 'linear-gradient(135deg, #090d24 0%, #1e1b4b 55%, #f59e0b 100%)',
     rippleRgb: '251, 191, 36',
@@ -59,6 +67,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'aurora',
+    label: 'Cực quang',
     preferredDark: true,
     swatchGradient: 'linear-gradient(135deg, #042f2e 0%, #10b981 50%, #38bdf8 100%)',
     rippleRgb: '52, 211, 153',
@@ -67,6 +76,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'sakura',
+    label: 'Sakura',
     preferredDark: false,
     swatchGradient: 'linear-gradient(135deg, #ffe4e6 0%, #f472b6 55%, #c084fc 100%)',
     rippleRgb: '244, 114, 182',
@@ -75,6 +85,7 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'cyber',
+    label: 'Cyber',
     preferredDark: true,
     swatchGradient: 'linear-gradient(135deg, #090b1a 0%, #06b6d4 52%, #a855f7 100%)',
     rippleRgb: '34, 211, 238',
@@ -83,11 +94,39 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
   },
   {
     id: 'rain',
+    label: 'Mưa đêm',
     preferredDark: true,
     swatchGradient: 'linear-gradient(135deg, #0f172a 0%, #38bdf8 52%, #f59e0b 100%)',
     rippleRgb: '125, 211, 252',
     themeColorLight: '#edf2f7',
     themeColorDark: '#0a0f1a',
+  },
+  {
+    id: 'tet',
+    label: 'Tết Hoa Mai',
+    preferredDark: false,
+    swatchGradient: 'linear-gradient(135deg, #dc2626 0%, #f59e0b 55%, #fde047 100%)',
+    rippleRgb: '245, 158, 11',
+    themeColorLight: '#fff8eb',
+    themeColorDark: '#1a0709',
+  },
+  {
+    id: 'tet-night',
+    label: 'Đêm Giao Thừa',
+    preferredDark: true,
+    swatchGradient: 'linear-gradient(135deg, #450a0a 0%, #b91c1c 50%, #fbbf24 100%)',
+    rippleRgb: '251, 146, 60',
+    themeColorLight: '#fff3ee',
+    themeColorDark: '#15060b',
+  },
+  {
+    id: 'hanabi',
+    label: 'Hanabi',
+    preferredDark: true,
+    swatchGradient: 'linear-gradient(135deg, #090d24 0%, #f43f5e 48%, #fbbf24 100%)',
+    rippleRgb: '251, 113, 133',
+    themeColorLight: '#eef3ff',
+    themeColorDark: '#050816',
   },
 ]
 

@@ -1,4 +1,10 @@
-import { FLOATING_MOTES, SAKURA_PETALS, SCENE_CONTAINER_STYLE } from './sceneData'
+import {
+  FLOATING_MOTES,
+  SAKURA_PETALS,
+  SCENE_CONTAINER_STYLE,
+  SUMMER_BIRDS,
+  SUMMER_SPARKLES,
+} from './sceneData'
 
 export function PaperScene() {
   return (
@@ -20,40 +26,102 @@ export function SummerScene({ isDark }: { isDark: boolean }) {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
+      {/* Sunlit coastal sky gradient */}
       <div
         className={`absolute inset-0 ${
           isDark
-            ? 'bg-gradient-to-br from-[#041518] via-[#072227] to-[#061821]'
-            : 'bg-gradient-to-br from-[#dcfbf2] via-[#ebf9ff] to-[#f1fce3]'
+            ? 'bg-gradient-to-b from-[#03131c] via-[#06222c] to-[#083038]'
+            : 'bg-gradient-to-b from-[#bfeaff] via-[#def8ff] to-[#e9fdf3]'
         }`}
       />
+
+      {/* Diagonal warm sunbeams */}
       <div
-        className="absolute -top-28 -left-20 w-[780px] h-[560px] opacity-55 dark:opacity-25 rotate-[-14deg]"
+        className="absolute -top-24 right-[4%] w-[520px] h-[680px] rotate-[24deg] opacity-60 dark:opacity-25"
         style={{
           background: isDark
-            ? 'radial-gradient(ellipse at 30% 30%, rgba(45,212,191,0.22) 0%, rgba(45,212,191,0.05) 45%, transparent 72%)'
-            : 'radial-gradient(ellipse at 30% 30%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.25) 45%, transparent 72%)',
+            ? 'linear-gradient(180deg, rgba(45,212,191,0.22) 0%, rgba(56,189,248,0.06) 52%, transparent 82%)'
+            : 'linear-gradient(180deg, rgba(254,240,138,0.45) 0%, rgba(255,255,255,0.24) 48%, transparent 80%)',
         }}
       />
       <div
-        className="absolute -top-32 right-[2%] w-[640px] h-[640px] rounded-full will-change-transform animate-drift-a"
+        className="absolute -top-32 right-[18%] w-[360px] h-[620px] rotate-[34deg] opacity-45 dark:opacity-20"
         style={{
           background: isDark
-            ? 'radial-gradient(circle, rgba(20,184,166,0.22) 0%, rgba(16,185,129,0.08) 42%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(45,212,191,0.32) 0%, rgba(56,189,248,0.14) 42%, transparent 70%)',
+            ? 'linear-gradient(180deg, rgba(56,189,248,0.18) 0%, transparent 75%)'
+            : 'linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(254,249,195,0.18) 45%, transparent 78%)',
         }}
       />
-      <div
-        className="absolute top-[28%] -left-36 w-[620px] h-[620px] rounded-full will-change-transform animate-drift-b"
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle, rgba(52,211,153,0.16) 0%, rgba(14,165,233,0.06) 42%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(110,231,183,0.34) 0%, rgba(163,230,53,0.12) 42%, transparent 70%)',
-        }}
-      />
+
+      {/* Radiant summer sun / tropical moon */}
+      <div className="absolute top-[9%] right-[12%] sm:right-[15%] flex items-center justify-center">
+        <div
+          className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full will-change-transform animate-sun-pulse"
+          style={{
+            background: isDark
+              ? 'radial-gradient(circle, rgba(45,212,191,0.22) 0%, rgba(56,189,248,0.08) 46%, transparent 72%)'
+              : 'radial-gradient(circle, rgba(253,224,71,0.36) 0%, rgba(251,191,36,0.14) 44%, transparent 72%)',
+          }}
+        />
+        <div className="absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border border-amber-200/45 dark:border-teal-300/15 will-change-transform animate-sun-pulse" />
+        <div
+          className="w-20 h-20 sm:w-28 sm:h-28 rounded-full will-change-transform animate-sun-pulse"
+          style={{
+            background: isDark
+              ? 'radial-gradient(circle at 35% 35%, #ecfeff 0%, #5eead4 55%, #0d9488 100%)'
+              : 'radial-gradient(circle at 38% 35%, #ffffff 0%, #fef08a 52%, #fbbf24 100%)',
+            boxShadow: isDark
+              ? '0 0 55px rgba(45, 212, 191, 0.42)'
+              : '0 0 65px rgba(251, 191, 36, 0.55)',
+          }}
+        />
+      </div>
+
+      {/* Fluffy drifting summer cumulus clouds */}
+      <svg
+        viewBox="0 0 360 120"
+        className="absolute top-[11%] left-[5%] w-56 sm:w-72 opacity-75 dark:opacity-15 will-change-transform animate-cloud-drift"
+        fill={isDark ? '#5eead4' : '#ffffff'}
+      >
+        <path d="M52,96 C26,96 10,82 14,64 C17,50 32,42 46,44 C56,22 82,12 108,20 C124,6 154,6 172,22 C194,16 220,28 228,48 C252,48 272,62 270,80 C268,92 256,96 240,96 Z" />
+      </svg>
+      <svg
+        viewBox="0 0 320 110"
+        className="absolute top-[22%] left-[38%] w-48 sm:w-64 opacity-55 dark:opacity-12 will-change-transform animate-cloud-drift"
+        style={{ animationDelay: '-12s', animationDuration: '34s' }}
+        fill={isDark ? '#38bdf8' : '#ffffff'}
+      >
+        <path d="M44,88 C22,88 10,76 14,60 C18,48 30,42 44,44 C56,26 82,20 104,30 C122,18 150,22 162,40 C184,38 204,52 204,70 C204,82 192,88 176,88 Z" />
+      </svg>
+
+      {/* Gliding coastal seabirds */}
+      {SUMMER_BIRDS.map((b, idx) => (
+        <svg
+          key={idx}
+          viewBox="0 0 36 16"
+          className="absolute will-change-transform animate-cloud-drift opacity-45 dark:opacity-30"
+          style={{
+            left: b.left,
+            top: b.top,
+            width: `${Math.round(32 * b.scale)}px`,
+            animationDelay: b.delay,
+            animationDuration: b.duration,
+          }}
+          fill="none"
+        >
+          <path
+            d="M2,12 Q10,2 18,9 Q26,2 34,12"
+            stroke={isDark ? '#99f6e4' : '#0369a1'}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      ))}
+
+      {/* Swaying tropical palm fronds (top-right & top-left edge) */}
       <svg
         viewBox="0 0 420 340"
-        className="absolute -top-8 -right-10 w-[340px] sm:w-[440px] opacity-[0.13] dark:opacity-[0.16] text-teal-700 dark:text-teal-300 will-change-transform animate-wave-sway"
+        className="absolute -top-6 -right-8 w-[300px] sm:w-[420px] opacity-[0.16] dark:opacity-[0.18] text-teal-700 dark:text-teal-300 will-change-transform animate-wave-sway"
         fill="currentColor"
       >
         <path d="M420,0 C340,22 268,68 210,136 C254,118 305,108 358,108 C285,144 226,192 184,252 C238,232 296,222 362,226 C306,262 262,298 232,338 L420,340 Z" />
@@ -62,24 +130,92 @@ export function SummerScene({ isDark }: { isDark: boolean }) {
           opacity="0.55"
         />
       </svg>
+
+      {/* Distant tropical headland / island silhouette */}
+      <svg
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        className="absolute bottom-[98px] sm:bottom-[132px] left-0 w-full h-20 sm:h-28"
+      >
+        <path
+          d="M0,160 L0,118 C140,86 270,96 410,132 C540,152 670,156 860,154 C1040,150 1190,104 1340,94 C1390,90 1420,98 1440,106 L1440,160 Z"
+          fill={isDark ? 'rgba(13, 148, 136, 0.16)' : 'rgba(14, 165, 233, 0.16)'}
+        />
+      </svg>
+
+      {/* Bobbing white sailboat on the horizon */}
+      <svg
+        viewBox="0 0 64 64"
+        className="absolute bottom-[106px] sm:bottom-[142px] left-[22%] sm:left-[26%] w-10 h-10 sm:w-12 sm:h-12 opacity-65 dark:opacity-45 will-change-transform animate-boat-bob"
+        fill="none"
+      >
+        <path d="M31,10 L31,44 L14,44 Z" fill={isDark ? '#ccfbf1' : '#ffffff'} />
+        <path d="M34,15 L49,44 L34,44 Z" fill={isDark ? '#5eead4' : '#e0f2fe'} />
+        <path d="M10,47 L54,47 L47,54 L17,54 Z" fill={isDark ? '#0f766e' : '#0284c7'} />
+      </svg>
+
+      {/* Multi-layered turquoise ocean waves */}
+      <svg
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 -left-[3%] w-[106%] h-36 sm:h-48 will-change-transform animate-wave-sway"
+      >
+        <path
+          d="M0,108 C240,152 460,64 720,108 C980,152 1200,72 1440,112 L1440,240 L0,240 Z"
+          fill={isDark ? 'rgba(14, 116, 144, 0.34)' : 'rgba(56, 189, 248, 0.28)'}
+        />
+      </svg>
+      <svg
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 -left-[3%] w-[106%] h-32 sm:h-44 will-change-transform animate-wave-sway-reverse"
+      >
+        <path
+          d="M0,136 C280,92 540,174 820,130 C1080,88 1280,154 1440,134 L1440,240 L0,240 Z"
+          fill={isDark ? 'rgba(13, 148, 136, 0.32)' : 'rgba(45, 212, 191, 0.32)'}
+        />
+      </svg>
       <svg
         viewBox="0 0 1440 220"
         preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 w-[106%] h-36 sm:h-48 will-change-transform animate-wave-sway opacity-60 dark:opacity-35"
+        className="absolute bottom-0 -left-[3%] w-[106%] h-24 sm:h-32 will-change-transform animate-wave-sway"
+        style={{ animationDuration: '11s' }}
       >
         <path
-          d="M0,128 C240,182 460,72 720,124 C980,176 1200,84 1440,128 L1440,220 L0,220 Z"
-          fill={isDark ? 'rgba(20, 184, 166, 0.14)' : 'rgba(45, 212, 191, 0.22)'}
+          d="M0,144 C260,176 520,112 780,148 C1040,182 1260,124 1440,148 L1440,220 L0,220 Z"
+          fill={isDark ? 'rgba(6, 78, 89, 0.55)' : 'rgba(20, 184, 166, 0.22)'}
         />
         <path
-          d="M0,162 C280,118 540,196 820,152 C1080,110 1280,172 1440,154 L1440,220 L0,220 Z"
-          fill={isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.22)'}
+          d="M0,144 C260,176 520,112 780,148 C1040,182 1260,124 1440,148"
+          fill="none"
+          stroke={isDark ? 'rgba(153, 246, 228, 0.25)' : 'rgba(255, 255, 255, 0.65)'}
+          strokeWidth="2.5"
         />
       </svg>
+
+      {/* Sunlit / bioluminescent glints sparkling on the ocean */}
+      {SUMMER_SPARKLES.map((s, idx) => (
+        <span
+          key={idx}
+          className="absolute h-[2.5px] rounded-full will-change-transform animate-water-glint"
+          style={{
+            left: s.left,
+            bottom: s.bottom,
+            width: `${s.size}px`,
+            animationDelay: s.delay,
+            animationDuration: s.duration,
+            background: isDark
+              ? 'linear-gradient(90deg, transparent, rgba(153,246,228,0.85), transparent)'
+              : 'linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent)',
+          }}
+        />
+      ))}
+
+      {/* Rising sunlit breeze motes */}
       {FLOATING_MOTES.map((m, idx) => (
         <span
           key={idx}
-          className="absolute rounded-full bg-white/80 dark:bg-teal-300/45 will-change-transform animate-mote"
+          className="absolute rounded-full bg-white/85 dark:bg-teal-300/50 will-change-transform animate-mote"
           style={{
             left: m.left,
             bottom: m.bottom,
