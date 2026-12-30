@@ -10,6 +10,10 @@ export type SceneTheme =
   | 'tet'
   | 'tet-night'
   | 'hanabi'
+  | 'fuji'
+  | 'kyoto'
+  | 'anime-sky'
+  | 'manga'
 
 export type ViewMode = 'bento' | 'index'
 
@@ -127,6 +131,42 @@ export const SCENE_THEMES: SceneThemeMeta[] = [
     rippleRgb: '251, 113, 133',
     themeColorLight: '#eef3ff',
     themeColorDark: '#050816',
+  },
+  {
+    id: 'fuji',
+    label: 'Phú Sĩ & Torii',
+    preferredDark: false,
+    swatchGradient: 'linear-gradient(135deg, #fca5a5 0%, #f43f5e 48%, #3b82f6 100%)',
+    rippleRgb: '244, 63, 94',
+    themeColorLight: '#fff4f2',
+    themeColorDark: '#0e1024',
+  },
+  {
+    id: 'kyoto',
+    label: 'Đêm Kyoto',
+    preferredDark: true,
+    swatchGradient: 'linear-gradient(135deg, #064e3b 0%, #0f172a 52%, #f59e0b 100%)',
+    rippleRgb: '251, 191, 36',
+    themeColorLight: '#eef7f3',
+    themeColorDark: '#070b14',
+  },
+  {
+    id: 'anime-sky',
+    label: 'Bầu Trời Anime',
+    preferredDark: false,
+    swatchGradient: 'linear-gradient(135deg, #38bdf8 0%, #a78bfa 52%, #f472b6 100%)',
+    rippleRgb: '96, 165, 250',
+    themeColorLight: '#eaf6ff',
+    themeColorDark: '#0d0e28',
+  },
+  {
+    id: 'manga',
+    label: 'Manga & Chibi',
+    preferredDark: false,
+    swatchGradient: 'linear-gradient(135deg, #fafaf9 0%, #f472b6 50%, #18181b 100%)',
+    rippleRgb: '236, 72, 153',
+    themeColorLight: '#fafaf7',
+    themeColorDark: '#111116',
   },
 ]
 

@@ -14,6 +14,10 @@ const VALID_THEMES = new Set([
   'tet',
   'tet-night',
   'hanabi',
+  'fuji',
+  'kyoto',
+  'anime-sky',
+  'manga',
 ])
 
 // In-memory store for local dev testing (production uses Cloudflare KV in worker.js)

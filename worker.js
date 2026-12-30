@@ -15,6 +15,10 @@ const VALID_THEMES = new Set([
   'tet',
   'tet-night',
   'hanabi',
+  'fuji',
+  'kyoto',
+  'anime-sky',
+  'manga',
 ])
 
 const COLOR_PRESETS = {

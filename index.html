@@ -15,7 +15,7 @@
           var scene = localStorage.getItem('portal-scene') || 'paper'
           document.documentElement.setAttribute('data-scene', scene)
           var saved = localStorage.getItem('portal-theme')
-          var darkScenes = { cosmos: 1, aurora: 1, cyber: 1, rain: 1, 'tet-night': 1, hanabi: 1 }
+          var darkScenes = { cosmos: 1, aurora: 1, cyber: 1, rain: 1, 'tet-night': 1, hanabi: 1, kyoto: 1 }
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           var isDark =
             saved === 'dark' ||
@@ -37,6 +37,10 @@
               tet: isDark ? '#1a0709' : '#fff8eb',
               'tet-night': isDark ? '#15060b' : '#fff3ee',
               hanabi: isDark ? '#050816' : '#eef3ff',
+              fuji: isDark ? '#0e1024' : '#fff4f2',
+              kyoto: isDark ? '#070b14' : '#eef7f3',
+              'anime-sky': isDark ? '#0d0e28' : '#eaf6ff',
+              manga: isDark ? '#111116' : '#fafaf7',
             }
             meta.setAttribute('content', colors[scene] || (isDark ? '#121211' : '#f7f6f2'))
           }

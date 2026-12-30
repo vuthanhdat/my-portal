@@ -196,3 +196,30 @@ export const SUMMER_BIRDS = [
   { left: '22%', top: '25%', scale: 0.65, delay: '-2.5s', duration: '29s' },
   { left: '62%', top: '18%', scale: 0.75, delay: '-9s', duration: '24s' },
 ] as const
+
+export const MOMIJI_LEAVES = Array.from({ length: 12 }, (_, i) => ({
+  left: `${(i * 8.4 + 5) % 96}%`,
+  size: 13 + (i % 4) * 3,
+  delay: `${(i * 1.15) % 13}s`,
+  duration: `${12 + (i % 4) * 2.6}s`,
+}))
+
+export const KYOTO_FIREFLIES = [
+  { left: '10%', bottom: '18%', size: 6, delay: '0s', duration: '7.5s' },
+  { left: '22%', bottom: '28%', size: 5, delay: '-2.1s', duration: '8.8s' },
+  { left: '34%', bottom: '14%', size: 7, delay: '-4.2s', duration: '9.4s' },
+  { left: '51%', bottom: '22%', size: 5, delay: '-1.3s', duration: '7.9s' },
+  { left: '66%', bottom: '16%', size: 6, delay: '-3.6s', duration: '8.5s' },
+  { left: '78%', bottom: '26%', size: 7, delay: '-5.4s', duration: '9.2s' },
+  { left: '89%', bottom: '19%', size: 5, delay: '-0.8s', duration: '7.2s' },
+  { left: '42%', bottom: '34%', size: 4, delay: '-6.1s', duration: '10.1s' },
+] as const
+
+export const MANGA_SPARKLES = [
+  { left: '9%', top: '18%', size: 18, delay: '0s', color: '#f472b6' },
+  { left: '24%', top: '34%', size: 12, delay: '1.1s', color: '#38bdf8' },
+  { left: '76%', top: '16%', size: 20, delay: '0.6s', color: '#fbbf24' },
+  { left: '88%', top: '32%', size: 14, delay: '1.7s', color: '#a855f7' },
+  { left: '14%', top: '68%', size: 15, delay: '2.2s', color: '#fbbf24' },
+  { left: '84%', top: '64%', size: 16, delay: '0.9s', color: '#f472b6' },
+] as const

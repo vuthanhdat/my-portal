@@ -126,7 +126,7 @@ export function CommandPalette({
       },
       actionKind: 'scene',
       searchText: normalizeText(
-        'doi theme ngau nhien random background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura tet nguyen dan hoa mai den long hanabi phao hoa',
+        'doi theme ngau nhien random background hinh nen chu de space cosmos sunset summer aurora rain cyber sakura tet nguyen dan hoa mai den long hanabi phao hoa fuji phu si torii kyoto anime manga chibi nhat ban japan',
       ),
     }
 
