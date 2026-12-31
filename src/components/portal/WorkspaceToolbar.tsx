@@ -19,15 +19,15 @@ export function WorkspaceToolbar({
   onChangeViewMode,
 }: WorkspaceToolbarProps) {
   const pillClass = (active: boolean) =>
-    `px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+    `shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
       active
         ? 'bg-[#191919] dark:bg-stone-100 text-white dark:text-[#191919] shadow-2xs'
         : 'text-stone-600 dark:text-stone-300 hover:text-[#191919] dark:hover:text-white'
     }`
 
   return (
-    <div className="pt-8 sm:pt-10 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div className="scene-plaque flex flex-wrap items-center gap-1 rounded-xl border p-1">
+    <div className="pt-5 sm:pt-10 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+      <div className="scene-plaque flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1 rounded-xl border p-1">
         <button
           type="button"
           onClick={() => onSelectPillar('ALL')}

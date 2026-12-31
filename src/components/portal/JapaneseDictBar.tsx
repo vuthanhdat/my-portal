@@ -261,12 +261,12 @@ export function JapaneseDictBar() {
             </div>
 
             {featured.example ? (
-              <p className="mt-1 text-[11.5px] text-[#6b6965] dark:text-stone-400 truncate">
+              <p className="mt-1 text-[11.5px] text-[#6b6965] dark:text-stone-400 line-clamp-2 sm:truncate">
                 {featured.example.ja}{' '}
                 <span className="opacity-80">· {featured.example.vi}</span>
               </p>
             ) : featured.en && featured.en !== featured.vi ? (
-              <p className="mt-0.5 text-[11.5px] text-[#6b6965] dark:text-stone-400 truncate">
+              <p className="mt-0.5 text-[11.5px] text-[#6b6965] dark:text-stone-400 line-clamp-2 sm:truncate">
                 {featured.en}
               </p>
             ) : null}
@@ -280,7 +280,7 @@ export function JapaneseDictBar() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tra từ Nhật – Việt (Kanji, Kana, Romaji)…"
-                className="w-full rounded-xl border border-stone-200/85 dark:border-white/14 bg-white/75 dark:bg-white/6 pl-8 pr-8 py-2 text-xs text-[#191919] dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 outline-none focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                className="w-full rounded-xl border border-stone-200/85 dark:border-white/14 bg-white/75 dark:bg-white/6 pl-8 pr-8 py-2 text-[16px] sm:text-xs text-[#191919] dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 outline-none focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/15 transition-all"
               />
               {loading ? (
                 <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-500 animate-spin" />

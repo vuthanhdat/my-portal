@@ -138,9 +138,9 @@ export function FocusStudioPopover({
 
       {open && (
         <div
-          className={`absolute right-0 ${
-            placement === 'top' ? 'bottom-full mb-3' : 'top-full mt-2'
-          } w-[310px] sm:w-[340px] rounded-2xl border border-stone-200/90 dark:border-white/15 bg-white/95 dark:bg-[#161822]/96 backdrop-blur-xl p-3 shadow-2xl z-40 animate-modal-in`}
+          className={`fixed left-3 right-3 bottom-20 max-h-[68dvh] overflow-y-auto sm:overflow-visible sm:max-h-none sm:left-auto sm:bottom-auto sm:absolute sm:right-0 ${
+            placement === 'top' ? 'sm:bottom-full sm:mb-3' : 'sm:top-full sm:mt-2'
+          } sm:w-[340px] rounded-2xl border border-stone-200/90 dark:border-white/15 bg-white/95 dark:bg-[#161822]/96 backdrop-blur-xl p-3 shadow-2xl z-40 animate-modal-in`}
         >
           {/* Tabs */}
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100/90 dark:bg-white/6 p-1 mb-3">

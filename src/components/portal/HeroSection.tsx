@@ -62,10 +62,10 @@ export function HeroSection({
     : []
 
   return (
-    <section className="pt-9 sm:pt-12 pb-9 sm:pb-11 border-b border-stone-300/50 dark:border-white/10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-        <div className="lg:col-span-7 space-y-4 animate-fade-up">
-          <div className="scene-plaque inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.08em] uppercase text-[#5c5a55] dark:text-stone-300">
+    <section className="pt-5 sm:pt-12 pb-6 sm:pb-11 border-b border-stone-300/50 dark:border-white/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-end">
+        <div className="lg:col-span-7 space-y-3 sm:space-y-4 animate-fade-up">
+          <div className="scene-plaque inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10.5px] sm:text-[11px] font-medium tracking-[0.08em] uppercase text-[#5c5a55] dark:text-stone-300">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
             <span>{greeting}</span>
             <span className="text-stone-300 dark:text-stone-600">·</span>
@@ -75,19 +75,19 @@ export function HeroSection({
           </div>
 
           <div>
-            <h1 className="font-serif-editorial text-4xl sm:text-[50px] font-medium tracking-[-0.025em] text-[#191919] dark:text-stone-50 leading-[1.08]">
+            <h1 className="font-serif-editorial text-3xl sm:text-[50px] font-medium tracking-[-0.025em] text-[#191919] dark:text-stone-50 leading-[1.08]">
               {PROFILE.name}
             </h1>
-            <p className="font-serif-editorial italic text-lg sm:text-xl text-stone-600 dark:text-stone-300/90 mt-1.5">
+            <p className="font-serif-editorial italic text-base sm:text-xl text-stone-600 dark:text-stone-300/90 mt-1 sm:mt-1.5">
               {PROFILE.role}
             </p>
           </div>
 
-          <p className="text-[15px] leading-[1.72] text-[#3d3b37] dark:text-stone-300/95 max-w-2xl">
+          <p className="text-[14px] sm:text-[15px] leading-[1.65] sm:leading-[1.72] text-[#3d3b37] dark:text-stone-300/95 max-w-2xl">
             {PROFILE.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
             {PROFILE.socials.map((s) => (
               <a
                 key={s.label}
@@ -133,7 +133,7 @@ export function HeroSection({
             </div>
           </dl>
 
-          <div className="mt-4 pt-3.5 border-t border-stone-200/60 dark:border-white/10">
+          <div className="hidden sm:block mt-4 pt-3.5 border-t border-stone-200/60 dark:border-white/10">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono-code text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Macro Keys (1–{totalShortcutCount})

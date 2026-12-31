@@ -12,6 +12,7 @@ import { useOmikuji } from './hooks/useOmikuji'
 import { usePrivateApps } from './hooks/usePrivateApps'
 import { useThemeTransition } from './hooks/useThemeTransition'
 import { useToast } from './hooks/useToast'
+import { useWeather } from './hooks/useWeather'
 import { getSceneMeta, type SceneTheme, type ViewMode } from './lib/themes'
 
 const CommandPalette = lazy(() =>
@@ -51,6 +52,7 @@ export default function App() {
   const [unlockModalOpen, setUnlockModalOpen] = useState(false)
   const [focusStudioOpen, setFocusStudioOpen] = useState(false)
   const [widgetsMenuOpen, setWidgetsMenuOpen] = useState(false)
+  const [weatherOpen, setWeatherOpen] = useState(false)
   const [omikujiOpen, setOmikujiOpen] = useState(false)
   const [toolboxOpen, setToolboxOpen] = useState(false)
   const [toolboxTab, setToolboxTab] = useState<ToolboxTabId>('calendar')
@@ -78,6 +80,7 @@ export default function App() {
   const focusStudio = useFocusStudio(scene, showToast)
   const deskWidgets = useDeskWidgets()
   const omikuji = useOmikuji()
+  const weather = useWeather(selectScene)
 
   const handleSetDefaultScene = useCallback(
     async (targetScene: SceneTheme) => {
@@ -143,6 +146,7 @@ export default function App() {
 
       if (e.key.toLowerCase() === 'z') {
         e.preventDefault()
+        setWeatherOpen(false)
         setWidgetsMenuOpen(false)
         setFocusStudioOpen(false)
         setZenMode(true)
@@ -203,6 +207,11 @@ export default function App() {
             focusStudio={focusStudio}
             focusStudioOpen={focusStudioOpen}
             onFocusStudioOpenChange={setFocusStudioOpen}
+            weather={weather}
+            weatherOpen={weatherOpen}
+            onWeatherOpenChange={setWeatherOpen}
+            currentScene={scene}
+            onSelectScene={selectScene}
             omikuji={omikuji}
             onOpenOmikuji={() => setOmikujiOpen(true)}
             onOpenToolbox={() => setToolboxOpen(true)}

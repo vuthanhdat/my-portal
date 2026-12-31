@@ -38,7 +38,7 @@ function CopyUrlButton({
       title="Sao chép đường dẫn"
       aria-label={`Sao chép đường dẫn ${app.name}`}
       className={`relative z-10 inline-flex items-center justify-center p-1.5 rounded-md text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-500/10 dark:hover:bg-white/10 transition-all cursor-pointer ${
-        hoverOnly ? 'opacity-0 group-hover:opacity-100 focus:opacity-100' : ''
+        hoverOnly ? 'opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100' : ''
       }`}
     >
       {copied ? (
@@ -73,6 +73,7 @@ export function BentoAppCard({
   const accent = resolveAccent(app)
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(hover: none)').matches) return
     const rect = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`)
     e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`)
@@ -91,11 +92,11 @@ export function BentoAppCard({
         isPressed
           ? 'ring-2 ring-emerald-500 !border-emerald-400 dark:!border-emerald-500 scale-[0.99]'
           : ''
-      } p-5 sm:p-6 shadow-[0_2px_10px_-4px_rgba(25,25,25,0.05)] transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(25,25,25,0.16)] dark:hover:shadow-[0_20px_44px_-18px_rgba(0,0,0,0.65)] focus-within:ring-2 focus-within:ring-stone-400/50 dark:focus-within:ring-stone-500/60`}
+      } p-4 sm:p-6 shadow-[0_2px_10px_-4px_rgba(25,25,25,0.05)] transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(25,25,25,0.16)] dark:hover:shadow-[0_20px_44px_-18px_rgba(0,0,0,0.65)] focus-within:ring-2 focus-within:ring-stone-400/50 dark:focus-within:ring-stone-500/60`}
     >
       <div className="relative z-[2] flex flex-col flex-1 justify-between">
         <div>
-          <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
             <div className="flex items-center gap-2">
               <span className="font-serif-editorial italic text-base leading-none text-stone-400 dark:text-stone-500">
                 {numberLabel}

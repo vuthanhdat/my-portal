@@ -164,7 +164,7 @@ function FloatingStickyNote({
           onChange={(e) => onUpdate({ text: e.target.value })}
           placeholder="Ghi chú nhanh…"
           rows={4}
-          className="w-full resize-y min-h-[88px] max-h-60 bg-transparent px-3 pb-3 text-[12.5px] leading-relaxed text-[#2c2b28] dark:text-stone-100 placeholder:text-stone-500/60 dark:placeholder:text-stone-400/50 outline-none"
+          className="w-full resize-y min-h-[88px] max-h-60 bg-transparent px-3 pb-3 text-[16px] sm:text-[12.5px] leading-relaxed text-[#2c2b28] dark:text-stone-100 placeholder:text-stone-500/60 dark:placeholder:text-stone-400/50 outline-none"
         />
       )}
     </div>

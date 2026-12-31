@@ -220,22 +220,22 @@
     --plaque-bg: rgba(20, 20, 42, 0.68);
   }
 
-  /* 13. Đêm Phố Cổ Kyoto */
+  /* 13. Đêm Phố Cổ Kyoto (Gion & Yasaka) */
   html[data-scene="kyoto"]:not(.dark) {
-    --scene-bg: #eef7f3;
-    --card-bg: rgba(255, 255, 253, 0.74);
-    --card-border: rgba(16, 185, 129, 0.22);
-    --card-hover-border: rgba(217, 119, 6, 0.44);
-    --glass-bar-bg: rgba(252, 255, 253, 0.72);
-    --plaque-bg: rgba(253, 255, 254, 0.7);
+    --scene-bg: #f6ece8;
+    --card-bg: rgba(255, 252, 249, 0.74);
+    --card-border: rgba(217, 119, 6, 0.22);
+    --card-hover-border: rgba(220, 38, 38, 0.44);
+    --glass-bar-bg: rgba(255, 250, 247, 0.72);
+    --plaque-bg: rgba(255, 251, 248, 0.7);
   }
   html[data-scene="kyoto"].dark {
-    --scene-bg: #070b14;
-    --card-bg: rgba(13, 21, 28, 0.68);
-    --card-border: rgba(245, 158, 11, 0.18);
-    --card-hover-border: rgba(52, 211, 153, 0.4);
-    --glass-bar-bg: rgba(10, 17, 24, 0.74);
-    --plaque-bg: rgba(13, 21, 28, 0.7);
+    --scene-bg: #0b0a18;
+    --card-bg: rgba(20, 17, 34, 0.66);
+    --card-border: rgba(245, 158, 11, 0.2);
+    --card-hover-border: rgba(251, 146, 60, 0.45);
+    --glass-bar-bg: rgba(16, 14, 29, 0.74);
+    --plaque-bg: rgba(20, 17, 34, 0.68);
   }
 
   /* 14. Bầu Trời Anime (Makoto Shinkai) */
@@ -297,8 +297,14 @@
     color: #2c2b28;
     background-color: var(--scene-bg);
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   html.dark {

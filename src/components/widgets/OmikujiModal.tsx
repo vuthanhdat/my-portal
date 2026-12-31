@@ -44,14 +44,14 @@ export function OmikujiModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/30 dark:bg-black/60 backdrop-blur-md animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/30 dark:bg-black/60 backdrop-blur-md animate-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Rút quẻ Omikuji song ngữ"
     >
       <div
-        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-[28px] border border-white/75 dark:border-rose-900/45 bg-[#fcfaf4]/84 dark:bg-[#14131c]/84 backdrop-blur-2xl saturate-150 text-[#2c2b28] dark:text-stone-200 shadow-[0_24px_70px_-16px_rgba(15,23,42,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.1)] animate-modal-in"
+        className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] border border-white/75 dark:border-rose-900/45 bg-[#fcfaf4]/94 sm:bg-[#fcfaf4]/84 dark:bg-[#14131c]/94 sm:dark:bg-[#14131c]/84 sm:backdrop-blur-2xl sm:saturate-150 text-[#2c2b28] dark:text-stone-200 shadow-[0_24px_70px_-16px_rgba(15,23,42,0.3),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.1)] animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}

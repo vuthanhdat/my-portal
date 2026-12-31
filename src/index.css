@@ -177,6 +177,48 @@ html.vt-switching *::after {
   opacity: 1;
 }
 
+@media (hover: none) {
+  .spotlight-card::before {
+    display: none;
+  }
+}
+
+/* Hide scrollbars for horizontal pill strips on compact mobile screens */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile performance optimizations (e.g. iPhone SE 375x667 / iOS Safari):
+   Avoid stacking heavy backdrop-filter blur layers over animated fixed scenes */
+@media (max-width: 639px) {
+  .scene-glass-bar {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .scene-plaque,
+  .scene-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: color-mix(in srgb, var(--card-bg) 88%, var(--scene-bg) 12%);
+  }
+
+  .paper-grain {
+    display: none;
+  }
+
+  .animate-petal:nth-of-type(n + 8),
+  .animate-rain:nth-of-type(n + 12),
+  .animate-sky-lantern:nth-of-type(n + 6) {
+    display: none;
+  }
+}
+
 /* 3D Perspective Cyber Grid Plane */
 .cyber-grid-plane {
   position: absolute;

@@ -165,122 +165,305 @@ export function FujiScene({ isDark }: { isDark: boolean }) {
 }
 
 export function KyotoScene({ isDark }: { isDark: boolean }) {
+  const lanternGlow = isDark ? 'rgba(249, 115, 22, 0.34)' : 'rgba(234, 88, 12, 0.2)'
+
   return (
     <div
       style={SCENE_CONTAINER_STYLE}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Peaceful Kyoto night / misty dawn sky */}
+      {/* Atmospheric Gion night / Kyoto misty twilight sky */}
       <div
         className={`absolute inset-0 ${
           isDark
-            ? 'bg-gradient-to-b from-[#050811] via-[#0c161e] to-[#14201c]'
-            : 'bg-gradient-to-b from-[#e6f4ee] via-[#f2f8f5] to-[#fef3e2]'
+            ? 'bg-gradient-to-b from-[#070714] via-[#131126] via-60% to-[#28151f]'
+            : 'bg-gradient-to-b from-[#e8eef7] via-[#f6ece8] via-60% to-[#fdebd6]'
         }`}
       />
 
-      {/* Stars */}
-      <svg className="absolute inset-0 w-full h-3/4" preserveAspectRatio="none">
-        {STARS.slice(0, 20).map((s, idx) => (
+      {/* Warm Gion street horizon glow behind the rooftops */}
+      <div
+        className="absolute bottom-[-70px] left-1/2 -translate-x-1/2 w-[1100px] h-[340px] rounded-full"
+        style={{
+          background: isDark
+            ? 'radial-gradient(ellipse, rgba(245,158,11,0.22) 0%, rgba(220,38,38,0.12) 45%, transparent 72%)'
+            : 'radial-gradient(ellipse, rgba(251,146,60,0.24) 0%, rgba(244,63,94,0.1) 48%, transparent 74%)',
+        }}
+      />
+
+      {/* Subtle night stars */}
+      <svg className="absolute inset-0 w-full h-3/5" preserveAspectRatio="none">
+        {STARS.slice(0, 22).map((s, idx) => (
           <circle
             key={idx}
             cx={`${s.x}%`}
             cy={`${s.y}%`}
-            r={s.r * 0.9}
-            fill={isDark ? '#fef3c7' : '#0f766e'}
+            r={s.r * 0.85}
+            fill={isDark ? '#fef3c7' : '#9a3412'}
             className="animate-twinkle"
-            style={{ animationDelay: `${idx * 0.4}s`, opacity: isDark ? 0.65 : 0.2 }}
+            style={{ animationDelay: `${idx * 0.38}s`, opacity: isDark ? 0.65 : 0.16 }}
           />
         ))}
       </svg>
 
-      {/* Full harvest moon */}
-      <div className="absolute top-[11%] left-[14%] sm:left-[18%] flex items-center justify-center">
+      {/* Harvest moon veiled by drifting Kyoto night mist */}
+      <div className="absolute top-[9%] left-[12%] sm:left-[17%] flex items-center justify-center">
         <div
-          className="absolute w-64 h-64 rounded-full will-change-transform animate-sun-pulse"
+          className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full will-change-transform animate-sun-pulse"
           style={{
             background: isDark
-              ? 'radial-gradient(circle, rgba(253,230,138,0.22) 0%, transparent 68%)'
-              : 'radial-gradient(circle, rgba(251,191,36,0.22) 0%, transparent 68%)',
+              ? 'radial-gradient(circle, rgba(253,230,138,0.22) 0%, rgba(251,146,60,0.06) 45%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(251,191,36,0.28) 0%, transparent 68%)',
           }}
         />
         <div
-          className="w-20 h-20 sm:w-28 sm:h-28 rounded-full"
+          className="w-16 h-16 sm:w-24 sm:h-24 rounded-full"
           style={{
             background: isDark
-              ? 'radial-gradient(circle at 35% 35%, #fffbeb 0%, #fde68a 60%, #d97706 100%)'
-              : 'radial-gradient(circle at 35% 35%, #ffffff 0%, #fef3c7 65%, #fcd34d 100%)',
+              ? 'radial-gradient(circle at 35% 35%, #fffbeb 0%, #fde68a 58%, #d97706 100%)'
+              : 'radial-gradient(circle at 35% 35%, #ffffff 0%, #fef3c7 65%, #f59e0b 100%)',
             boxShadow: isDark
-              ? '0 0 48px rgba(253, 230, 138, 0.38)'
-              : '0 0 36px rgba(251, 191, 36, 0.28)',
+              ? '0 0 50px rgba(253, 230, 138, 0.38)'
+              : '0 0 36px rgba(251, 191, 36, 0.3)',
+          }}
+        />
+        {/* Mist ribbon across the moon */}
+        <div
+          className="absolute top-[58%] -left-16 w-48 sm:w-64 h-4 rounded-full will-change-transform animate-cloud-drift"
+          style={{
+            background: isDark
+              ? 'linear-gradient(90deg, transparent, rgba(30,27,54,0.85) 35%, rgba(40,21,31,0.75) 68%, transparent)'
+              : 'linear-gradient(90deg, transparent, rgba(255,247,237,0.85) 40%, transparent)',
           }}
         />
       </div>
 
-      {/* Swaying Arashiyama bamboo grove silhouettes (left & right) */}
-      <svg
-        viewBox="0 0 180 600"
-        className="absolute bottom-0 left-0 h-[82%] w-28 sm:w-44 opacity-25 dark:opacity-35 text-emerald-900 dark:text-emerald-400 will-change-transform animate-bamboo-sway"
-        fill="currentColor"
-      >
-        <rect x="20" y="20" width="8" height="580" rx="4" />
-        <rect x="58" y="80" width="6" height="520" rx="3" opacity="0.7" />
-        <rect x="96" y="140" width="5" height="460" rx="2.5" opacity="0.45" />
-        <ellipse cx="44" cy="140" rx="22" ry="4" transform="rotate(-24 44 140)" />
-        <ellipse cx="48" cy="240" rx="26" ry="4" transform="rotate(-18 48 240)" />
-        <ellipse cx="82" cy="210" rx="20" ry="3.5" transform="rotate(18 82 210)" />
-        <ellipse cx="38" cy="340" rx="24" ry="4" transform="rotate(-28 38 340)" />
-      </svg>
+      {/* Hanging Gion Chōchin Paper Lanterns — Left eaves */}
+      <div className="hidden sm:flex items-start gap-4 absolute top-0 left-[3%] lg:left-[5%] opacity-90">
+        <svg
+          viewBox="0 0 56 120"
+          className="w-12 h-26 will-change-transform animate-lantern-sway"
+          style={{ filter: `drop-shadow(0 0 18px ${lanternGlow})` }}
+        >
+          <line x1="28" y1="0" x2="28" y2="24" stroke={isDark ? '#78716c' : '#57534e'} strokeWidth="1.8" />
+          <rect x="20" y="23" width="16" height="6" rx="2" fill="#1c1917" />
+          <ellipse cx="28" cy="58" rx="19" ry="30" fill={isDark ? '#dc2626' : '#ef4444'} />
+          <ellipse cx="28" cy="58" rx="13" ry="26" fill={isDark ? '#fb923c' : '#fde68a'} opacity="0.55" />
+          {/* Bamboo ribs */}
+          <path d="M11,45 Q28,49 45,45 M9,58 Q28,62 47,58 M11,71 Q28,75 45,71" stroke="#7f1d1d" strokeWidth="1" fill="none" opacity="0.55" />
+          <text x="28" y="64" textAnchor="middle" fill="#1c1917" fontSize="15" fontWeight="700" opacity="0.88">
+            京
+          </text>
+          <rect x="20" y="86" width="16" height="6" rx="2" fill="#1c1917" />
+          <line x1="28" y1="92" x2="28" y2="112" stroke="#b91c1c" strokeWidth="2" />
+        </svg>
 
-      <svg
-        viewBox="0 0 180 600"
-        className="absolute bottom-0 right-0 h-[78%] w-28 sm:w-44 opacity-25 dark:opacity-35 text-emerald-900 dark:text-emerald-400 will-change-transform animate-bamboo-sway"
-        style={{ animationDelay: '-3.2s' }}
-        fill="currentColor"
-      >
-        <rect x="148" y="30" width="8" height="570" rx="4" />
-        <rect x="114" y="95" width="6" height="505" rx="3" opacity="0.7" />
-        <ellipse cx="126" cy="160" rx="24" ry="4" transform="rotate(24 126 160)" />
-        <ellipse cx="122" cy="270" rx="26" ry="4" transform="rotate(18 122 270)" />
-        <ellipse cx="96" cy="220" rx="20" ry="3.5" transform="rotate(-20 96 220)" />
-      </svg>
+        <svg
+          viewBox="0 0 48 100"
+          className="w-9 h-20 -mt-1 will-change-transform animate-lantern-sway"
+          style={{ animationDelay: '-2.1s', filter: `drop-shadow(0 0 14px ${lanternGlow})` }}
+        >
+          <line x1="24" y1="0" x2="24" y2="18" stroke={isDark ? '#78716c' : '#57534e'} strokeWidth="1.6" />
+          <rect x="17" y="17" width="14" height="5" rx="1.5" fill="#1c1917" />
+          <ellipse cx="24" cy="46" rx="15" ry="24" fill={isDark ? '#f59e0b' : '#fbbf24'} />
+          <ellipse cx="24" cy="46" rx="10" ry="20" fill="#fef3c7" opacity="0.65" />
+          <path d="M10,36 Q24,39 38,36 M9,46 Q24,49 39,46 M10,56 Q24,59 38,56" stroke="#92400e" strokeWidth="0.9" fill="none" opacity="0.45" />
+          <text x="24" y="51" textAnchor="middle" fill="#451a03" fontSize="11.5" fontWeight="700" opacity="0.85">
+            茶
+          </text>
+          <rect x="17" y="69" width="14" height="5" rx="1.5" fill="#1c1917" />
+          <line x1="24" y1="74" x2="24" y2="88" stroke="#d97706" strokeWidth="1.6" />
+        </svg>
+      </div>
 
-      {/* Yasaka Five-Story Pagoda silhouette on the distant hill */}
-      <svg
-        viewBox="0 0 160 220"
-        className="absolute bottom-[54px] sm:bottom-[68px] right-[12%] sm:right-[18%] w-24 sm:w-36 opacity-45 dark:opacity-75"
-        fill={isDark ? '#0f172a' : '#1e293b'}
-      >
-        {/* Spire */}
-        <rect x="78" y="10" width="4" height="34" />
-        {/* 5 curved pagoda tiers */}
-        <path d="M52,52 Q80,42 108,52 L102,60 L58,60 Z" />
-        <rect x="64" y="60" width="32" height="14" />
-        <path d="M44,82 Q80,70 116,82 L110,90 L50,90 Z" />
-        <rect x="58" y="90" width="44" height="16" />
-        <path d="M36,114 Q80,100 124,114 L116,124 L44,124 Z" />
-        <rect x="52" y="124" width="56" height="18" />
-        <path d="M28,150 Q80,134 132,150 L122,162 L38,162 Z" />
-        <rect x="46" y="162" width="68" height="20" />
-        <path d="M18,190 Q80,172 142,190 L132,204 L28,204 Z" />
-        <rect x="40" y="204" width="80" height="16" />
-        {/* Warm glowing pagoda windows */}
-        <rect x="76" y="95" width="8" height="7" rx="1" fill="#fbbf24" fillOpacity="0.8" />
-        <rect x="75" y="129" width="10" height="8" rx="1" fill="#fbbf24" fillOpacity="0.85" />
-        <rect x="74" y="168" width="12" height="9" rx="1" fill="#f59e0b" fillOpacity="0.85" />
-      </svg>
+      {/* Hanging Gion Chōchin Lantern — Right eaves */}
+      <div className="hidden sm:flex items-start gap-3.5 absolute top-0 right-[3%] lg:right-[5%] opacity-90">
+        <svg
+          viewBox="0 0 48 100"
+          className="w-9 h-20 will-change-transform animate-lantern-sway"
+          style={{ animationDelay: '-1.4s', filter: `drop-shadow(0 0 14px ${lanternGlow})` }}
+        >
+          <line x1="24" y1="0" x2="24" y2="18" stroke={isDark ? '#78716c' : '#57534e'} strokeWidth="1.6" />
+          <rect x="17" y="17" width="14" height="5" rx="1.5" fill="#1c1917" />
+          <ellipse cx="24" cy="46" rx="15" ry="24" fill={isDark ? '#ea580c' : '#f97316'} />
+          <ellipse cx="24" cy="46" rx="10" ry="20" fill="#ffedd5" opacity="0.55" />
+          <path d="M10,36 Q24,39 38,36 M9,46 Q24,49 39,46 M10,56 Q24,59 38,56" stroke="#7c2d12" strokeWidth="0.9" fill="none" opacity="0.5" />
+          <text x="24" y="51" textAnchor="middle" fill="#1c1917" fontSize="11" fontWeight="700" opacity="0.85">
+            祇
+          </text>
+          <rect x="17" y="69" width="14" height="5" rx="1.5" fill="#1c1917" />
+          <line x1="24" y1="74" x2="24" y2="88" stroke="#c2410c" strokeWidth="1.6" />
+        </svg>
 
-      {/* Rolling Kyoto hills */}
-      <svg
-        viewBox="0 0 1440 180"
-        preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 w-full h-24 sm:h-32"
-      >
-        <path
-          d="M0,118 C260,72 520,138 820,96 C1080,60 1280,102 1440,86 L1440,180 L0,180 Z"
-          fill={isDark ? 'rgba(6, 20, 24, 0.92)' : 'rgba(15, 118, 110, 0.14)'}
+        <svg
+          viewBox="0 0 56 124"
+          className="w-12 h-28 -mt-1 will-change-transform animate-lantern-sway"
+          style={{ animationDelay: '-3.3s', filter: `drop-shadow(0 0 18px ${lanternGlow})` }}
+        >
+          <line x1="28" y1="0" x2="28" y2="26" stroke={isDark ? '#78716c' : '#57534e'} strokeWidth="1.8" />
+          <rect x="20" y="25" width="16" height="6" rx="2" fill="#1c1917" />
+          <ellipse cx="28" cy="60" rx="19" ry="30" fill={isDark ? '#b91c1c' : '#dc2626'} />
+          <ellipse cx="28" cy="60" rx="13" ry="25" fill={isDark ? '#fdba74' : '#fef08a'} opacity="0.5" />
+          <path d="M11,47 Q28,51 45,47 M9,60 Q28,64 47,60 M11,73 Q28,77 45,73" stroke="#7f1d1d" strokeWidth="1" fill="none" opacity="0.55" />
+          <text x="28" y="57" textAnchor="middle" fill="#1c1917" fontSize="11.5" fontWeight="700" opacity="0.88">
+            祇
+          </text>
+          <text x="28" y="71" textAnchor="middle" fill="#1c1917" fontSize="11.5" fontWeight="700" opacity="0.88">
+            園
+          </text>
+          <rect x="20" y="88" width="16" height="6" rx="2" fill="#1c1917" />
+          <line x1="28" y1="94" x2="28" y2="116" stroke="#991b1b" strokeWidth="2" />
+        </svg>
+      </div>
+
+      {/* Iconic Yasaka Five-Story Pagoda (Hōkan-ji) with warm Ninenzaka night uplighting */}
+      <div className="absolute bottom-[62px] sm:bottom-[86px] right-[8%] sm:right-[15%] flex items-end justify-center">
+        {/* Golden-amber uplight cone behind the pagoda */}
+        <div
+          className="absolute bottom-0 w-44 h-56 sm:w-64 sm:h-80 rounded-full"
+          style={{
+            background: isDark
+              ? 'radial-gradient(ellipse at 50% 85%, rgba(251,146,60,0.38) 0%, rgba(245,158,11,0.14) 42%, transparent 72%)'
+              : 'radial-gradient(ellipse at 50% 85%, rgba(251,146,60,0.28) 0%, transparent 70%)',
+          }}
         />
+        <svg
+          viewBox="0 0 180 260"
+          className="relative w-32 sm:w-48 opacity-90 dark:opacity-95"
+          fill="none"
+        >
+          {/* Sōrin spire */}
+          <rect x="88" y="6" width="4" height="44" fill={isDark ? '#1e1b2e' : '#33292a'} />
+          <ellipse cx="90" cy="24" rx="5" ry="2" fill={isDark ? '#fbbf24' : '#d97706'} opacity="0.7" />
+          <ellipse cx="90" cy="34" rx="6" ry="2" fill={isDark ? '#fbbf24' : '#d97706'} opacity="0.6" />
+
+          {/* 5 curved pagoda tiers with warm under-eave uplight */}
+          {[
+            { y: 50, w: 60, h: 16, cw: 34 },
+            { y: 84, w: 78, h: 18, cw: 46 },
+            { y: 120, w: 96, h: 20, cw: 58 },
+            { y: 158, w: 116, h: 22, cw: 70 },
+            { y: 198, w: 138, h: 26, cw: 84 },
+          ].map((tier, idx) => {
+            const xL = 90 - tier.w / 2
+            const xR = 90 + tier.w / 2
+            const cL = 90 - tier.cw / 2
+            return (
+              <g key={idx}>
+                {/* Curved upturned kawara roof */}
+                <path
+                  d={`M${xL - 6},${tier.y + 12} Q90,${tier.y - 4} ${xR + 6},${tier.y + 12} L${xR - 4},${tier.y + 20} L${xL + 4},${tier.y + 20} Z`}
+                  fill={isDark ? '#131122' : '#2c2226'}
+                />
+                {/* Warm uplight rim under the roof eave */}
+                <path
+                  d={`M${xL + 2},${tier.y + 20} L${xR - 2},${tier.y + 20}`}
+                  stroke="#fbbf24"
+                  strokeWidth="1.6"
+                  strokeOpacity={isDark ? '0.65' : '0.45'}
+                />
+                {/* Wooden body */}
+                <rect
+                  x={cL}
+                  y={tier.y + 20}
+                  width={tier.cw}
+                  height={tier.h}
+                  fill={isDark ? '#1c172b' : '#3d2c2e'}
+                />
+                {/* Glowing shoji window */}
+                <rect
+                  x={90 - 5}
+                  y={tier.y + 24}
+                  width="10"
+                  height={Math.max(7, tier.h - 8)}
+                  rx="1"
+                  fill="#fbbf24"
+                  fillOpacity={isDark ? '0.88' : '0.78'}
+                />
+              </g>
+            )
+          })}
+        </svg>
+      </div>
+
+      {/* Distant Higashiyama mountains + Gion Machiya wooden streetscape */}
+      <svg
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 left-0 w-full h-36 sm:h-52"
+        fill="none"
+      >
+        {/* Higashiyama misty hills */}
+        <path
+          d="M0,132 C220,76 460,126 740,86 C1020,46 1240,94 1440,68 L1440,240 L0,240 Z"
+          fill={isDark ? 'rgba(15, 13, 30, 0.72)' : 'rgba(120, 82, 74, 0.16)'}
+        />
+
+        {/* Left Machiya wooden townhouses (Gion street) */}
+        <g>
+          {/* Roof 1 */}
+          <path d="M-10,124 L175,124 L190,144 L-10,144 Z" fill={isDark ? '#0e0c1a' : '#2f2428'} />
+          <rect x="0" y="144" width="176" height="58" fill={isDark ? '#151224' : '#3e2d31'} />
+          {/* Glowing Shoji lattice windows */}
+          <rect x="24" y="156" width="46" height="28" rx="2" fill="#fbbf24" fillOpacity={isDark ? '0.78' : '0.68'} />
+          <path d="M39,156 L39,184 M55,156 L55,184 M24,170 L70,170" stroke="#451a03" strokeWidth="1.5" opacity="0.6" />
+          <rect x="96" y="156" width="54" height="28" rx="2" fill="#f59e0b" fillOpacity={isDark ? '0.7' : '0.58'} />
+          <path d="M114,156 L114,184 M132,156 L132,184 M96,170 L150,170" stroke="#451a03" strokeWidth="1.5" opacity="0.6" />
+          {/* Tiny red eaves lantern */}
+          <ellipse cx="83" cy="154" rx="5" ry="7" fill="#ef4444" />
+
+          {/* Machiya 2 (stepped down the Sannenzaka slope) */}
+          <path d="M170,144 L340,144 L354,162 L166,162 Z" fill={isDark ? '#0b0a16' : '#2a2024'} />
+          <rect x="176" y="162" width="166" height="42" fill={isDark ? '#121020' : '#38292d'} />
+          <rect x="200" y="170" width="40" height="22" rx="1.5" fill="#fde68a" fillOpacity={isDark ? '0.72' : '0.62'} />
+          <path d="M213,170 L213,192 M227,170 L227,192" stroke="#451a03" strokeWidth="1.3" opacity="0.55" />
+          <rect x="266" y="170" width="48" height="22" rx="1.5" fill="#fb923c" fillOpacity={isDark ? '0.65' : '0.55'} />
+          <ellipse cx="253" cy="168" rx="4.5" ry="6.5" fill="#f97316" />
+        </g>
+
+        {/* Stone Tōrō Lantern along the path */}
+        <g transform="translate(420, 152)">
+          <rect x="10" y="28" width="8" height="24" fill={isDark ? '#292524' : '#57534e'} />
+          <rect x="5" y="12" width="18" height="16" rx="1" fill={isDark ? '#292524' : '#57534e'} />
+          <rect x="9" y="15" width="10" height="10" rx="1" fill="#fde047" fillOpacity="0.92" />
+          <path d="M1,13 Q14,3 27,13 Z" fill={isDark ? '#1c1917' : '#44403c'} />
+        </g>
+
+        {/* Right Machiya wooden townhouses */}
+        <g>
+          <path d="M1110,142 L1275,142 L1286,158 L1098,158 Z" fill={isDark ? '#0c0b17' : '#2a2024'} />
+          <rect x="1112" y="158" width="164" height="46" fill={isDark ? '#131122' : '#3a2a2e'} />
+          <rect x="1138" y="168" width="44" height="24" rx="1.5" fill="#fbbf24" fillOpacity={isDark ? '0.76' : '0.65'} />
+          <path d="M1153,168 L1153,192 M1168,168 L1168,192" stroke="#451a03" strokeWidth="1.3" opacity="0.55" />
+          <ellipse cx="1196" cy="166" rx="5" ry="7" fill="#ef4444" />
+
+          <path d="M1265,126 L1450,126 L1450,144 L1254,144 Z" fill={isDark ? '#0e0c1a' : '#2f2428'} />
+          <rect x="1268" y="144" width="172" height="60" fill={isDark ? '#161326' : '#3e2d31'} />
+          <rect x="1294" y="156" width="52" height="28" rx="2" fill="#f59e0b" fillOpacity={isDark ? '0.74' : '0.64'} />
+          <path d="M1311,156 L1311,184 M1329,156 L1329,184 M1294,170 L1346,170" stroke="#451a03" strokeWidth="1.5" opacity="0.6" />
+          <rect x="1368" y="156" width="46" height="28" rx="2" fill="#fde68a" fillOpacity={isDark ? '0.72' : '0.6'} />
+          <ellipse cx="1357" cy="154" rx="5" ry="7" fill="#dc2626" />
+        </g>
+
+        {/* Wet cobblestone street / Kamo canal water with warm shimmering lantern reflections */}
+        <rect
+          x="0"
+          y="202"
+          width="1440"
+          height="38"
+          fill={isDark ? '#090814' : '#292126'}
+          fillOpacity={isDark ? '0.96' : '0.28'}
+        />
+        <g opacity={isDark ? '0.55' : '0.45'}>
+          <rect x="28" y="210" width="42" height="3" rx="1.5" fill="#fbbf24" />
+          <rect x="98" y="216" width="50" height="2.5" rx="1.5" fill="#f97316" />
+          <rect x="204" y="212" width="36" height="2.5" rx="1.5" fill="#fde68a" />
+          <rect x="424" y="214" width="22" height="3" rx="1.5" fill="#fde047" />
+          <rect x="1142" y="212" width="40" height="3" rx="1.5" fill="#fbbf24" />
+          <rect x="1298" y="216" width="48" height="2.5" rx="1.5" fill="#f97316" />
+          <rect x="1352" y="224" width="34" height="2" rx="1" fill="#ef4444" />
+        </g>
       </svg>
 
       {/* Floating warm Kyoto fireflies (Hotaru) */}
@@ -297,7 +480,7 @@ export function KyotoScene({ isDark }: { isDark: boolean }) {
             animationDuration: f.duration,
             background: isDark ? '#fde047' : '#f59e0b',
             boxShadow: isDark
-              ? '0 0 12px 3px rgba(250, 204, 21, 0.7)'
+              ? '0 0 12px 3px rgba(250, 204, 21, 0.72)'
               : '0 0 10px 2px rgba(245, 158, 11, 0.45)',
           }}
         />

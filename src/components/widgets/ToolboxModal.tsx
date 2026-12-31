@@ -62,14 +62,14 @@ export function ToolboxModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/30 dark:bg-black/60 backdrop-blur-md animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/30 dark:bg-black/60 backdrop-blur-md animate-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Hộp công cụ cá nhân"
     >
       <div
-        className="relative w-full max-w-[520px] max-h-[88vh] overflow-y-auto rounded-[28px] border border-white/75 dark:border-white/14 bg-white/76 dark:bg-[#111522]/80 backdrop-blur-2xl saturate-150 text-[#2c2b28] dark:text-stone-200 shadow-[0_24px_70px_-16px_rgba(15,23,42,0.28),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.12)] animate-modal-in"
+        className="relative w-full max-w-[520px] max-h-[88dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] border border-white/75 dark:border-white/14 bg-white/92 sm:bg-white/76 dark:bg-[#111522]/94 sm:dark:bg-[#111522]/80 sm:backdrop-blur-2xl sm:saturate-150 text-[#2c2b28] dark:text-stone-200 shadow-[0_24px_70px_-16px_rgba(15,23,42,0.28),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_28px_80px_-16px_rgba(0,0,0,0.78),inset_0_1px_0_rgba(255,255,255,0.12)] animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle ambient top sheen */}

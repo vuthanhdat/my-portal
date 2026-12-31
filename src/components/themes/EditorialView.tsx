@@ -174,11 +174,11 @@ export function EditorialView({
       selectedPillar === '__PRIVATE__')
 
   return (
-    <div className="min-h-screen relative text-[#2c2b28] dark:text-[#dfdeda] selection:bg-emerald-500/20 selection:text-[#191919] dark:selection:text-white">
+    <div className="min-h-dvh relative text-[#2c2b28] dark:text-[#dfdeda] selection:bg-emerald-500/20 selection:text-[#191919] dark:selection:text-white">
       <AmbientBackground scene={scene} isDark={isDark} />
 
       <div
-        className={`relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-12 transition-opacity duration-500 ${
+        className={`relative z-10 max-w-5xl mx-auto px-3.5 sm:px-8 pt-3 sm:pt-6 pb-28 sm:pb-14 transition-opacity duration-500 ${
           zenMode ? 'opacity-0 pointer-events-none select-none' : 'opacity-100'
         }`}
       >
