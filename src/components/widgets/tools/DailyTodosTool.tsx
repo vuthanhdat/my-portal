@@ -106,14 +106,14 @@ export function DailyTodosTool() {
           Ghi lại 3 việc quan trọng nhất hôm nay để giữ tập trung.
         </div>
       ) : (
-        <div className="space-y-1.5 max-h-56 overflow-y-auto">
+        <div className="space-y-1.5">
           {todos.map((item, idx) => (
             <div
               key={item.id}
-              className={`group flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 backdrop-blur-md transition-colors ${
+              className={`group flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 transition-colors ${
                 item.done
-                  ? 'border-stone-200/50 dark:border-white/6 bg-white/35 dark:bg-white/[0.02] opacity-65'
-                  : 'border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] shadow-[0_2px_10px_-6px_rgba(0,0,0,0.08)]'
+                  ? 'border-stone-200/60 dark:border-white/6 bg-white/50 dark:bg-white/[0.02] opacity-65'
+                  : 'border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] shadow-[0_2px_10px_-6px_rgba(0,0,0,0.06)]'
               }`}
             >
               <button

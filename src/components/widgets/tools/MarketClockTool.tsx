@@ -79,15 +79,38 @@ const WEEKDAY_MAP: Record<string, number> = {
   Sat: 6,
 }
 
+const ZONE_FORMATTERS = new Map<
+  string,
+  { time: Intl.DateTimeFormat; date: Intl.DateTimeFormat }
+>()
+
+function getZoneFormatters(timeZone: string) {
+  let cached = ZONE_FORMATTERS.get(timeZone)
+  if (!cached) {
+    cached = {
+      time: new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }),
+      date: new Intl.DateTimeFormat('vi-VN', {
+        timeZone,
+        weekday: 'short',
+        day: '2-digit',
+        month: '2-digit',
+      }),
+    }
+    ZONE_FORMATTERS.set(timeZone, cached)
+  }
+  return cached
+}
+
 function getZoneClock(now: Date, timeZone: string) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    weekday: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }).formatToParts(now)
+  const { time, date } = getZoneFormatters(timeZone)
+  const parts = time.formatToParts(now)
 
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
   const weekday = WEEKDAY_MAP[get('weekday')] ?? 0
@@ -95,12 +118,7 @@ function getZoneClock(now: Date, timeZone: string) {
   const minute = Number(get('minute'))
   const second = get('second')
   const timeText = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${second}`
-  const dateText = new Intl.DateTimeFormat('vi-VN', {
-    timeZone,
-    weekday: 'short',
-    day: '2-digit',
-    month: '2-digit',
-  }).format(now)
+  const dateText = date.format(now)
 
   return { weekday, mins: hour * 60 + minute, timeText, dateText }
 }
@@ -128,7 +146,7 @@ export function MarketClockTool() {
         return (
           <div
             key={m.id}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]"
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">

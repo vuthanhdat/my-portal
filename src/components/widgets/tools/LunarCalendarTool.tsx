@@ -18,6 +18,7 @@ interface CalendarCell {
 }
 
 const WEEKDAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as const
+const VI_WEEKDAY_FORMATTER = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' })
 
 function isSameDate(a: { year: number; month: number; day: number }, b: { year: number; month: number; day: number }) {
   return a.year === b.year && a.month === b.month && a.day === b.day
@@ -64,7 +65,7 @@ export function LunarCalendarTool() {
     const lunar = solarToLunar(selected.day, selected.month, selected.year)
     const canChi = getCanChi(lunar)
     const holiday = getVietnameseHoliday(selected.day, selected.month, lunar)
-    const weekdayLabel = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(
+    const weekdayLabel = VI_WEEKDAY_FORMATTER.format(
       new Date(selected.year, selected.month - 1, selected.day),
     )
     return { lunar, canChi, holiday, weekdayLabel }
@@ -107,7 +108,7 @@ export function LunarCalendarTool() {
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
-          <span className="min-w-[126px] text-center font-serif-editorial text-base font-medium text-[#191919] dark:text-stone-100">
+          <span className="min-w-[126px] text-center text-[15px] font-semibold tracking-[-0.01em] text-[#191919] dark:text-stone-100">
             Tháng {viewMonth}, {viewYear}
           </span>
           <button
@@ -130,7 +131,7 @@ export function LunarCalendarTool() {
       </div>
 
       {/* Calendar grid */}
-      <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/58 dark:bg-white/[0.04] backdrop-blur-md p-2.5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+      <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] p-2.5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
         <div className="grid grid-cols-7 gap-1 mb-1">
           {WEEKDAYS.map((w, idx) => (
             <div
@@ -166,7 +167,7 @@ export function LunarCalendarTool() {
                     setViewMonth(cell.month)
                   }
                 }}
-                className={`relative flex flex-col items-center justify-center rounded-xl py-1.5 transition-all cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center rounded-xl py-1.5 transition-colors cursor-pointer ${
                   isSel
                     ? 'bg-[#191919] dark:bg-stone-100 text-white dark:text-[#191919] shadow-xs'
                     : cell.isToday
@@ -204,7 +205,7 @@ export function LunarCalendarTool() {
       </div>
 
       {/* Selected Day Detail */}
-      <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+      <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <div className="text-[11px] capitalize text-stone-500 dark:text-stone-400">
@@ -216,7 +217,7 @@ export function LunarCalendarTool() {
           </div>
 
           <div className="text-right">
-            <div className="text-[10px] font-mono-code uppercase tracking-wider text-stone-400">
+            <div className="text-[10.5px] font-medium uppercase tracking-wider text-stone-400">
               Âm lịch (GMT+7)
             </div>
             <div className="text-sm font-semibold text-rose-700 dark:text-rose-300">

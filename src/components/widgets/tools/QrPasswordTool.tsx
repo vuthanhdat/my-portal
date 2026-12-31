@@ -4,6 +4,8 @@ import QRCode from 'qrcode'
 
 type SubMode = 'qr' | 'password'
 
+const QR_CACHE = new Map<string, string>()
+
 function generateSecurePassword(
   length: number,
   useUpper: boolean,
@@ -56,7 +58,9 @@ export function QrPasswordTool() {
 
   // QR state
   const [qrInput, setQrInput] = useState('https://datvu.io.vn')
-  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(
+    () => QR_CACHE.get('https://datvu.io.vn') ?? null,
+  )
 
   // Password state
   const [length, setLength] = useState(18)
@@ -75,12 +79,19 @@ export function QrPasswordTool() {
       setQrDataUrl(null)
       return
     }
+    const cached = QR_CACHE.get(trimmed)
+    if (cached) {
+      setQrDataUrl(cached)
+      return
+    }
     QRCode.toDataURL(trimmed, {
       width: 220,
       margin: 2,
       color: { dark: '#191919', light: '#ffffff' },
     })
       .then((url) => {
+        if (QR_CACHE.size > 20) QR_CACHE.clear()
+        QR_CACHE.set(trimmed, url)
         if (!cancelled) setQrDataUrl(url)
       })
       .catch(() => {
@@ -124,7 +135,7 @@ export function QrPasswordTool() {
             key={tab.id}
             type="button"
             onClick={() => setMode(tab.id)}
-            className={`rounded-lg py-1.5 text-[11.5px] font-medium transition-all cursor-pointer ${
+            className={`rounded-lg py-1.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
               mode === tab.id
                 ? 'bg-white dark:bg-white/14 text-[#191919] dark:text-stone-100 shadow-2xs'
                 : 'text-[#6b6965] dark:text-stone-400 hover:text-[#191919] dark:hover:text-stone-200'
@@ -144,7 +155,7 @@ export function QrPasswordTool() {
             className="w-full rounded-xl border border-stone-200/80 dark:border-white/12 bg-white/65 dark:bg-white/6 px-3 py-2 text-xs text-[#191919] dark:text-stone-100 outline-none focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/15"
           />
 
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-white/80 dark:border-white/10 bg-white/60 dark:bg-white/[0.04] backdrop-blur-md py-5 px-4 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] py-5 px-4 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
             {qrDataUrl ? (
               <>
                 <img
@@ -168,8 +179,8 @@ export function QrPasswordTool() {
         </div>
       ) : (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
-            <div className="flex items-center justify-between text-[10px] font-mono-code uppercase tracking-wider text-stone-400 mb-1">
+          <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
+            <div className="flex items-center justify-between text-[10.5px] font-medium uppercase tracking-wider text-stone-400 mb-1">
               <span>Mật khẩu ngẫu nhiên</span>
               <span className={`font-semibold ${strengthLabel.cls}`}>
                 {strengthLabel.text}
@@ -201,7 +212,7 @@ export function QrPasswordTool() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/55 dark:bg-white/[0.04] backdrop-blur-md p-3.5 space-y-2.5">
+          <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="text-stone-600 dark:text-stone-300">Độ dài</span>
               <span className="font-mono-code font-semibold text-[#191919] dark:text-stone-100">

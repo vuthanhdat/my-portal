@@ -86,7 +86,7 @@ export function BreathingTool() {
             key={id}
             type="button"
             onClick={() => switchPattern(id)}
-            className={`rounded-xl border px-2.5 py-1.5 text-left transition-all cursor-pointer ${
+            className={`rounded-xl border px-2.5 py-1.5 text-left transition-colors cursor-pointer ${
               patternId === id
                 ? 'border-sky-400/80 dark:border-sky-500/50 bg-sky-50/80 dark:bg-sky-950/40 text-sky-900 dark:text-sky-200'
                 : 'border-stone-200/80 dark:border-white/10 bg-white/60 dark:bg-white/4 text-[#575551] dark:text-stone-300'
@@ -99,7 +99,7 @@ export function BreathingTool() {
       </div>
 
       {/* Animated breathing orb */}
-      <div className="relative flex flex-col items-center justify-center rounded-2xl border border-white/80 dark:border-white/10 bg-white/55 dark:bg-white/[0.04] backdrop-blur-md py-7 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+      <div className="relative flex flex-col items-center justify-center rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] py-7 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
         <div className="relative w-32 h-32 flex items-center justify-center">
           <div
             style={{
@@ -113,7 +113,7 @@ export function BreathingTool() {
               transform: `scale(${running ? currentStep.scale : 0.95})`,
               transitionDuration: `${running ? currentStep.seconds * 900 : 400}ms`,
             }}
-            className="relative w-24 h-24 rounded-full border border-sky-400/50 dark:border-sky-300/35 bg-white/85 dark:bg-[#141a2b]/85 backdrop-blur-md flex flex-col items-center justify-center shadow-sm transition-transform ease-in-out"
+            className="relative w-24 h-24 rounded-full border border-sky-400/50 dark:border-sky-300/35 bg-white/95 dark:bg-[#141a2b]/95 flex flex-col items-center justify-center shadow-sm transition-transform ease-in-out"
           >
             <span className="text-xs font-semibold text-[#191919] dark:text-stone-100">
               {running ? currentStep.label : 'Sẵn sàng'}

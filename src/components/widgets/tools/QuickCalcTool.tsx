@@ -62,7 +62,7 @@ export function QuickCalcTool() {
             key={tab.id}
             type="button"
             onClick={() => setMode(tab.id)}
-            className={`rounded-lg py-1.5 text-[11.5px] font-medium transition-all cursor-pointer ${
+            className={`rounded-lg py-1.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
               mode === tab.id
                 ? 'bg-white dark:bg-white/14 text-[#191919] dark:text-stone-100 shadow-2xs'
                 : 'text-[#6b6965] dark:text-stone-400 hover:text-[#191919] dark:hover:text-stone-200'
@@ -91,9 +91,9 @@ export function QuickCalcTool() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+          <div className="flex items-center justify-between gap-2 rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
             <div className="min-w-0">
-              <div className="text-[10px] font-mono-code uppercase tracking-wider text-stone-400">
+              <div className="text-[10.5px] font-medium uppercase tracking-wider text-stone-400">
                 Kết quả
               </div>
               <div className="font-mono-code text-xl font-semibold text-[#191919] dark:text-stone-100 truncate">
@@ -141,9 +141,9 @@ export function QuickCalcTool() {
             </label>
           </div>
 
-          <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 flex items-center justify-between shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+          <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 flex items-center justify-between shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
             <div>
-              <div className="text-[10px] font-mono-code uppercase tracking-wider text-stone-400">
+              <div className="text-[10.5px] font-medium uppercase tracking-wider text-stone-400">
                 Thay đổi (%)
               </div>
               <div
@@ -161,7 +161,7 @@ export function QuickCalcTool() {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-[10px] font-mono-code uppercase tracking-wider text-stone-400">
+              <div className="text-[10.5px] font-medium uppercase tracking-wider text-stone-400">
                 Chênh lệch
               </div>
               <div className="font-mono-code text-sm font-medium text-[#191919] dark:text-stone-200">
@@ -223,7 +223,7 @@ export function QuickCalcTool() {
             </label>
           </div>
 
-          <div className="rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 space-y-1.5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]">
+          <div className="rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 space-y-1.5 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]">
             <div className="flex items-baseline justify-between">
               <span className="text-[11px] text-stone-500 dark:text-stone-400">Tổng cuối kỳ</span>
               <span className="font-mono-code text-lg font-semibold text-emerald-600 dark:text-emerald-400">

@@ -93,13 +93,13 @@ export function CountdownTool() {
           Chưa có mốc đếm ngược nào. Thêm ngày đặc biệt ở trên nhé!
         </div>
       ) : (
-        <div className="space-y-2 max-h-56 overflow-y-auto">
+        <div className="space-y-2">
           {events.map((ev) => {
             const diff = getDaysDiff(ev.targetDate)
             return (
               <div
                 key={ev.id}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-white/80 dark:border-white/10 bg-white/62 dark:bg-white/[0.04] backdrop-blur-md px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.08)]"
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-stone-200/70 dark:border-white/10 bg-white/85 dark:bg-white/[0.04] px-4 py-3 shadow-[0_2px_12px_-6px_rgba(0,0,0,0.06)]"
               >
                 <div className="min-w-0">
                   <div className="text-xs font-semibold text-[#191919] dark:text-stone-100 truncate">

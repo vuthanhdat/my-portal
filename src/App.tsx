@@ -56,6 +56,7 @@ export default function App() {
   const [omikujiOpen, setOmikujiOpen] = useState(false)
   const [toolboxOpen, setToolboxOpen] = useState(false)
   const [toolboxTab, setToolboxTab] = useState<ToolboxTabId>('calendar')
+  const lastToolboxTabRef = useRef<ToolboxTabId>('calendar')
   const [zenMode, setZenMode] = useState(false)
   const [viewMode, setViewMode] = useState<ViewMode>(getInitialViewMode)
   const [activeShortcut, setActiveShortcut] = useState<string | null>(null)
@@ -171,6 +172,7 @@ export default function App() {
       <EditorialView
         onOpenPalette={() => setPaletteOpen(true)}
         onOpenCalendar={() => {
+          lastToolboxTabRef.current = 'calendar'
           setToolboxTab('calendar')
           setToolboxOpen(true)
         }}
@@ -214,7 +216,10 @@ export default function App() {
             onSelectScene={selectScene}
             omikuji={omikuji}
             onOpenOmikuji={() => setOmikujiOpen(true)}
-            onOpenToolbox={() => setToolboxOpen(true)}
+            onOpenToolbox={() => {
+              setToolboxTab(lastToolboxTabRef.current)
+              setToolboxOpen(true)
+            }}
             onEnterZen={() => setZenMode(true)}
           />
         </>
@@ -252,7 +257,9 @@ export default function App() {
             }}
             onOpenToolbox={(tab) => {
               setPaletteOpen(false)
-              if (tab) setToolboxTab(tab)
+              const nextTab = tab ?? lastToolboxTabRef.current
+              lastToolboxTabRef.current = nextTab
+              setToolboxTab(nextTab)
               setToolboxOpen(true)
             }}
             onEnterZen={() => {
@@ -284,8 +291,10 @@ export default function App() {
         {toolboxOpen && (
           <ToolboxModal
             open={toolboxOpen}
-            activeTab={toolboxTab}
-            onChangeTab={setToolboxTab}
+            initialTab={toolboxTab}
+            onTabChange={(tab) => {
+              lastToolboxTabRef.current = tab
+            }}
             onClose={() => setToolboxOpen(false)}
           />
         )}
